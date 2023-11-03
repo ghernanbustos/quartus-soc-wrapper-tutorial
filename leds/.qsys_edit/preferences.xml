@@ -3,10 +3,10 @@
  <debug showDebugMenu="0" />
  <systemtable filter="All Interfaces">
   <columns>
-   <connections preferredWidth="47" />
+   <connections preferredWidth="111" />
    <irq preferredWidth="34" />
   </columns>
  </systemtable>
- <library expandedCategories="Library,Project" />
- <window width="1600" height="825" x="0" y="35" />
+ <library expandedCategories="Project,Library" />
+ <window width="1457" height="825" x="28" y="2" />
 </preferences>

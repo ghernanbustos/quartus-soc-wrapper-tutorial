@@ -63,14 +63,14 @@ avs_s0_write => leds_state_out.OUTPUTSELECT
 avs_s0_write => leds_state_out.OUTPUTSELECT
 avs_s0_write => leds_state_out.OUTPUTSELECT
 avs_s0_write => leds_state_out.OUTPUTSELECT
-avs_s0_readdata[0] <= avs_s0_readdata[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-avs_s0_readdata[1] <= avs_s0_readdata[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-avs_s0_readdata[2] <= avs_s0_readdata[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-avs_s0_readdata[3] <= avs_s0_readdata[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-avs_s0_readdata[4] <= avs_s0_readdata[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-avs_s0_readdata[5] <= avs_s0_readdata[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-avs_s0_readdata[6] <= avs_s0_readdata[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-avs_s0_readdata[7] <= avs_s0_readdata[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+avs_s0_readdata[0] << avs_s0_readdata[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+avs_s0_readdata[1] << avs_s0_readdata[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+avs_s0_readdata[2] << avs_s0_readdata[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+avs_s0_readdata[3] << avs_s0_readdata[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+avs_s0_readdata[4] << avs_s0_readdata[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+avs_s0_readdata[5] << avs_s0_readdata[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+avs_s0_readdata[6] << avs_s0_readdata[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+avs_s0_readdata[7] << avs_s0_readdata[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 avs_s0_writedata[0] => Mux9.IN19
 avs_s0_writedata[1] => Mux8.IN19
 avs_s0_writedata[2] => Mux7.IN19
@@ -119,13 +119,13 @@ leds_state_read[4] => ~NO_FANOUT~
 leds_state_read[5] => ~NO_FANOUT~
 leds_state_read[6] => ~NO_FANOUT~
 leds_state_read[7] => ~NO_FANOUT~
-leds_state_out[0] <= leds_state_out[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-leds_state_out[1] <= leds_state_out[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-leds_state_out[2] <= leds_state_out[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-leds_state_out[3] <= leds_state_out[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-leds_state_out[4] <= leds_state_out[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-leds_state_out[5] <= leds_state_out[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-leds_state_out[6] <= leds_state_out[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
-leds_state_out[7] <= leds_state_out[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+leds_state_out[0] << leds_state_out[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+leds_state_out[1] << leds_state_out[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+leds_state_out[2] << leds_state_out[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+leds_state_out[3] << leds_state_out[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+leds_state_out[4] << leds_state_out[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+leds_state_out[5] << leds_state_out[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+leds_state_out[6] << leds_state_out[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+leds_state_out[7] << leds_state_out[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
 
 

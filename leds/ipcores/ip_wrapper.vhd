@@ -18,7 +18,7 @@ USE ieee.std_logic_1164.all;
 
 entity ip_wrapper is 
 	port(
-		avs_s0_address 	: in 	std_logic_vector(1 downto 0) 	:= (others => '0');
+		avs_s0_address 	: in 	std_logic_vector(3 downto 0) 	:= (others => '0'); -- Op Code
 		avs_s0_read			: in	std_logic 						 	:= '0';
 		avs_s0_write		: in 	std_logic 						 	:= '0';
 		avs_s0_readdata	: out std_logic_vector(7 downto 0);
@@ -41,19 +41,27 @@ wrapper:	process(clk, reset)
 	elsif (rising_edge(clk)) then -- edge sensitive
 		if (avs_s0_read = '1') then
 			case avs_s0_address is
-				when "00" => 
-					avs_s0_readdata <= leds_state_read; -- External asigned value
-				when "10" => 
-					avs_s0_readdata <= "01010101";
+				when "0000" => 
+					avs_s0_readdata <= "00000000"; -- External asigned value
+				when "0010" => 
+					avs_s0_readdata <= "00000001";
+				when "0100" => 
+					avs_s0_readdata <= "00000011"; -- External asigned value
+				when "1000" => 
+					avs_s0_readdata <= "00000001";
 				when others =>
 					avs_s0_readdata <= (others => '0');
 			end case;
 		elsif (avs_s0_write = '1') then 
 			case avs_s0_address is
-				when "00" => 
+				when "0000" => 								-- 0x0001
 					leds_state_out <= avs_s0_writedata;
-				when "10" => 
+				when "0010" => 								-- 0x0002
 					leds_state_out <= "00110011"; 
+				when "0100" => 								-- 0x0004
+					leds_state_out <= "11100011";
+				when "1000" => 								-- 0x0008
+					leds_state_out <= "00000011";
 				when others =>
 					leds_state_out <= (others => '0');
 			end case;

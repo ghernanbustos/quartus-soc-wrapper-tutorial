@@ -1,0 +1,301 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "leds_write[0]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[1]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[2]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[3]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[4]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[5]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[6]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[7]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[8]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[9]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[10]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[11]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[12]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[13]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[14]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[15]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[16]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[17]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[18]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[19]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[20]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[21]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[22]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[23]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[24]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[25]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[26]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[27]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[28]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[29]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[30]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_write[31]",
+					"strict" : false
+				},
+				{
+					"name" : "ledPIO_OUT[0]",
+					"strict" : false
+				},
+				{
+					"name" : "ledPIO_OUT[1]",
+					"strict" : false
+				},
+				{
+					"name" : "ledPIO_OUT[2]",
+					"strict" : false
+				},
+				{
+					"name" : "ledPIO_OUT[3]",
+					"strict" : false
+				},
+				{
+					"name" : "ledPIO_OUT[4]",
+					"strict" : false
+				},
+				{
+					"name" : "ledPIO_OUT[5]",
+					"strict" : false
+				},
+				{
+					"name" : "ledPIO_OUT[6]",
+					"strict" : false
+				},
+				{
+					"name" : "ledPIO_OUT[7]",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_CLK1_50",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[0]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[1]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[2]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[3]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[4]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[5]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[6]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[7]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[8]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[9]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[10]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[11]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[12]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[13]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[14]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[15]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[16]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[17]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[18]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[19]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[20]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[21]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[22]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[23]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[24]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[25]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[26]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[27]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[28]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[29]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[30]",
+					"strict" : false
+				},
+				{
+					"name" : "leds_read[31]",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

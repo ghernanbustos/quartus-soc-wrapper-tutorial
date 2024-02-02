@@ -1,0 +1,184 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1100mV 85C Model Setup 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 1.730
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Setup 'FPGA_CLK1_50'
+Slack : 11.772
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Hold 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 0.143
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Hold 'FPGA_CLK1_50'
+Slack : 0.230
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Recovery 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 3.463
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Recovery 'FPGA_CLK1_50'
+Slack : 17.320
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Removal 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 0.286
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Removal 'FPGA_CLK1_50'
+Slack : 0.596
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|pll_write_clk_dq_write_clk'
+Slack : 0.608
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 0.623
+TNS   : 0.000
+
+Type  : Slow 1100mV 85C Model Minimum Pulse Width 'FPGA_CLK1_50'
+Slack : 9.374
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Setup 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 1.727
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Setup 'FPGA_CLK1_50'
+Slack : 12.040
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Hold 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 0.162
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Hold 'FPGA_CLK1_50'
+Slack : 0.211
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Recovery 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 3.554
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Recovery 'FPGA_CLK1_50'
+Slack : 17.457
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Removal 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 0.280
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Removal 'FPGA_CLK1_50'
+Slack : 0.547
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|pll_write_clk_dq_write_clk'
+Slack : 0.613
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 0.630
+TNS   : 0.000
+
+Type  : Slow 1100mV 0C Model Minimum Pulse Width 'FPGA_CLK1_50'
+Slack : 9.284
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Setup 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 2.110
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Setup 'FPGA_CLK1_50'
+Slack : 14.525
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Hold 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 0.084
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Hold 'FPGA_CLK1_50'
+Slack : 0.134
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Recovery 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 3.774
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Recovery 'FPGA_CLK1_50'
+Slack : 18.160
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Removal 'FPGA_CLK1_50'
+Slack : 0.323
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Removal 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 0.397
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|pll_write_clk_dq_write_clk'
+Slack : 0.883
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 0.891
+TNS   : 0.000
+
+Type  : Fast 1100mV 85C Model Minimum Pulse Width 'FPGA_CLK1_50'
+Slack : 9.418
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Setup 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 2.110
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Setup 'FPGA_CLK1_50'
+Slack : 15.123
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Hold 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 0.077
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Hold 'FPGA_CLK1_50'
+Slack : 0.144
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Recovery 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 3.872
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Recovery 'FPGA_CLK1_50'
+Slack : 18.374
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Removal 'FPGA_CLK1_50'
+Slack : 0.290
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Removal 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 0.373
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|pll_write_clk_dq_write_clk'
+Slack : 0.887
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'hps_ipwr:u0|hps_ipwr_hps_0:hps_0|hps_ipwr_hps_0_hps_io:hps_io|hps_ipwr_hps_0_hps_io_border:border|hps_sdram:hps_sdram_inst|hps_sdram_pll:pll|afi_clk_write_clk'
+Slack : 0.894
+TNS   : 0.000
+
+Type  : Fast 1100mV 0C Model Minimum Pulse Width 'FPGA_CLK1_50'
+Slack : 9.417
+TNS   : 0.000
+
+------------------------------------------------------------
+Info: see the "DDR report" for DDR timing results
+------------------------------------------------------------
+------------------------------------------------------------

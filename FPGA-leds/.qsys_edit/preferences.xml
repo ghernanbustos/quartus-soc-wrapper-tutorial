@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences>
+ <debug showDebugMenu="0" />
+ <systemtable filter="All Interfaces" showResetDomains="0" showClockDomains="0">
+  <columns>
+   <connections preferredWidth="111" />
+   <irq preferredWidth="34" />
+   <inputclock preferredWidth="118" />
+   <export preferredWidth="281" />
+  </columns>
+ </systemtable>
+ <library
+   expandedCategories="Project,Project/Custom Instruction Modules,Library" />
+ <window width="1616" height="876" x="-8" y="-8" />
+ <generation synthesis="VHDL" path="_PROJECT_NAME_" greybox="0" />
+ <hdlexample language="VHDL" />
+</preferences>

@@ -3,9 +3,9 @@
 
 System on Chip (SoC) is a powerful embedded system concept that allows more digital integration in the same die at lower power consumption. 
 Companies like Altera (Intel) and Xilinx(AMD) offer a wide range of SoC models which are used by third-party companies like Terasic to source the market 
-with different kits at different levels of integration and performance. integrating Hard Processor Systems (HPS) to build projects for engineers and programmers with low or high levels of knowledge. 
-SoCs allow the designers to merge the best of different digital worlds and programming paradigms like Embedded C and VHDL/Verilog programming languages. 
-The first one to 
+with different kits at different levels of integration and performance. integrating Hard Processor Systems (HPS) to build projects for engineers and programmers 
+with low or high levels of knowledge. SoCs allow the designers to merge the best of different digital worlds and programming paradigms like Embedded 
+C and VHDL/Verilog programming languages.  
 
 # QsysSocExample Project:
 
@@ -22,6 +22,7 @@ This project is designed for testing bit frames sent from the HPS to the FPGA vi
   <figcaption>Fig_x: DE0 Nano SoC</figcaption>
   </p>
 </figure>
+
 **Hacer una introducción más elaborada sobre la importancia de como saber vincular el HPS y la FPGA mediante buses. Lo que permita que aprovechar todo el sistema integrado**
 
 ## What to Hand in
@@ -39,7 +40,7 @@ GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007
 
 [DE0-Nano-SoC Kit/Atlas-SoC Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941)
 
- This model is phased out but fully compatible with the new one [DE10-Nano Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=165&No=1046#contents)
+This model is phased out but fully compatible with the new one [DE10-Nano Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=165&No=1046#contents)
 
 <figure>
   <p align="center">
@@ -152,12 +153,11 @@ GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007
 	end behaviour ;
 	```
 
-	
-	
-2. **IP Wrapper:** ---
-	The WRAPPER is necessary to connect HPS(master) to FPGA(slave) via Avalon Bus and be able to multiplexing writing/reading singnals to comunicate with
-	others peripherals. All communication system buses has at least three groups of signals defined by Address, Data and Control. Avalon MM bus is not the
+2. **IP Wrapper:** 
+	The WRAPPER is necessary to connect HPS(master) to FPGA(slave) via Avalon Bus and be able to multiplexing writing/reading signals to comunicate with
+	others peripherals. Usually communication system buses has at least three groups of signals defined by _Address_, _Data_ and _Control_. Avalon MM bus is not the
 	exception so:
+	
 	| Group of Signals              |              Signals			      |
 	|-------------------------------|---------------------------------------------|
 	| Address			| `avs_s0_address`			      |
@@ -240,7 +240,8 @@ GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007
   </p>
 </figure>	
 
-3. **Qsys Integration Tool** generates the Declaration and instantiation of components declared with it. 
+3. **Qsys Integration Tool**
+generates the Declaration and instantiation of components declared with it. 
 You have created an IP Variation in the file C:/Users/guill/OneDrive/Escritorio/QsysSocExample/FPGA-leds/hps_ipwr.qsys.
 Add the .qip and .sip files after generating the IP core. The .qip will be located in <generation_directory>/synthesis/hps_ipwr.qip.
 

@@ -67,14 +67,14 @@ entity de0_nano_soc_baseline is
         HPS_USB_NXT 			: in 		STD_LOGIC;
         HPS_USB_STP 			: out 	STD_LOGIC;
 		  
-	-- IP WRAPPER conduits connected to SW[] and LED[]
+	-- IP WRAPPER conduits connected to Switches for reading and LEDs for writting
         leds_read			   : in   	std_logic_vector(31 downto 0); -- Change name variable to Data_read
 		  leds_write  			: out   	std_logic_vector(31 downto 0); -- Change name variable to Data_write
 		  
 	-- Debugging flags outports
 --		  Key_led				: out 	STD_LOGIC;
 --		  reset_test_n			: in		STD_LOGIC; -- Use Key
-	--PIO module
+	-- PIO module use
 		  ledPIO_OUT			: out		std_logic_vector(7 downto 0)	
     );
 end entity de0_nano_soc_baseline;
@@ -230,16 +230,16 @@ u0 : component hps_ipwr
             memory_oct_rzqin                              => HPS_DDR3_RZQ,   
 				
 		
-            wrapper_v1_0_conduit_read_in_export        	=> leds_state_read,       --     wrapper_v1_0_conduit_read_in_export
-            wrapper_v1_0_conduit_write_out_export       	=> leds_state_out,       --     wrapper_v1_0_conduit_write_out_export                          
+            wrapper_v1_0_conduit_read_in_export        	=> leds_read,       --     wrapper_v1_0_conduit_read_in_export
+            wrapper_v1_0_conduit_write_out_export       	=> leds_write,       --     wrapper_v1_0_conduit_write_out_export                          
 				
 				pio_0_external_connection_export          	=> ledPIO_OUT           --     pio_0_external_connection.export
 
         );
 		  
 		-- Wired to output ports It might be unnecessary
-		leds_write 			<= leds_state_out;
-		leds_state_read 	<= leds_read;
+		-- leds_write 			<= leds_state_out;
+		-- leds_state_read 	<= leds_read;
 		
 		-- Flag led Key button , for debugging use check if has pin assignment at pin planner
 --		process(FPGA_CLK1_50,reset_test_n)

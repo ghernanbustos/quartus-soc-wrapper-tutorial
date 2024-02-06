@@ -26,7 +26,7 @@ entity ip_wrapper is
 		avs_s0_readdata	: out std_logic_vector(31 downto 0);
 		avs_s0_write		: in 	std_logic 						 		:= '0';
 		avs_s0_writedata 	: in 	std_logic_vector(31 downto 0) 	:= (others => '0');
-		-------- CONDUITS from hps to ipcore
+		-------- CONDUITS -
 		leds_state_read	: in  std_logic_vector (31 downto 0) 	:= (others => '0');	
 		leds_state_out		: out std_logic_vector (31 downto 0) 	:= (others => '0')	
 	);

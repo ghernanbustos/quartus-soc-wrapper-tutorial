@@ -58,13 +58,13 @@ wrapper:	process(clk, reset)
 			end case;
 		elsif (avs_s0_write = '1') then -- Set right PORT config in Qsys module section
 			case avs_s0_address is
-				when "0000" => 								-- 0x0001
+				when "0000" => 								-- 0x0000
 					leds_state_out <= avs_s0_writedata;
-				when "0001" => 								-- 0x0002
+				when "0001" => 								-- 0x0001
 					leds_state_out <= REG_0; 
-				when "0010" => 								-- 0x0004
+				when "0010" => 								-- 0x0002
 					leds_state_out <= REG_1;
-				when "0011" => 								-- 0x0008
+				when "0011" => 								-- 0x0003
 					leds_state_out <= REG_2;
 				when others =>
 					leds_state_out <= (others => '0');

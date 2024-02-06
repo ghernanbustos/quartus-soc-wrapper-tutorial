@@ -16,9 +16,12 @@ Explicar lo complejo que puede resultar configurar todo ya que se deben utilizar
 Configure the HPS (Hard Processor System) with Qsys (System Integration Tool) to control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
 This project is designed for testing bit frames sent from the HPS to the FPGA via the Avalon MM bridge.
 		**Aclarar que utilizamos VHDL** **Que es un wrapper**
-
-![Soc_Shmeatic_Qsys](./Images/Soc_schematic_qsys.jpg)
-
+<figure>
+  <p align="center">
+  <img src="./Images/Soc_schematic_qsys.jpg" width="700">
+  <figcaption>Fig_x: DE0 Nano SoC</figcaption>
+  </p>
+</figure>
 **Hacer una introducción más elaborada sobre la importancia de como saber vincular el HPS y la FPGA mediante buses. Lo que permita que aprovechar todo el sistema integrado**
 
 ## What to Hand in
@@ -36,22 +39,21 @@ GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007
 
 [DE0-Nano-SoC Kit/Atlas-SoC Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941)
 
- This model is actually phased out but fully compatible with the new one [DE10-Nano Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=165&No=1046#contents)
-	<figure>
-	  <img src="./Images/DE0_NANO_SOC.jpg" width="500">
-	  <figcaption>Fig_x: DE0 Nano SoC</figcaption>
-	</figure>
+ This model is phased out but fully compatible with the new one [DE10-Nano Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=165&No=1046#contents)
 
+<figure>
+  <p align="center">
+  <img src="./Images/DE0_NANO_SOC.jpg" width="700">
+  <figcaption>Fig_x: DE0 Nano SoC</figcaption>
+  </p>
+</figure>
 
- 
-![de0nanoSoc_1](./Images/DE0_NANO_SOC.jpg)
-
-![de0nanoSoc_2](./Images/DE0_NANO_SOC_SCHEMATIC.png)
-
- 	<figure>
-	  <img src="./Images/DE0_NANO_SOC_SCHEMATIC.png" width="500">
-	  <figcaption>Fig_x: Schematic</figcaption>
-	</figure>
+<figure>
+  <p align="center">
+  <img src="./Images/DE0_NANO_SOC_SCHEMATIC.png" width="700">
+  <figcaption>Fig_x: DE0 Nano SoC</figcaption>
+  </p>
+</figure>
 
 ## Arm and Intel Quartus suit Enviroment
 [Intel® SoC FPGA Embedded Development Suite (SoC EDS)](https://www.intel.com/content/www/us/en/docs/programmable/683187/20-1/introduction-to-the-soc-fpga-embedded.html) 
@@ -86,11 +88,12 @@ GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007
 	Generates a template with ports to be used, the apps only work with Verilog but you can traduce to VHDL manually or using GPT-Chat. 
 	Another way is to use the file included in this project as a reference. 
 	Only to get the right Entity PORT(extern physical connections from FPGA to the board pheriperals) sin VHDL file. 
-	
-	<figure>
-	  <img src="./Images/system_builder_app.jpg" alt="Image description"  width="500">
-	  <figcaption>Fig_x: System Builder App</figcaption>
-	</figure>
+<figure>
+  <p align="center">
+  <img src="./Images/system_builder_app.jpg" width="700">
+  <figcaption>Fig_x: DE0 Nano SoC</figcaption>
+  </p>
+</figure>	
 	
 2. **IP Wrapper:** 
 	The WRAPPER is necessary to connect HPS(master) to FPGA(slave) via Avalon Bus and be able to multiplexing writing/reading singnals to comunicate with
@@ -161,8 +164,6 @@ GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007
 	end behavioral;
 	```
 	Wrapper Avalon Bus MM Slave Interface \ref{mylabel}.:
-	
-	
 
 3. **Qsys Integration Tool** generates the Declaration and instantiation of components declared with it. 
 You have created an IP Variation in the file C:/Users/guill/OneDrive/Escritorio/QsysSocExample/FPGA-leds/hps_ipwr.qsys.
@@ -178,7 +179,13 @@ Add the .qip and .sip files after generating the IP core. The .qip will be locat
 > Check the bug in Quartus, some times the file is repeated Take a look to lab3 from course in references
 - Start Compilation. 
 
-![qsysArch](./Images/QsysComponent_HPS_WRAPPER.jpg)
+<figure>
+  <p align="center">
+  <img src="./Images/QsysComponent_HPS_WRAPPER.jpg" width="700">
+  <figcaption>Fig_x: DE0 Nano SoC</figcaption>
+  </p>
+</figure>
+
 
 5. Generate .h files with NIOS II Command Shell
 	Execute _NIOS II Command Shell_ from _C:\intelFPGA_lite\22.1std\nios2eds_ , this will open a terminal and change directory 

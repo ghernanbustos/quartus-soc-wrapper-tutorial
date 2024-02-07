@@ -200,8 +200,9 @@ Although it has been discontinued, it is perfectly compatible with [DE10-Nano Ki
 		);
 	end ip_wrapper;
 	```
-In this example, the wrapper is able to send and write data to concuits ports(signal outside the SoC) connected to physical devices like switches and LEDs.
-Depending on the the function `alt_write_word() and alt_read_word()` sourced by HwLibs the firmware can access to the Switches and registers states. 
+	
+	In this example, the wrapper is able to send and write data to concuits ports(signal outside the SoC) connected to physical devices like switches and LEDs.
+	Depending on the the function `alt_write_word() and alt_read_word()` sourced by HwLibs the firmware can access to the Switches and registers states (shown later). 
 	
 	```
 	ARCHITECTURE behavioral OF ip_wrapper IS
@@ -246,10 +247,12 @@ Depending on the the function `alt_write_word() and alt_read_word()` sourced by 
 	end process wrapper;
 	end behavioral;
 	```
+	Next ip architectural diagram is shown:
+	
 <figure>
   <p align="center">
-  <img src="./Images/ip_wrapper_diagram.jpg" width="700">
-  <figcaption>Fig_x: DE0 Nano SoC</figcaption>
+  <img src="./Images/ip_wrapper_diagram.jpg" width="800">
+  <figcaption>Fig_x: Architectural IP Wrapper Diagram</figcaption>
   </p>
 </figure>	
 

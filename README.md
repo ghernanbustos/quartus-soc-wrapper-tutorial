@@ -66,7 +66,14 @@ This model is phased out but fully compatible with the new one [DE10-Nano Kit](h
 - Arm DS ide V DS-5 Version: 5.29.3
 	-  [How to add ARM GNU Toolchain to DS-5](https://developer.arm.com/documentation/102612/0100/DS-5-settings)
 	-   Compiler Version: gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf  
-		 ![gnu_tools_installed](./Images/gnu_tools_installed_ds5.jpg)
+
+	<figure>
+	  <p align="center">
+	  <img src="./Images/gnu_tools_installed_ds5.png" width="700">
+	  <figcaption>Fig_x: DE0 Nano SoC</figcaption>
+	  </p>
+	</figure>
+	
 - Install [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install) (WSL).
   
 

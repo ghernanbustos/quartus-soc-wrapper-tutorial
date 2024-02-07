@@ -154,8 +154,8 @@ This model is phased out but fully compatible with the new one [DE10-Nano Kit](h
 	```
 
 2. **IP Wrapper:** 
-	The WRAPPER is necessary to connect HPS(master) to FPGA(slave) via Avalon Bus and be able to multiplexing writing/reading signals to comunicate with
-	others peripherals. Usually communication system buses has at least three groups of signals defined by _Address_, _Data_ and _Control_. Avalon MM bus is not the
+	The WRAPPER is necessary to connect HPS(master) to FPGA(slave) via Avalon Bus and be able to multiplexing writing/reading signals to comunicate and
+	control peripherals. Usually, communication system buses has at least three groups of signals defined by _Address_, _Data_ and _Control_. Avalon MM bus is not the
 	exception so:
 	
 	| Group of Signals              |              Signals			      |
@@ -164,11 +164,11 @@ This model is phased out but fully compatible with the new one [DE10-Nano Kit](h
 	| Data				| `avs_s0_readdata, avs_s0_writedata`         |
 	| Control			| `avs_s0_read, avs_s0_write`                 |
 	
-	There are more signal for Avalon-MM but the ones in the table are enough to interface peripherals. 
+	There are more signal to configurate depending on your design but the ones in the table are enough to interface peripherals. 
 	
 	Is recommended to write the ports name as named in 
 	[Avalon® Interface Specifications](https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html).
-	In the Entity code above avs_* act as a keyword to make easier  adding the bus signals in Qsys integration tool. However, we will do it manually 
+	to act as a keyword to make the ports detectable in Qsys integration tool. However, manually configuration is needed to ensure right functionally.
 
 	```
 	entity ip_wrapper is 
@@ -187,9 +187,9 @@ This model is phased out but fully compatible with the new one [DE10-Nano Kit](h
 		);
 	end ip_wrapper;
 	```
-	In this example, the wrapper is able to send and write data to concuits ports connected to physical devices like switches and LEDs.
-	Depending on the addres and the low level function used in C firmware it is possible to read data from Switches states or registers 
-	with constant values or writing user data or constants register to 8 LEDs.
+	In this example, the wrapper is able to send and write data to concuits ports(signal outside the SoC) connected to physical devices like switches and LEDs.
+	Depending on the the function `alt_write_word() and alt_read_word()` sourced by HwLibs the firmware can access to the Switches and registers states. 
+	
 	```
 	ARCHITECTURE behavioral OF ip_wrapper IS
 	signal REG_0 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100001";

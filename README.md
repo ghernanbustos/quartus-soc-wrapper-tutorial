@@ -1,21 +1,24 @@
-# FPGA and KIT FROM TERASIC:
-**Estamos escribiendo en Borrador**
+# System on Chip a mixture of two architetural concepts
 
 System on Chip (SoC) is a powerful embedded system concept that allows more digital integration in the same die at lower power consumption. 
 Companies like Altera (Intel) and Xilinx(AMD) offer a wide range of SoC models which are used by third-party companies like Terasic to source the market 
 with different kits at different levels of integration and performance. integrating Hard Processor Systems (HPS) to build projects for engineers and programmers 
 with low or high levels of knowledge. SoCs allow the designers to merge the best of different digital worlds and programming paradigms like Embedded 
-C and VHDL/Verilog programming languages.  
+C and VHDL/Verilog programming languages.  Both architectural can be used independently or even better fully connected.
 
-# QsysSocExample Project:
+# This Project:
 
-Because of the SOC integration nature is necessary to manage different tools, with different programming paradigms to integrate all the designed software in the Embedded System. 
-This is not usually an easy task at first. Having a guide about the SoC design Workflow is mandatory to board more complex projects. 
-In this tutorial, We aim to introduce an SoC systems design configuration to connect IP modules WRITTEN in VHDL and controlled by C language in YOCTO Linux.
-Explicar lo complejo que puede resultar configurar todo ya que se deben utilizar muchas herramientas diferentes. Learn the project design workflow using the Intel FPGA and Arm Toolchain suite. 
-Configure the HPS (Hard Processor System) with Qsys (System Integration Tool) to control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
+Because of the SOC integration nature is necessary to manage different tools, with different programming paradigms to integrate all the software in the Embedded System. 
+This is not usually an easy task at first. Mastering the SoC design Workflow is crucial to handle more complex projects. 
+
+In this tutorial, We aim to introduce an SoC systems design configuration to connect IP modules ()written in VHDL) controlled by C language in YOCTO Linux.
+
+Learn the project design workflow using the Intel FPGA and Arm Toolchain suite. Configure the HPS (Hard Processor System) with Qsys (System Integration Tool) 
+to control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
 This project is designed for testing bit frames sent from the HPS to the FPGA via the Avalon MM bridge.
-		**Aclarar que utilizamos VHDL** **Que es un wrapper**
+- Aclarar que utilizamos VHDL
+- Que es un wrapper y porqué es importante saber implementarlos.
+
 <figure>
   <p align="center">
   <img src="./Images/Soc_schematic_qsys.jpg" width="700">
@@ -25,12 +28,12 @@ This project is designed for testing bit frames sent from the HPS to the FPGA vi
 
 **Hacer una introducción más elaborada sobre la importancia de como saber vincular el HPS y la FPGA mediante buses. Lo que permita que aprovechar todo el sistema integrado**
 
-## What to Hand in
+## Objectives
 
+- An introduce with a practical approach to using design tools for the development of System on Chip (SoC) projects.
 - Control peripherals from HPS (Hard Processor System) to FPGA using [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
 - Design and implement an IP Wrapper in VHDL to communicate peripherals.
 - Learn C libraries provided by ARM, [HWlibs and SoCAL](https://www.rocketboards.org/foswiki/Documentation/HWLib) and [POSIX](https://en.wikipedia.org/wiki/C_POSIX_library) to write and deploy firmware in the Linux Yocto system.
-
 
 ## License
 
@@ -38,21 +41,20 @@ GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007
 
 ## Hardware System
 
-[DE0-Nano-SoC Kit/Atlas-SoC Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941)
-
-This model is phased out but fully compatible with the new one [DE10-Nano Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=165&No=1046#contents)
+In this tutorial [DE0-Nano-SoC Kit/Atlas-SoC Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941) is used to carry out the project.
+Although it has been discontinued, it is perfectly compatible with [DE10-Nano Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=165&No=1046#contents)
 
 <figure>
   <p align="center">
   <img src="./Images/DE0_NANO_SOC.jpg" width="700">
-  <figcaption>Fig_x: DE0 Nano SoC</figcaption>
+  <figcaption>Fig_x: Physical Board</figcaption>
   </p>
 </figure>
 
 <figure>
   <p align="center">
   <img src="./Images/DE0_NANO_SOC_SCHEMATIC.png" width="700">
-  <figcaption>Fig_x: DE0 Nano SoC</figcaption>
+  <figcaption>Fig_x: Pheriperal connected to the SoC chip</figcaption>
   </p>
 </figure>
 
@@ -74,10 +76,12 @@ This model is phased out but fully compatible with the new one [DE10-Nano Kit](h
 	  </p>
 	</figure>
 	
-- Install [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install) (WSL).
+- In our case we run everythin in window system hence [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install) (WSL) installation is needed.
+
+> [!TIP]
+> https://www.intel.com/content/www/us/en/support/programmable/articles/000074066.html 
+> https://www.youtube.com/watch?v=WFLDPA9v2fs  
   
-
-
 > [!WARNING]
 > Run all softwares with **admin permissions** to avoid issues during ejecution or compilations.
 
@@ -85,10 +89,6 @@ This model is phased out but fully compatible with the new one [DE10-Nano Kit](h
 > Install Windows Subsystem for Linux (WSL) to avoid issues with Qsys compilation in Quartus Software.
 > Qsys compilation error: `Error: border: Error during execution of script generate_hps_sdram.tcl: seq: Nios II Command Shell.bat requires Windows Subsystem for Linux (WSL) to run.`
 
-**Extra Links**:
-- https://www.intel.com/content/www/us/en/support/programmable/articles/000074066.html 
-- https://www.youtube.com/watch?v=WFLDPA9v2fs  
- 
 ## Build project from scratch
 **Quartus and VHDL**
 1. Lets build the TOP FILE DESIGN file (de0_nano_soc_baseline.vhdl in this project) which integrates the module generated by Qsys and wired 

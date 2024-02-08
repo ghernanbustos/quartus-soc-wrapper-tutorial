@@ -1,24 +1,35 @@
-# System on Chip a mixture of two architetural concepts
+# System-on-Chip an heterogeneous concept:
 **Describir que es un SoC y cuales son sus beneficios y potenciales**
 
-System-on-Chip (SoC) is a powerful embedded system concept that allows more digital integration in the same die at lower power consumption. 
-Companies like Altera (Intel) and Xilinx(AMD) offer a wide range of SoC models which are used by third-party companies like Terasic to source the market 
-with different kits at different levels of integration and performance. integrating Hard Processor Systems (HPS) to build projects for engineers and programmers 
-with low or high levels of knowledge. SoCs allow the designers to merge the best of different digital worlds and programming paradigms like Embedded 
-C and VHDL/Verilog programming languages.  Both architectural can be used independently or even better fully connected.
+System-on-Chip (SoC) are leading a powerful embedded system concept that allows an heterogeneous digital integration that leads to 
+less space on chip at lower power consumption crucial to address complex projects. Companies like Altera(Intel) and Xilinx(AMD) offer a wide range of SoC models which 
+are used by third-party companies like Terasic suppling the market with different kits at different levels of integration and performance. 
+Allows the designers to enhance projects performance taking advantage of low latency and parallelism capabilities with the integrated Field Programming Gate Arrays (FPGA) 
+and in the other hand the hard processor system (HPS) for high level task like supporting an embedded Operation System (OS),user interfaces designs, 
+extra pheriperals but those with lesser time constraints.
 
-- high parallelism and speed capabilities of an FGPA with the simplicity of general purpose processor on a single chip.... handling parallel operations
-- heterogeneous system
-- Integral solution for complex application
+The integration of a Hard Processor Systems (HPS) and Field Programming Gate Arrays (FPGA) 
+
+SoCs allow the designers to merge the best of different digital worlds and programming paradigms like Embedded C and VHDL/Verilog programming languages.  
+Both architectural can be used independently or even better fully connected.
+
 
 
 # This Project:
 **Describir porqué proponemos este proyecto Es clave definir:**
 
-- El bus de conexión es de lo más importante - one of the key issues is the communication between heterogeneous architectures.
+Ambas arquitecturas puden ser utilizadas independientemente pero para obtener lo mejor del sistema es clave saber conectar los buses entre ellas.
+para optimizar la comunicación between both processing elements.
+Programar estos sistemas embebidos requiere del uso de diferentes suits de softwares lo que demanda un conocimiento del flujo de trabajo para converger
+en un archivo compilado.
+This project porpuse ...
+- El bus de conexión es de lo más importante - 
+	Having the combination of HPS and FPGA one of the key issues is the communication between heterogeneous architectures. to ensure and optimal interconnection
+	between both processing elements. TO ADDRESS THIS, a bus configuration project is propuse
+
 - Dada la naturaleze heterogenea es necesario aprender el flujo de trabajo ya que se requieren de varias herramientas. (C compiler, Qsys para integración y quartus)
 - El uso de un Wrapper para instanciar el bus y controlar multiple pherifericos o señales.
-- Uso de VHDL y porqué...
+- Uso de VHDL y porqué... ES UN RTL LANGUAGE
 - (Cierre) A quien va dirigido este tutorial.
 - A quién va dirigido este tutorial, es para personas que ya tienen alguna experiencia trabajando con estos kits o están empezando. que saben algo de C y VHDL
 	For those who has basic knowledge in C and VHDL languages and whants to introduce in SoC systems.
@@ -56,15 +67,16 @@ In order to achieve this goals..
 GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007
 
 ## Hardware System
-- Lectura de https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941 y describir los features del kit.
-The kit features:
-	- FPGA
-	- HPS
+
+The [DE0-Nano-SoC Kit/Atlas-SoC Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941) kit selected for this tutorial features:
+	- FPGA modelo
+	- HPS modelo
 	- List of some pheriperals
 
-In this tutorial [DE0-Nano-SoC Kit/Atlas-SoC Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941) is used to carry out the project.
 Although it has been discontinued, it is perfectly compatible with [DE10-Nano Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=165&No=1046#contents)
 
+- Lectura de https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941 y describir los features del kit.
+- Descrbir el hardware
 <figure>
   <p align="center">
   <img src="./Images/DE0_NANO_SOC.jpg" width="700">
@@ -83,6 +95,8 @@ Although it has been discontinued, it is perfectly compatible with [DE10-Nano Ki
 [Intel® SoC FPGA Embedded Development Suite (SoC EDS)](https://www.intel.com/content/www/us/en/docs/programmable/683187/20-1/introduction-to-the-soc-fpga-embedded.html) 
 
 **Software Version Installed**:
+
+Before starting to work, be sure to install all the softwares listed above
 - S.O: Windows 10
 - Quartus Lite Edition 22.1std  
 - Soc Embedded design suite 20.1
@@ -113,8 +127,6 @@ Although it has been discontinued, it is perfectly compatible with [DE10-Nano Ki
 > https://www.youtube.com/watch?v=WFLDPA9v2fs  
 
 ## Build project from scratch
-
-**Set a Diagram with parts mentioned above**
 
 **Quartus and VHDL**
 1.**TOP Level FILE DESIGN** this file (de0_nano_soc_baseline.vhdl in this project) is the backbone, is in charge of integrating the module 

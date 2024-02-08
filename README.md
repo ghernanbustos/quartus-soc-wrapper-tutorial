@@ -19,10 +19,7 @@ Both **HPS** and **FPGA** can be used separately but the key issues is the commu
 involves the use of differents sowftwares provided by the manufactor. This can be difficult for those who are introducing in the use of this technologies. 
 Two main softwares provided by the manufaturer are needed. _Quartus®_ to program FPGA and Qsys system integration tool available with it, for HPS _Arm DS-5®_ ide
 is provided with option of using  Arm GNU cross-toolchain for the A-profile cores. 
---
-ip block
-control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
---
+ip block -control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
 Because of this eterogeneus architeture mastering the SoC design Workflow is crucial to handle projects. This tutorial introduce in SoCs systems 
 design in a practical approach. Programming an IP digital block to connect HPS(master) with FPGA(slave) via Avalon Bus-MM® protocol controlled by a compiled firmware running over 
 [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 

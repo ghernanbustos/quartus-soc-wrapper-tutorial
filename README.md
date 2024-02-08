@@ -1,47 +1,47 @@
-# System-on-Chip an heterogeneous concept:
+# System-on-Chip technology:
 
-System-on-Chip (SoC) technology represent a powerful heterogeneous embedded system paradigm that can leads with more digital blocks integration on same chip
-at lower power consumption crucial to address complex projects. Companies like Altera(Intel) and Xilinx(AMD) offers a wide range of SoC models used by third-party 
+**System-on-Chip (SoC)** represent a powerful  embedded system paradigm that can leads with more digital blocks integration on same chip
+at lower power consumption, crucial to address complex projects. Companies like **Altera(Intel)** and **Xilinx(AMD)** offers a wide range of SoC models used by third-party 
 companies like Terasic to supply the market with different kits at different levels of integration and performance. Allows the designers to enhance projects 
-performance taking advantage of low latency and parallelism capabilities with the integrated Field Programming Gate Arrays (FPGA) and the use of Hard Processor 
-System (HPS) for high-level task like embedded Operation System (OS),user interfaces designs, extra pheriperals with lesser time constraints.
+performance taking advantage of low latency and parallelism capabilities with the integrated **Field Programming Gate Arrays (FPGA)** and the use of **Hard Processor 
+System (HPS)** for high-level task like supporting an embedded Operation System (OS), user interfaces designs, extra pheriperals with lesser time constraints.
 SoC systems are well-suited for project with real-time processing requirements; however, they require additional configuration involving 
-various programming languages and integration tools.
+differents programming languages and integration tools.
 
-
+heterogeneous
 
 
 
 # Avalon Bus connection with IP(Intellectual Property) Block:
-**Describir porqué proponemos este proyecto Es clave definir:**
+**A quienes va dirigidos/ porqué se propone este tutorial/ **
 
-This tutorial is focus
+Both **HPS** and **FPGA** can be used separately but the key issues is the communication between both processing elements. Programming this systems
+involves the use of differents sowftwares provided by the manufactor. This can be difficult for those who are introducing in the use of this technologies. 
+Two main softwares provided by the manufaturer are needed. _Quartus®_ to program FPGA and Qsys system integration tool available with it, for HPS _Arm DS-5®_ ide
+is provided with option of using  Arm GNU cross-toolchain for the A-profile cores. 
+--
+ip block
+control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
+--
+Because of this eterogeneus architeture mastering the SoC design Workflow is crucial to handle projects. This tutorial introduce in SoCs systems 
+design in a practical approach. Programming an IP digital block to connect HPS(master) with FPGA(slave) via Avalon Bus-MM® protocol controlled by a compiled firmware running over 
+[YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
 
-Ambas arquitecturas puden ser utilizadas independientemente pero para obtener lo mejor del sistema es clave saber conectar los buses entre ellas.
-para optimizar la comunicación between both processing elements.
-Programar estos sistemas embebidos requiere del uso de diferentes suits de softwares lo que demanda un conocimiento del flujo de trabajo para converger
-en un archivo compilado.
 This project porpuse ...
 - El bus de conexión es de lo más importante - 
 	Having the combination of HPS and FPGA one of the key issues is the communication between heterogeneous architectures. to ensure and optimal interconnection
 	between both processing elements. TO ADDRESS THIS, a bus configuration project is propuse
-
 - Dada la naturaleze heterogenea es necesario aprender el flujo de trabajo ya que se requieren de varias herramientas. (C compiler, Qsys para integración y quartus)
 - El uso de un Wrapper para instanciar el bus y controlar multiple pherifericos o señales.
 - Uso de VHDL y porqué... ES UN RTL LANGUAGE
-- (Cierre) A quien va dirigido este tutorial.
 - A quién va dirigido este tutorial, es para personas que ya tienen alguna experiencia trabajando con estos kits o están empezando. que saben algo de C y VHDL
 	For those who has basic knowledge in C and VHDL languages and whants to introduce in SoC systems.
 
-
-Because of the SOC integration nature is necessary to manage different tools, with different programming paradigms to integrate all the software in the Embedded System. 
-This is not usually an easy task at first. Mastering the SoC design Workflow is crucial to handle more complex projects. 
-
-In this tutorial, We aim to introduce an SoC systems design configuration to connect IP modules ()written in VHDL) controlled by C language in YOCTO Linux.
-
 Learn the project design workflow using the Intel FPGA and Arm Toolchain suite. Configure the HPS (Hard Processor System) with Qsys (System Integration Tool) 
 to control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
-This project is designed for testing bit frames sent from the HPS to the FPGA via the Avalon MM bridge.
+
+
+Cierre: 
 
 
 <figure>
@@ -101,15 +101,7 @@ Before starting to work, be sure to install all the softwares listed above
 - Soc Embedded design suite 20.1
 - Arm DS ide V DS-5 Version: 5.29.3
 	-  [How to add ARM GNU Toolchain to DS-5](https://developer.arm.com/documentation/102612/0100/DS-5-settings)
-	-   Compiler Version: gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf  
-
-	<figure>
-	  <p align="center">
-	  <img src="./Images/gnu_tools_installed_ds5.png" width="700">
-	  <figcaption>Fig_x: DE0 Nano SoC</figcaption>
-	  </p>
-	</figure>
-	
+	-   Compiler Version: [gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf](https://developer.arm.com/downloads/-/gnu-a/10-3-2021-07)  
 - In our case we run everythin in window system hence [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install) (WSL) installation is needed.
 
 
@@ -199,7 +191,7 @@ Before starting to work, be sure to install all the softwares listed above
 	```
 
 2. **IP Wrapper:** 
-
+- The wrapper-based approach
 - Qué es un Wrapper en forma más abstracta
 - porqué utilizar el propio y no el módulo PIO que también cumple la misma función. Justificar porqué utilizamos este.
 - Most of the communication in current SoCs are based on buses.

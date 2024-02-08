@@ -1,22 +1,21 @@
 # System-on-Chip an heterogeneous concept:
-**Describir que es un SoC y cuales son sus beneficios y potenciales**
 
-System-on-Chip (SoC) are leading a powerful embedded system concept that allows an heterogeneous digital integration that leads to 
-less space on chip at lower power consumption crucial to address complex projects. Companies like Altera(Intel) and Xilinx(AMD) offer a wide range of SoC models which 
-are used by third-party companies like Terasic suppling the market with different kits at different levels of integration and performance. 
+System-on-Chip (SoC) technology represent a powerful heterogeneous embedded system paradigm that can leads with more digital blocks integration on  
+on same chip at lower power consumption crucial to address complex projects. 
+Companies like Altera(Intel) and Xilinx(AMD) offers a wide range of SoC models used by third-party companies like Terasic to supply 
+the market with different kits at different levels of integration and performance. 
 Allows the designers to enhance projects performance taking advantage of low latency and parallelism capabilities with the integrated Field Programming Gate Arrays (FPGA) 
-and in the other hand the hard processor system (HPS) for high level task like supporting an embedded Operation System (OS),user interfaces designs, 
-extra pheriperals but those with lesser time constraints.
-
-The integration of a Hard Processor Systems (HPS) and Field Programming Gate Arrays (FPGA) 
-
-SoCs allow the designers to merge the best of different digital worlds and programming paradigms like Embedded C and VHDL/Verilog programming languages.  
-Both architectural can be used independently or even better fully connected.
+and the use of Hard Processor System (HPS) for high-level task like embedded Operation System (OS),user interfaces designs, extra pheriperals with lesser time constraints.
+SoC systems are well-suited for project with real-time processing requirements; however, they require additional configuration involving various programming languages and integration tools.
 
 
 
-# This Project:
+
+
+# Avalon Bus connection with IP(Intellectual Property) Block:
 **Describir porqué proponemos este proyecto Es clave definir:**
+
+This tutorial is focus
 
 Ambas arquitecturas puden ser utilizadas independientemente pero para obtener lo mejor del sistema es clave saber conectar los buses entre ellas.
 para optimizar la comunicación between both processing elements.

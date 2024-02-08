@@ -1,26 +1,28 @@
 # System-on-Chip technology:
 
-**System-on-Chip (SoC)** represent a powerful  embedded system paradigm that can leads with more digital blocks integration on same chip
-at lower power consumption, crucial to address complex projects. Companies like **Altera(Intel)** and **Xilinx(AMD)** offers a wide range of SoC models used by third-party 
-companies like Terasic to supply the market with different kits at different levels of integration and performance. Allows the designers to enhance projects 
+**System-on-Chip (SoC)** represent a powerful  embedded system paradigm able to lead with more digital blocks integration on same chip
+at lower power consumption, crucial to address complex projects with efficiency. Companies like **Altera(Intel)** and **Xilinx(AMD)** offers a wide range of SoC models used by third-party 
+companies like Terasic to supply the market with different kits at different levels of integration and performance. This products allows the designers to enhance projects 
 performance taking advantage of low latency and parallelism capabilities with the integrated **Field Programming Gate Arrays (FPGA)** and the use of **Hard Processor 
 System (HPS)** for high-level task like supporting an embedded Operation System (OS), user interfaces designs, extra pheriperals with lesser time constraints.
 SoC systems are well-suited for project with real-time processing requirements; however, they require additional configuration involving 
 differents programming languages and integration tools.
 
 heterogeneous
+podemos agregar en algun lado la palabara IP BLOCKS y lo flexible que hacen al desarrollo.
 
 
-
-# Avalon Bus connection with IP(Intellectual Property) Block:
+# Avalon Bus connection Project:
 **A quienes va dirigidos/ porqué se propone este tutorial**
 
 Both **HPS** and **FPGA** can be used separately but the key issues is the communication between both processing elements. Programming this systems
-involves the use of differents sowftwares provided by the manufactor. This can be difficult for those who are introducing in the use of this technologies. 
-Two main softwares provided by the manufaturer are needed. _Quartus®_ to program FPGA and Qsys system integration tool available with it, for HPS _Arm DS-5®_ ide
+involves differents softwares provided by the manufactor. This can be difficult for those who are introducing in the use of this technologies. 
+Two main softwares from the manufaturer are needed. **_Quartus®_** to program FPGA and **Qsys** system integration tool available within, for HPS **_Arm DS-5®_** ide
 is provided with option of using  Arm GNU cross-toolchain for the A-profile cores. 
-ip block -control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
-Because of this eterogeneus architeture mastering the SoC design Workflow is crucial to handle projects. This tutorial introduce in SoCs systems 
+ - checkear como agregar esto -> ip block -control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
+ - Buscamos hacer un contraste (ver conectores) para justificar el no uso de un PIO o módulo embebido
+ - Uso de VHDL
+**Cierre** Because of this eterogeneus architeture mastering the SoC design Workflow is crucial to handle projects. This tutorial introduce in SoCs systems 
 design in a practical approach. Programming an IP digital block to connect HPS(master) with FPGA(slave) via Avalon Bus-MM® protocol controlled by a compiled firmware running over 
 [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
 
@@ -38,7 +40,6 @@ Learn the project design workflow using the Intel FPGA and Arm Toolchain suite. 
 to control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
 
 
-Cierre: 
 
 
 <figure>
@@ -54,7 +55,7 @@ Cierre:
 - A practical approach about the use design tools for the development of System on Chip (SoC) projects.
 - Control peripherals from HPS (Hard Processor System) to FPGA using [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
 - Design and implement an IP Wrapper in VHDL to communicate peripherals.
-- Learn C libraries provided by ARM, [HWlibs and SoCAL](https://www.rocketboards.org/foswiki/Documentation/HWLib) and [POSIX](https://en.wikipedia.org/wiki/C_POSIX_library) to write and deploy firmware in the Linux Yocto system.
+- Use of embedded C elements, [HWlibs and SoCAL](https://www.rocketboards.org/foswiki/Documentation/HWLib) and [POSIX](https://en.wikipedia.org/wiki/C_POSIX_library) to write and deploy firmware in the Linux Yocto system.
 
 In order to achieve this goals..
 

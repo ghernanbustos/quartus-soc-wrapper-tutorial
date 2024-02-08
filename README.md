@@ -1,23 +1,28 @@
 # System on Chip a mixture of two architetural concepts
 **Describir que es un SoC y cuales son sus beneficios y potenciales**
-System on Chip (SoC) is a powerful embedded system concept that allows more digital integration in the same die at lower power consumption. 
+
+System-on-Chip (SoC) is a powerful embedded system concept that allows more digital integration in the same die at lower power consumption. 
 Companies like Altera (Intel) and Xilinx(AMD) offer a wide range of SoC models which are used by third-party companies like Terasic to source the market 
 with different kits at different levels of integration and performance. integrating Hard Processor Systems (HPS) to build projects for engineers and programmers 
 with low or high levels of knowledge. SoCs allow the designers to merge the best of different digital worlds and programming paradigms like Embedded 
 C and VHDL/Verilog programming languages.  Both architectural can be used independently or even better fully connected.
+
 - high parallelism and speed capabilities of an FGPA with the simplicity of general purpose processor on a single chip.... handling parallel operations
 - heterogeneous system
 - Integral solution for complex application
-- a key 
+
 
 # This Project:
-**Describir porqué proponemos este proyecto**
+**Describir porqué proponemos este proyecto Es clave definir:**
 
-- Aclarar que utilizamos VHDL
-- Que es un wrapper y porqué es importante saber implementarlos.
+- El bus de conexión es de lo más importante - one of the key issues is the communication between heterogeneous architectures.
+- Dada la naturaleze heterogenea es necesario aprender el flujo de trabajo ya que se requieren de varias herramientas. (C compiler, Qsys para integración y quartus)
+- El uso de un Wrapper para instanciar el bus y controlar multiple pherifericos o señales.
+- Uso de VHDL y porqué...
+- (Cierre) A quien va dirigido este tutorial.
 - A quién va dirigido este tutorial, es para personas que ya tienen alguna experiencia trabajando con estos kits o están empezando. que saben algo de C y VHDL
-For those who has basic knowledge in C and VHDL languages and whants to introduce in SoC systems.
-- one of the key issues is the communication between heterogeneous architectures
+	For those who has basic knowledge in C and VHDL languages and whants to introduce in SoC systems.
+
 
 Because of the SOC integration nature is necessary to manage different tools, with different programming paradigms to integrate all the software in the Embedded System. 
 This is not usually an easy task at first. Mastering the SoC design Workflow is crucial to handle more complex projects. 

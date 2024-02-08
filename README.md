@@ -1,12 +1,12 @@
 # System-on-Chip an heterogeneous concept:
 
-System-on-Chip (SoC) technology represent a powerful heterogeneous embedded system paradigm that can leads with more digital blocks integration on  
-on same chip at lower power consumption crucial to address complex projects. 
-Companies like Altera(Intel) and Xilinx(AMD) offers a wide range of SoC models used by third-party companies like Terasic to supply 
-the market with different kits at different levels of integration and performance. 
-Allows the designers to enhance projects performance taking advantage of low latency and parallelism capabilities with the integrated Field Programming Gate Arrays (FPGA) 
-and the use of Hard Processor System (HPS) for high-level task like embedded Operation System (OS),user interfaces designs, extra pheriperals with lesser time constraints.
-SoC systems are well-suited for project with real-time processing requirements; however, they require additional configuration involving various programming languages and integration tools.
+System-on-Chip (SoC) technology represent a powerful heterogeneous embedded system paradigm that can leads with more digital blocks integration on same chip
+at lower power consumption crucial to address complex projects. Companies like Altera(Intel) and Xilinx(AMD) offers a wide range of SoC models used by third-party 
+companies like Terasic to supply the market with different kits at different levels of integration and performance. Allows the designers to enhance projects 
+performance taking advantage of low latency and parallelism capabilities with the integrated Field Programming Gate Arrays (FPGA) and the use of Hard Processor 
+System (HPS) for high-level task like embedded Operation System (OS),user interfaces designs, extra pheriperals with lesser time constraints.
+SoC systems are well-suited for project with real-time processing requirements; however, they require additional configuration involving 
+various programming languages and integration tools.
 
 
 

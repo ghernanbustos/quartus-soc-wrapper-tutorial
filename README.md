@@ -13,7 +13,7 @@ heterogeneous
 
 
 # Avalon Bus connection with IP(Intellectual Property) Block:
-**A quienes va dirigidos/ porqué se propone este tutorial/ **
+**A quienes va dirigidos/ porqué se propone este tutorial**
 
 Both **HPS** and **FPGA** can be used separately but the key issues is the communication between both processing elements. Programming this systems
 involves the use of differents sowftwares provided by the manufactor. This can be difficult for those who are introducing in the use of this technologies. 

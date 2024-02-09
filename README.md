@@ -1,3 +1,7 @@
+**Tener en Cuenta**
+- Si definí en algún lado que es un IP block.
+- Si en la introducción no puedo utilizar una imagen de un SoC. 
+
 # System-on-Chip technology:
 <p align="justify"> 
 <b>System-on-Chip (SoC)</b> represents a powerful  embedded system paradigm able to lead with more digital block integration on the same chip
@@ -10,7 +14,7 @@ different programming languages and integration tools.
 </p>
 
 ## KEYWORDS
-`#FPGA`, `#HPS`, `#Pointers`, `#Memory Mapping`, `#Memory Virtualization`, `#IP Wrappers`, `#POSIX` 
+`#FPGA`, `#HPS`, `#IP Wrappers`, `#POSIX`, `#Memory Virtualization`, `#BUS Interfaces`
 
 # About the project:
 <p align="justify"> 
@@ -20,6 +24,7 @@ and the <b>Qsys</b> system integration tool available within it. Additionally, f
 offering the option of Arm GNU cross-toolchain for the A-profile cores as a C compiler. Both <b>HPS</b> and <b>FPGA</b> can be used separately but the key issue 
 is the communication between both processing elements (Fig 1). Despite embedded IP blocks like the <b>parallel input/output (PIO)</b> with Avalon®  offered by Intel Quartus is significantly 
 more flexible to write a custom one.
+
 This tutorial aims to introduce in SoCs design Bus connection with a practical approach, programming in VHDL a custom <b>"IP Wrapper"</b> controlled by a Firmware running over [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
 </p>
 
@@ -29,13 +34,6 @@ This tutorial aims to introduce in SoCs design Bus connection with a practical a
   <figcaption style="text-align:center;">Fig 1: FPGA with HPS BUS connection diagram.</figcaption>
   </p>
 </figure>
-
-<figure>
-  <img src="your-image.jpg" alt="Your Image">
-
-</figure>
-
-
 
 ## Objectives
 

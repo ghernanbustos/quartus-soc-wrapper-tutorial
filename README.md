@@ -25,21 +25,23 @@ offering the option of Arm GNU cross-toolchain for the A-profile cores as a C co
 is the communication between both processing elements (Fig 1). Despite embedded IP blocks like the <b>parallel input/output (PIO)</b> with Avalon®  offered by Intel Quartus is significantly 
 more flexible to write a custom one.
 
-This tutorial aims to introduce in SoCs design Bus connection with a practical approach, programming in VHDL a custom <b>"IP Wrapper"</b> controlled by a Firmware running over [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
+This tutorial aims to introduce in SoCs design Bus connection with a practical approach, programming in VHDL a custom <b>"IP Wrapper"</b> controlled by a Firmware running over [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project) writing LEDs states and reading Switches position as a pheriperals. 
 </p>
 
 <figure>
   <p align="center">
   <img src="./Images/Soc_schematic_qsys.jpg" width="700">
-  <figcaption style="text-align:center;">Fig 1: FPGA with HPS BUS connection diagram.</figcaption>
   </p>
 </figure>
+<p align="center">
+Fig 1: FPGA with HPS BUS connection diagram.
+</p>
 
 ## Objectives
 
-- Use design tools for the development (SoC) projects.
-- Control peripherals from HPS (Hard Processor System) to FPGA via [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
+- Proficiency in the use of the SoC design tools.
 - Design and implement a custom IP Wrapper.
+- Control peripherals from HPS (Hard Processor System) to FPGA via [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
 - Write and run a software in [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project) to control and send bits frames. 
 
 

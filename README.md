@@ -1,5 +1,6 @@
 # System-on-Chip technology:
 
+<p align="justify"> 
 **System-on-Chip (SoC)** represent a powerful  embedded system paradigm able to lead with more digital blocks integration on same chip
 at lower power consumption, crucial to address complex projects with efficiency. Companies like **Altera(Intel)** and **Xilinx(AMD)** offers a wide range of SoC models used by third-party 
 companies like Terasic to supply the market with different kits at different levels of integration and performance. This products allows the designers to enhance projects 
@@ -7,17 +8,16 @@ performance taking advantage of low latency and parallelism capabilities with th
 System (HPS)** for high-level task like supporting an embedded Operation System (OS), user interfaces designs, extra pheriperals with lesser time constraints.
 SoC systems are well-suited for project with real-time processing requirements; however, they require additional configuration involving 
 differents programming languages and integration tools.
-
+</p>
 
 # Avalon Bus connection Project:
 **A quienes va dirigidos/ porqué se propone este tutorial**
 
-Both **HPS** and **FPGA** can be used separately but the key issues is the communication between both processing elements. Programming this systems
-involves differents softwares. This may be difficult for those who are introducing in the use of this technologies. 
-Two main software tools are required: **_Quartus®_** for programming the FPGA and the **Qsys** system integration tool available within it.
+Both **HPS** and **FPGA** can be used separately but the key issues is the communication between both processing elements.
+Two main software tools, with differents programming paradigms, are required: **_Quartus®_** for programming the FPGA and the **Qsys** system integration tool available within it.
 Additionally, for the HPS, the **Arm DS-5®** integrated development environment (IDE) is used, which offers the option of Arm GNU cross-toolchain 
 for the A-profile cores. In spite of embedded IP blocks like the parallel input/output (PIO) with Avalon®  offered bye Intel Quartus to transfering bit frames,
-is significantly more flexible to write a custom one. 
+is significantly more flexible to write a custom one. This may be difficult for those who are introducing in the use of this technologies, hence,
 **Ahora vamos a explicar que se hace en este trabajo y con VHDL**
 **This project porpuse** **Cierre** Because of this heterogeneus architeture mastering the SoC design Workflow is crucial to handle projects. This tutorial introduce in SoCs systems 
 design in a practical approach to program an IP digital block and connect HPS(master) with FPGA(slave) via Avalon Bus-MM® protocol to control data frames.

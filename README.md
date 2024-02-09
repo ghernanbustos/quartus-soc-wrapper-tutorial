@@ -42,7 +42,7 @@ Fig 1: FPGA with HPS BUS connection diagram.
 - Proficiency in the use of the SoC design tools.
 - Design and implement a custom IP Wrapper.
 - Control peripherals from HPS (Hard Processor System) to FPGA via [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
-- Write and run a software in [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project) to control and send bits frames. 
+- Write and deploy software in [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
 
 
 
@@ -454,13 +454,6 @@ Add the .qip and .sip files after generating the IP core. The .qip will be locat
 - [Systems on Chip Design Toronto University Course.](https://www.ecb.torontomu.ca/~courses/coe838/)
 - [Howard Mao - Tutorial](https://zhehaomao.com/blog/fpga/2013/12/29/sockit-4.html)
 
-## About the Author
-- **Author:** Electronic Engineer Guillermo H. Bustos.
-- **E-MAIL:** ghbustos@famaf.unc.edu.ar / ghernanbustos@gmail.com
-- **University:** FAMAF Universidad Nacional de Córdoba -[Instituto de Física Enrique Gaviola](https://www.famaf.unc.edu.ar/investigaci%C3%B3n/centros-de-investigaci%C3%B3n/instituto-de-fisica-enrique-gaviola/).
-- **Location:** Córdoba - Argentina.
-
-
 ## Qsys and communication between FPGA and HPS
 **Configure FPGA ports manually**:
 In case .tcl file execution fails or doesn't assign correctly the FPGA portmap it is a good practice to set manually _PIN PLANNER_ configuration writing and modify .qsf (Quartus Setting File) in the project. Every port needs _location_ and _instance_ declaration in .qsf.
@@ -477,6 +470,18 @@ In case .tcl file execution fails or doesn't assign correctly the FPGA portmap i
 2. Example FPGA port configuration (physically connected to FPGA):
 
 	`set_location_assignment PIN_J25 -to HPS_DDR3_DQ[0]`
+
+## About the Author
+- **Author:** Electronic Engineer Guillermo H. Bustos.
+- **E-MAIL:** ghbustos@famaf.unc.edu.ar / ghernanbustos@gmail.com
+- **University:** FAMAF Universidad Nacional de Córdoba -[Instituto de Física Enrique Gaviola](https://www.famaf.unc.edu.ar/investigaci%C3%B3n/centros-de-investigaci%C3%B3n/instituto-de-fisica-enrique-gaviola/).
+- **Location:** Córdoba - Argentina.# GitHub Markdown Tutorial
+
+This tutorial is brought to you by Guillermo H. Bustos.
+
+> Copyright © 2024 Guillermo H. Bustos. 
+> All rights reserved. This material may not be reproduced, displayed, modified, or distributed without the express prior written permission of the copyright holder.
+
 
 
 

@@ -1,33 +1,35 @@
 # System-on-Chip technology:
 <p align="justify"> 
-<b>System-on-Chip (SoC)</b> represent a powerful  embedded system paradigm able to lead with more digital blocks integration on same chip
-at lower power consumption, crucial to address complex projects with efficiency. Companies like <b>Altera(Intel)</b> and <b>Xilinx(AMD)</b> offers a wide range of SoC models used by third-party 
-companies like Terasic to supply the market with different kits at different levels of integration and performance. This products allows the designers to enhance projects 
-performance taking advantage of low latency and parallelism capabilities with the integrated <b>Field Programming Gate Arrays (FPGA)</b> and the use of <b>Hard Processor 
-System (HPS)</b> for high-level task like supporting an embedded Operation System (OS), user interfaces designs, extra pheriperals with lesser time constraints.
-SoC systems are well-suited for project with real-time processing requirements; however, they require additional configuration involving 
-differents programming languages and integration tools.
+<b>System-on-Chip (SoC)</b> represents a powerful  embedded system paradigm able to lead with more digital block integration on the same chip
+at lower power consumption, which is crucial to address complex projects with efficiency. Companies like <b>Altera(Intel)</b> and <b>Xilinx(AMD)</b> offers a wide range of SoC models used by third-party 
+companies like Terasic to supply the market with different kits at different levels of integration and performance. This product allows the designers to enhance project 
+performance by taking advantage of low latency and parallelism capabilities with the integrated <b>Field Programming Gate Arrays (FPGA)</b> and the use of <b>Hard Processor 
+System (HPS)</b> for high-level tasks like supporting an embedded Operation System (OS), user interface designs, and extra peripherals with lesser time constraints.
+SoC systems are well-suited for projects with real-time processing requirements; however, they require additional configuration involving 
+different programming languages and integration tools.
 </p>
 
 ## KEYWORDS
 `#Pointers`, `#Memory Mapping`, `#Memory Virtualization`, `#IP Wrappers`,`#POSIX`.
 
-# Avalon Bus connection Project:
+# About the project:
 <p align="justify"> 
-Both <b>HPS</b> and <b>FPGA</b> can be used separately but the key issues is the communication between both processing elements.
-Two main software tools, with different programming paradigms, are required: <b>_Quartus®_</b> for programming the FPGA in VHDL (Hardware Descritor Language) 
+Both <b>HPS</b> and <b>FPGA</b> can be used separately but the key issue is the communication between both processing elements.
+Two main software tools, with different programming paradigms, are required: <b>_Quartus®_</b> for programming the FPGA in VHDL (Hardware Descriptor Language) 
 and the <b>Qsys</b> system integration tool available within it. Additionally, for the HPS, the <b>Arm DS-5®</b> integrated development environment (IDE) is used, 
-which offers the option of Arm GNU cross-toolchain for the A-profile cores. In spite of embedded IP blocks like the parallel input/output (PIO) with Avalon®  offered by
-Intel Quartus to transfers bit frames, is significantly more flexible to write a custom one. Because of this heterogeneus architeture, programming may be difficult 
-for those who are introducing in the use of this technologies, thus mastering the SoC design Workflow is crucial to handle projects.
-This tutorial aims to introduce in SoCs systems design in a practical approach to program in VHDL an IP digital block <b>"IP Wrapper"</b> controlled by a Firmware running over 
-[YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
+which offers the option of Arm GNU cross-toolchain for the A-profile cores as a C compiler. 
+	
+Despite embedded IP blocks like the <b>parallel input/output (PIO)</b> with Avalon®  offered by Intel Quartus is significantly more flexible to write a custom one.
+
+Because of this heterogeneous architecture mastering the SoC design Workflow is crucial to carry on projects but not easy to handle them. 
+
+This tutorial aims to introduce in SoCs design with a practical approach to program in VHDL a custom <b>"IP Wrapper"</b> controlled by a Firmware running over [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
 </p>
 
 <figure>
   <p align="center">
   <img src="./Images/Soc_schematic_qsys.jpg" width="700">
-  <figcaption>Fig_x: FPGA with HPS BUS connection diagram.</figcaption>
+  <figcaption>Fig 1: FPGA with HPS BUS connection diagram.</figcaption>
   </p>
 </figure>
 

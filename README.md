@@ -17,32 +17,18 @@ podemos agregar en algun lado la palabara IP BLOCKS y lo flexible que hacen al d
 
 Both **HPS** and **FPGA** can be used separately but the key issues is the communication between both processing elements. Programming this systems
 involves differents softwares. This may be difficult for those who are introducing in the use of this technologies. 
-Two main softwares are needed. **_Quartus®_** to program FPGA and **Qsys** system integration tool available within, and for HPS **_Arm DS-5®_** ide
-provided with option of using  Arm GNU cross-toolchain for the A-profile cores. 
-
- - checkear como agregar esto -> ip block -control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
- - Buscamos hacer un contraste (ver conectores) para justificar el no uso de un PIO o módulo embebido
- - Uso de VHDL
-**Cierre** Because of this eterogeneus architeture mastering the SoC design Workflow is crucial to handle projects. This tutorial introduce in SoCs systems 
+Two main software tools are required: **_Quartus®_** for programming the FPGA and the **Qsys** system integration tool available within it.
+Additionally, for the HPS, the **Arm DS-5®** integrated development environment (IDE) is used, which offers the option of Arm GNU cross-toolchain 
+for the A-profile cores. In spite of embedded IP blocks like the parallel input/output (PIO) with Avalon®  offered bye Intel Quartus to transfering bit frames,
+is significantly more flexible to write a custom one. 
+**Ahora vamos a explicar que se hace en este trabajo y con VHDL**
+**This project porpuse** **Cierre** Because of this heterogeneus architeture mastering the SoC design Workflow is crucial to handle projects. This tutorial introduce in SoCs systems 
 design in a practical approach. Programming an IP digital block to connect HPS(master) with FPGA(slave) via Avalon Bus-MM® protocol controlled by a compiled firmware running over 
 [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
-
-This project porpuse ...
-- El bus de conexión es de lo más importante - 
-	Having the combination of HPS and FPGA one of the key issues is the communication between heterogeneous architectures. to ensure and optimal interconnection
-	between both processing elements. TO ADDRESS THIS, a bus configuration project is propuse
-- Dada la naturaleze heterogenea es necesario aprender el flujo de trabajo ya que se requieren de varias herramientas. (C compiler, Qsys para integración y quartus)
 - El uso de un Wrapper para instanciar el bus y controlar multiple pherifericos o señales.
 - Uso de VHDL y porqué... ES UN RTL LANGUAGE
-- A quién va dirigido este tutorial, es para personas que ya tienen alguna experiencia trabajando con estos kits o están empezando. que saben algo de C y VHDL
-	For those who has basic knowledge in C and VHDL languages and whants to introduce in SoC systems.
 
-Learn the project design workflow using the Intel FPGA and Arm Toolchain suite. Configure the HPS (Hard Processor System) with Qsys (System Integration Tool) 
-to control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
-
-
-
-
+ 
 <figure>
   <p align="center">
   <img src="./Images/Soc_schematic_qsys.jpg" width="700">
@@ -55,7 +41,7 @@ to control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHD
 
 - A practical approach about the use design tools for the development of System on Chip (SoC) projects.
 - Control peripherals from HPS (Hard Processor System) to FPGA using [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
-- Design and implement an IP Wrapper in VHDL to communicate peripherals.
+- Design and implement a custom IP Wrapper in VHDL to communicate peripherals.
 - Use of embedded C elements, [HWlibs and SoCAL](https://www.rocketboards.org/foswiki/Documentation/HWLib) and [POSIX](https://en.wikipedia.org/wiki/C_POSIX_library) to write and deploy firmware in the Linux Yocto system.
 
 In order to achieve this goals..

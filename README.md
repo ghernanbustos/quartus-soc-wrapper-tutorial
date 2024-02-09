@@ -8,9 +8,6 @@ System (HPS)** for high-level task like supporting an embedded Operation System 
 SoC systems are well-suited for project with real-time processing requirements; however, they require additional configuration involving 
 differents programming languages and integration tools.
 
-heterogeneous
-podemos agregar en algun lado la palabara IP BLOCKS y lo flexible que hacen al desarrollo.
-
 
 # Avalon Bus connection Project:
 **A quienes va dirigidos/ porqué se propone este tutorial**
@@ -23,7 +20,9 @@ for the A-profile cores. In spite of embedded IP blocks like the parallel input/
 is significantly more flexible to write a custom one. 
 **Ahora vamos a explicar que se hace en este trabajo y con VHDL**
 **This project porpuse** **Cierre** Because of this heterogeneus architeture mastering the SoC design Workflow is crucial to handle projects. This tutorial introduce in SoCs systems 
-design in a practical approach. Programming an IP digital block to connect HPS(master) with FPGA(slave) via Avalon Bus-MM® protocol controlled by a compiled firmware running over 
+design in a practical approach to program an IP digital block and connect HPS(master) with FPGA(slave) via Avalon Bus-MM® protocol to control data frames.
+
+controlled by a compiled firmware running over 
 [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
 - El uso de un Wrapper para instanciar el bus y controlar multiple pherifericos o señales.
 - Uso de VHDL y porqué... ES UN RTL LANGUAGE

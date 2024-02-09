@@ -14,7 +14,7 @@ different programming languages and integration tools.
 
 # About the project:
 <p align="justify"> 
-As a consequence of the heterogeneous architecture concept mastering the SoC design Workflow is crucial to successfully carry on projects, however, is challenging at first glance. 
+As a consequence of the heterogeneous architecture concept mastering the SoC design Workflow is mandatory to successfully carry on projects, however, is challenging at first glance. 
 Two main software tools, with different programming paradigms, are required: <b>_Quartus®_</b> for programming the FPGA in VHDL (Hardware Descriptor Language) 
 and the <b>Qsys</b> system integration tool available within it. Additionally, for the HPS, the <b>Arm DS-5®</b> integrated development environment (IDE) is used, 
 offering the option of Arm GNU cross-toolchain for the A-profile cores as a C compiler. Both <b>HPS</b> and <b>FPGA</b> can be used separately but the key issue 

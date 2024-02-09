@@ -27,7 +27,6 @@ This tutorial aims to introduce in SoCs design Bus connection with a practical a
   <p align="center">
   <img src="./Images/Soc_schematic_qsys.jpg" width="700">
   <figcaption style="text-align:center;">Fig 1: FPGA with HPS BUS connection diagram.</figcaption>
-  <figcaption>Fig 1: FPGA with HPS BUS connection diagram.</figcaption>
   </p>
 </figure>
 

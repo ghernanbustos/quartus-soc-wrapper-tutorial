@@ -11,34 +11,26 @@ differents programming languages and integration tools.
 </p>
 
 # Avalon Bus connection Project:
-**A quienes va dirigidos/ porqué se propone este tutorial**
 
 Both **HPS** and **FPGA** can be used separately but the key issues is the communication between both processing elements.
-Two main software tools, with differents programming paradigms, are required: **_Quartus®_** for programming the FPGA and the **Qsys** system integration tool available within it.
-Additionally, for the HPS, the **Arm DS-5®** integrated development environment (IDE) is used, which offers the option of Arm GNU cross-toolchain 
-for the A-profile cores. In spite of embedded IP blocks like the parallel input/output (PIO) with Avalon®  offered bye Intel Quartus to transfering bit frames,
-is significantly more flexible to write a custom one. This may be difficult for those who are introducing in the use of this technologies, hence,
-**Ahora vamos a explicar que se hace en este trabajo y con VHDL**
-**This project porpuse** **Cierre** Because of this heterogeneus architeture mastering the SoC design Workflow is crucial to handle projects. This tutorial introduce in SoCs systems 
-design in a practical approach to program an IP digital block and connect HPS(master) with FPGA(slave) via Avalon Bus-MM® protocol to control data frames.
-
-controlled by a compiled firmware running over 
+Two main software tools, with different programming paradigms, are required: **_Quartus®_** for programming the FPGA in VHDL (Hardware Descritor Language) 
+and the **Qsys** system integration tool available within it. Additionally, for the HPS, the **Arm DS-5®** integrated development environment (IDE) is used, 
+which offers the option of Arm GNU cross-toolchain for the A-profile cores. In spite of embedded IP blocks like the parallel input/output (PIO) with Avalon®  offered by
+Intel Quartus to transfers bit frames, is significantly more flexible to write a custom one. Because of this heterogeneus architeture, programming may be difficult 
+for those who are introducing in the use of this technologies, thus mastering the SoC design Workflow is crucial to handle projects.
+This tutorial introduce in SoCs systems design in a practical approach to program in VHDL an IP digital block "IP Wrapper" controlled by a Firmware running over 
 [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
-- El uso de un Wrapper para instanciar el bus y controlar multiple pherifericos o señales.
-- Uso de VHDL y porqué... ES UN RTL LANGUAGE
-
  
 <figure>
   <p align="center">
   <img src="./Images/Soc_schematic_qsys.jpg" width="700">
-  <figcaption>Fig_x: DE0 Nano SoC</figcaption>
+  <figcaption>Fig_x: FPGA with HPS BUS connection diagram.</figcaption>
   </p>
 </figure>
 
-
 ## Objectives
 
-- A practical approach about the use design tools for the development of System on Chip (SoC) projects.
+- Use design tools for the development (SoC) projects.
 - Control peripherals from HPS (Hard Processor System) to FPGA using [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
 - Design and implement a custom IP Wrapper in VHDL to communicate peripherals.
 - Use of embedded C elements, [HWlibs and SoCAL](https://www.rocketboards.org/foswiki/Documentation/HWLib) and [POSIX](https://en.wikipedia.org/wiki/C_POSIX_library) to write and deploy firmware in the Linux Yocto system.

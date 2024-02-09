@@ -38,7 +38,7 @@ This tutorial aims to introduce in SoCs systems design in a practical approach t
 - Design and implement a custom IP Wrapper.
 - Write and run a software in [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project) to control and send bits frames. 
 
-In order to achieve this goals..
+
 
 ## License
 

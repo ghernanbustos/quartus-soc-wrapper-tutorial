@@ -51,7 +51,7 @@ GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007
 
 ## Hardware System
 
-The [DE0-Nano-SoC Kit/Atlas-SoC Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941) kit selected for this tutorial features:
+The [DE0-Nano-SoC Kit/Atlas-SoC Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941) kit was selected for this tutorial and features:
 - FPGA: Altera Cyclone® V SE 5CSEMA4U23C6N device
 - HPS: 925MHz Dual-core ARM Cortex-A9 processor
 - List of some pheriperals
@@ -61,7 +61,6 @@ The [DE0-Nano-SoC Kit/Atlas-SoC Kit](https://www.terasic.com.tw/cgi-bin/page/arc
 	- 12-Bit ADC
 	- Switches, Buttons and Indicators
 	- ...
-
 Although it has been discontinued, it is perfectly compatible with the new updated [DE10-Nano Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=165&No=1046#contents) version.
 
 <figure>
@@ -81,23 +80,20 @@ Fig x: Fig_x: Physical Board.
 Fig_x: Pheriperal connected diagram to the SoC.
 </p>
 
-## Arm and Intel Quartus suit Enviroment
+## Arm and Intel Quartus suit Enviroment 
 [Intel® SoC FPGA Embedded Development Suite (SoC EDS)](https://www.intel.com/content/www/us/en/docs/programmable/683187/20-1/introduction-to-the-soc-fpga-embedded.html) 
 
 **Software Version Installed**:
-
-Before starting to work, be sure to install all the softwares listed above
-- S.O: Windows 10
+Before starting to work, be sure to install all the software listed above
 - Quartus Lite Edition 22.1std  
 - Soc Embedded design suite 20.1
 - Arm DS ide V DS-5 Version: 5.29.3
 	-  [How to add ARM GNU Toolchain to DS-5](https://developer.arm.com/documentation/102612/0100/DS-5-settings)
 	-   Compiler Version: [gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf](https://developer.arm.com/downloads/-/gnu-a/10-3-2021-07)  
-- In our case we run everythin in window system hence [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install) (WSL) installation is needed.
-
+- In this project Window 10® system was preferred hence [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install) (WSL) installation is needed.
 
 > [!WARNING]
-> Run all softwares with **admin permissions** to avoid issues during ejecution or compilations.
+> To avoid file accessing issues run all the software with **admin permissions**.
 
 > [!CAUTION]
 > Install Windows Subsystem for Linux (WSL) to avoid issues with Qsys compilation in Quartus Software.

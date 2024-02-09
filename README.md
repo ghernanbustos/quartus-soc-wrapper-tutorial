@@ -14,14 +14,13 @@ different programming languages and integration tools.
 
 # About the project:
 <p align="justify"> 
-Both <b>HPS</b> and <b>FPGA</b> can be used separately but the key issue is the communication between both processing elements.
+As a consequence of the heterogeneous architecture concept mastering the SoC design Workflow is crucial to successfully carry on projects, however, is challenging at first glance. 
 Two main software tools, with different programming paradigms, are required: <b>_Quartus®_</b> for programming the FPGA in VHDL (Hardware Descriptor Language) 
 and the <b>Qsys</b> system integration tool available within it. Additionally, for the HPS, the <b>Arm DS-5®</b> integrated development environment (IDE) is used, 
-which offers the option of Arm GNU cross-toolchain for the A-profile cores as a C compiler. 
-	
-Despite embedded IP blocks like the <b>parallel input/output (PIO)</b> with Avalon®  offered by Intel Quartus is significantly more flexible to write a custom one.
+offering the option of Arm GNU cross-toolchain for the A-profile cores as a C compiler. Both <b>HPS</b> and <b>FPGA</b> can be used separately but the key issue 
+is the communication between both processing elements.	Despite embedded IP blocks like the <b>parallel input/output (PIO)</b> with Avalon®  offered by Intel Quartus is significantly more flexible to write a custom one.
 
-Because of this heterogeneous architecture mastering the SoC design Workflow is crucial to carry on projects but not easy to handle them. 
+
 
 This tutorial aims to introduce in SoCs design with a practical approach to program in VHDL a custom <b>"IP Wrapper"</b> controlled by a Firmware running over [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
 </p>

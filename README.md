@@ -1,5 +1,4 @@
 # System-on-Chip technology:
-
 <p align="justify"> 
 <b>System-on-Chip (SoC)</b> represent a powerful  embedded system paradigm able to lead with more digital blocks integration on same chip
 at lower power consumption, crucial to address complex projects with efficiency. Companies like <b>Altera(Intel)</b> and <b>Xilinx(AMD)</b> offers a wide range of SoC models used by third-party 
@@ -10,17 +9,21 @@ SoC systems are well-suited for project with real-time processing requirements; 
 differents programming languages and integration tools.
 </p>
 
-# Avalon Bus connection Project:
+## KEYWORDS
+`#Pointers`, `#Memory Mapping`, `#Memory Virtualization`, `#IP Wrappers`,`#POSIX`.
 
-Both **HPS** and **FPGA** can be used separately but the key issues is the communication between both processing elements.
-Two main software tools, with different programming paradigms, are required: **_Quartus®_** for programming the FPGA in VHDL (Hardware Descritor Language) 
-and the **Qsys** system integration tool available within it. Additionally, for the HPS, the **Arm DS-5®** integrated development environment (IDE) is used, 
+# Avalon Bus connection Project:
+<p align="justify"> 
+Both <b>HPS</b> and <b>FPGA</b> can be used separately but the key issues is the communication between both processing elements.
+Two main software tools, with different programming paradigms, are required: <b>_Quartus®_</b> for programming the FPGA in VHDL (Hardware Descritor Language) 
+and the <b>Qsys</b> system integration tool available within it. Additionally, for the HPS, the <b>Arm DS-5®</b> integrated development environment (IDE) is used, 
 which offers the option of Arm GNU cross-toolchain for the A-profile cores. In spite of embedded IP blocks like the parallel input/output (PIO) with Avalon®  offered by
 Intel Quartus to transfers bit frames, is significantly more flexible to write a custom one. Because of this heterogeneus architeture, programming may be difficult 
 for those who are introducing in the use of this technologies, thus mastering the SoC design Workflow is crucial to handle projects.
-This tutorial introduce in SoCs systems design in a practical approach to program in VHDL an IP digital block "IP Wrapper" controlled by a Firmware running over 
+This tutorial aims to introduce in SoCs systems design in a practical approach to program in VHDL an IP digital block <b>"IP Wrapper"</b> controlled by a Firmware running over 
 [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
- 
+</p>
+
 <figure>
   <p align="center">
   <img src="./Images/Soc_schematic_qsys.jpg" width="700">
@@ -31,9 +34,9 @@ This tutorial introduce in SoCs systems design in a practical approach to progra
 ## Objectives
 
 - Use design tools for the development (SoC) projects.
-- Control peripherals from HPS (Hard Processor System) to FPGA using [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
-- Design and implement a custom IP Wrapper in VHDL to communicate peripherals.
-- Use of embedded C elements, [HWlibs and SoCAL](https://www.rocketboards.org/foswiki/Documentation/HWLib) and [POSIX](https://en.wikipedia.org/wiki/C_POSIX_library) to write and deploy firmware in the Linux Yocto system.
+- Control peripherals from HPS (Hard Processor System) to FPGA via [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
+- Design and implement a custom IP Wrapper.
+- Write and run a software in [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project) to control and send bits frames. 
 
 In order to achieve this goals..
 
@@ -405,10 +408,9 @@ Add the .qip and .sip files after generating the IP core. The .qip will be locat
 >  HW_REGS_MASK is mandatory to avoid Segmentation Fail during the software execution.
 
 ## C Demo Code:
+[HWlibs and SoCAL](https://www.rocketboards.org/foswiki/Documentation/HWLib) and [POSIX](https://en.wikipedia.org/wiki/C_POSIX_library) to write and deploy firmware in the Linux Yocto system.
 
-## KEYWORDS
-- Pointers, Preprocessor directives, Memory Mapping, memory virtualization, void pointers, pointer to null, sleep/usleep function,
-POSIX
+
 
 
 ## Project folder structure:

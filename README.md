@@ -5,7 +5,7 @@
 at lower power consumption, crucial to address complex projects with efficiency. Companies like <b>Altera(Intel)</b> and <b>Xilinx(AMD)</b> offers a wide range of SoC models used by third-party 
 companies like Terasic to supply the market with different kits at different levels of integration and performance. This products allows the designers to enhance projects 
 performance taking advantage of low latency and parallelism capabilities with the integrated <b>Field Programming Gate Arrays (FPGA)</b> and the use of <b>Hard Processor 
-System (HPS)<b/> for high-level task like supporting an embedded Operation System (OS), user interfaces designs, extra pheriperals with lesser time constraints.
+System (HPS)</b> for high-level task like supporting an embedded Operation System (OS), user interfaces designs, extra pheriperals with lesser time constraints.
 SoC systems are well-suited for project with real-time processing requirements; however, they require additional configuration involving 
 differents programming languages and integration tools.
 </p>

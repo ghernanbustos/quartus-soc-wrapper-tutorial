@@ -1,6 +1,7 @@
 **Tener en Cuenta**
 - Si definí en algún lado que es un IP block.
-- Si en la introducción no puedo utilizar una imagen de un SoC. 
+- Si en la introducción no puedo utilizar una imagen de un SoC.
+- [MarkDown tutorial CopyRight](https://www.bing.com/search?pglt=675&q=how+to+set+a+copyright+in+github+markdown+tutorial+besides+the+project+license&cvid=562e4c3d608044d8a4d644574449a382&gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBCTEzMDUwajBqMagCALACAA&FORM=ANNTA1&PC=U531)
 
 # System-on-Chip technology:
 <p align="justify"> 
@@ -14,7 +15,7 @@ different programming languages and integration tools.
 </p>
 
 ## KEYWORDS
-`#FPGA`, `#HPS`, `#IP Wrappers`, `#POSIX`, `#Memory Virtualization`, `#BUS Interfaces`
+`#SoC-FPGA systems`, `#IP Wrappers`, `#POSIX`, `#Memory Virtualization`, `#BUS Interfaces`,`#Linux Yocto`
 
 # About the project:
 <p align="justify"> 
@@ -44,8 +45,6 @@ Fig 1: FPGA with HPS BUS connection diagram.
 - Control peripherals from HPS (Hard Processor System) to FPGA via [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
 - Write and deploy software in [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
 
-
-
 ## License
 
 GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007
@@ -53,27 +52,34 @@ GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007
 ## Hardware System
 
 The [DE0-Nano-SoC Kit/Atlas-SoC Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941) kit selected for this tutorial features:
-	- FPGA modelo
-	- HPS modelo
-	- List of some pheriperals
+- FPGA: Altera Cyclone® V SE 5CSEMA4U23C6N device
+- HPS: 925MHz Dual-core ARM Cortex-A9 processor
+- List of some pheriperals
+	- 1GB (2x256Mx16) DDR3 SDRAM on HPS
+	- Micro SD card socket on HPS
+	- One USB 2.0 OTG
+	- 12-Bit ADC
+	- Switches, Buttons and Indicators
+	- ...
 
-Although it has been discontinued, it is perfectly compatible with [DE10-Nano Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=165&No=1046#contents)
+Although it has been discontinued, it is perfectly compatible with the new updated [DE10-Nano Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=165&No=1046#contents) version.
 
-- Lectura de https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941 y describir los features del kit.
-- Descrbir el hardware
 <figure>
   <p align="center">
   <img src="./Images/DE0_NANO_SOC.jpg" width="700">
-  <figcaption>Fig_x: Physical Board</figcaption>
   </p>
 </figure>
-
+<p align="center">
+Fig x: Fig_x: Physical Board.
+</p>
 <figure>
   <p align="center">
   <img src="./Images/DE0_NANO_SOC_SCHEMATIC.png" width="700">
-  <figcaption>Fig_x: Pheriperal connected diagram to the SoC</figcaption>
   </p>
 </figure>
+<p align="center">
+Fig_x: Pheriperal connected diagram to the SoC.
+</p>
 
 ## Arm and Intel Quartus suit Enviroment
 [Intel® SoC FPGA Embedded Development Suite (SoC EDS)](https://www.intel.com/content/www/us/en/docs/programmable/683187/20-1/introduction-to-the-soc-fpga-embedded.html) 

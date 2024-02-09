@@ -16,9 +16,10 @@ podemos agregar en algun lado la palabara IP BLOCKS y lo flexible que hacen al d
 **A quienes va dirigidos/ porqué se propone este tutorial**
 
 Both **HPS** and **FPGA** can be used separately but the key issues is the communication between both processing elements. Programming this systems
-involves differents softwares provided by the manufactor. This can be difficult for those who are introducing in the use of this technologies. 
-Two main softwares from the manufaturer are needed. **_Quartus®_** to program FPGA and **Qsys** system integration tool available within, for HPS **_Arm DS-5®_** ide
-is provided with option of using  Arm GNU cross-toolchain for the A-profile cores. 
+involves differents softwares. This may be difficult for those who are introducing in the use of this technologies. 
+Two main softwares are needed. **_Quartus®_** to program FPGA and **Qsys** system integration tool available within, and for HPS **_Arm DS-5®_** ide
+provided with option of using  Arm GNU cross-toolchain for the A-profile cores. 
+
  - checkear como agregar esto -> ip block -control LEDs via the Avalon MM Bus Interface instantiated by a Wrapper in VHDL, rather than using the PIO Qsys module. 
  - Buscamos hacer un contraste (ver conectores) para justificar el no uso de un PIO o módulo embebido
  - Uso de VHDL

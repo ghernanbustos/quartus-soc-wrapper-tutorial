@@ -179,28 +179,36 @@ Be sure to install all the software listed above
 	```
 
 3. **IP Wrapper:** 
-
-<p align="justify"> 
-<b>Intellectual property (IP)</b> cores are  portable digital logic modules mainly developed in hardware description languages (HDLs) like VHDL or Verilog that 
-can be deploy in any FPGA. Every module has it's own communication protocol to connect and synchronize with others. 
-
-<b>Qsys</b> 
-</p>
-
 - Que es un IP core, 
-- Dado que la cantidad de IP Cores con interfaces propias es infinita, dificilmente se puedan adapatar a un ON CHIP-BUS, es por ello que se requiere del uso de 
+- Dado que la cantidad de IP Cores con interfaces propias es infinita, dificilmente se puedan adaptar a un ON CHIP-BUS, es por ello que se requiere del uso de 
 	wrappers **The wrapper-based approach**
 - IP CORES complying with standar AVALON protocol can not be connected to others buses without extra logic
-- porqué utilizar el propio y no el módulo PIO que también cumple la misma función. Justificar porqué utilizamos este.
-- Most of the communication in embedded systems /current SoCs/ are based on ON CHIP BUSES. In case Intel Altera Avalon Bus MM is one of the type.
+- Most of the communication in embedded systems /current SoCs/ are based on ON-CHIP buses, standar communication. In case Intel Altera Avalon Bus MM is one of the type.
 - We designed an IP wrapper for Avalon Bus MM-based to handle/to deal with communication
-- Since different reusable IP cores may not be developed based on the on-chip network.
+- Since different reusable IP cores may not be developed based on the on-chip network. To reuse IP cores extra logic is needed to interfacing the protocol communication. 
+	thus a wrapper is suitable.
 - IP Cores support reuse design 
+- To support control flow signals
+- Por qué utilizar el propio y no el módulo PIO que también cumple la misma función. Justificar porqué utilizamos este.
+- Physical Bus protocol
 
+<p align="justify"> 
+<b>Intellectual property (IP)</b> cores are logic-gate modules developed in hardware description languages (HDLs) like VHDL (used in this project) or Verilog that
+can be synthetized in any FPGA or SoC systems. As these modules are reusable, they are widely employed from straightforward to complex projects. Since SoCs internal 
+communication is mostly based in **on-chip buses** some modules may not complies with bus protocol interface, hence, extra logic is necessary and here is where
+**wrapper-based** approach is convenient making ip core independent on bus protocol but in constrast, access latencies may increase so optimization is needed when timming
+is critical.
+</p>
 
-The WRAPPER is an Intelectually Property (IP) core necessary to connect HPS(master) to FPGA(slave) via Avalon Bus and is able to multiplexing writing/reading signals 
-to comunicate and control peripherals. Usually, communication in current SoCs are based on buses where at least three groups of signals defined 
-by _Address_, _Data_ and _Control_. Avalon MM bus is not the exception so:
+<p align="justify"> 
+<b>The **WRAPPER** IP core is necessary to connect HPS(master) to FPGA(slave) via Avalon Bus and is able to multiplexing writing/reading signals 
+to comunicate and control peripherals embedded in FPGA fabric. 
+If the ip core communication interface complies with the Avalon Bus, can be connnected if not, extra logic is required to set the communication. This is where 
+the wrappers is usefull. There are a wide amount of IP blocks ready to use but not compling the bus standar. To handle the communication between modules a wrapper
+is needed.
+</p> 
+
+Usually, communication in current SoCs are based on buses where at least three groups of signals defined by _Address_, _Data_ and _Control_. Avalon MM bus is not the exception so:
 	
 | Group of Signals              |              Signals			      |
 |-------------------------------|---------------------------------------------|
@@ -210,10 +218,13 @@ by _Address_, _Data_ and _Control_. Avalon MM bus is not the exception so:
 	
 There are more configurable signals avaible in Avalon Bus-MM® protocol depending on your design but the ones in the table are enough to synchronize a comunication. 
 FPGA source with three kind of Avalon Buses.
-If the ip core communication interface complies with the Avalon Bus, can be connnected if not, extra logic is required to set the communication. This is where 
-the wrappers is usefull. There are a wide amount of IP blocks ready to use but not compling the bus standar. To handle the communication between modules a wrapper
-is needed.
+
 Show a more generic DIAGRAM, and explain how wrapper interface different signals from one or more IP CORES.
+
+
+> [!TIP]	
+> Note: Avalon® interfaces are an open standard. No license or royalty is required to develop and sell products that use or are based on Avalon® interfaces.
+
 
 > [!TIP]	
 > Is recommended to write the ports name as named in 

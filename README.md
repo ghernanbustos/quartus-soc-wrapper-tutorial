@@ -179,14 +179,24 @@ Be sure to install all the software listed above
 	```
 
 3. **IP Wrapper:** 
+
+<p align="justify"> 
+<b>Intellectual property (IP)</b> cores are  portable digital logic modules mainly developed in hardware description languages (HDLs) like VHDL or Verilog that 
+can be deploy in any FPGA. Every module has it's own communication protocol to connect and synchronize with others. 
+
+<b>Qsys</b> 
+</p>
+
 - Que es un IP core, 
 - Dado que la cantidad de IP Cores con interfaces propias es infinita, dificilmente se puedan adapatar a un ON CHIP-BUS, es por ello que se requiere del uso de 
 	wrappers **The wrapper-based approach**
 - IP CORES complying with standar AVALON protocol can not be connected to others buses without extra logic
-- Qué es un Wrapper en forma más abstracta
 - porqué utilizar el propio y no el módulo PIO que también cumple la misma función. Justificar porqué utilizamos este.
 - Most of the communication in embedded systems /current SoCs/ are based on ON CHIP BUSES. In case Intel Altera Avalon Bus MM is one of the type.
 - We designed an IP wrapper for Avalon Bus MM-based to handle/to deal with communication
+- Since different reusable IP cores may not be developed based on the on-chip network.
+- IP Cores support reuse design 
+
 
 The WRAPPER is an Intelectually Property (IP) core necessary to connect HPS(master) to FPGA(slave) via Avalon Bus and is able to multiplexing writing/reading signals 
 to comunicate and control peripherals. Usually, communication in current SoCs are based on buses where at least three groups of signals defined 
@@ -227,7 +237,7 @@ Show a more generic DIAGRAM, and explain how wrapper interface different signals
 		);
 	end ip_wrapper;
 	```
-**Necesitamos aclarar sobre el tipo de IP wrapper, de lo sencillo que resulta el ejemplo**	
+**Necesitamos aclarar sobre el tipo de IP wrapper, de lo sencillo que resulta el ejemplo pero la importancia de cuan expandible es su aplicación**	
 **In this example**, the wrapper is able to send and write data to concuits ports(physical connection outside the SoC) connected to physical devices like switches and LEDs.
 Depending on the the C language function `alt_write_word() and alt_read_word()` sourced by HwLibs the firmware can access to the Switches and registers states (shown later). 
 	

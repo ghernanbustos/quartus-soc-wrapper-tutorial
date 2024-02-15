@@ -191,18 +191,20 @@ Be sure to install all the software listed above
 
 <p align="justify"> 
 <b>Intellectual property (IP)</b> cores are logic-gate modules developed in hardware description languages (HDLs) like VHDL (used in this project) or Verilog that
-can be synthetized in any FPGA or SoC systems. As these modules are reusable, they are widely employed from straightforward to complex projects. Since SoCs internal 
+can be synthesized in any FPGA or SoC systems. As these modules are reusable, they are widely employed from straightforward to complex projects. Since SoCs internal 
 communication is mostly based in <b>on-chip buses</b> some modules may not complies with bus protocol interface, hence, extra logic is necessary and here is where
 <b>wrapper-based</b> approach is convenient making ip core independent on bus protocol but in constrast, access latencies may increase so optimization is needed when timming
 is critical.
 </p>
 
 <p align="justify"> 
-<b>The WRAPPER IP core is necessary to connect HPS(master) to FPGA(slave) via Avalon Bus and is able to multiplexing writing/reading signals 
+Intel Altera features <b>Avalon®</b> interface family
+
+The WRAPPER IP core is necessary to connect HPS(master) to FPGA(slave) via Avalon Bus and is able to multiplexing writing/reading signals 
 to comunicate and control peripherals embedded in FPGA fabric. 
 </p> 
 
-Usually, communication in current SoCs are based on buses where at least three groups of signals defined by _Address_, _Data_ and _Control_. Avalon MM bus is not the exception so:
+Bus communication defines three groups of signals:  _Address_, _Data_ and _Control_. Avalon MM bus is not the exception so:
 	
 | Group of Signals              |              Signals			      |
 |-------------------------------|---------------------------------------------|

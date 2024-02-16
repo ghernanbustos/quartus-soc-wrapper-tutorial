@@ -198,10 +198,10 @@ is critical.
 </p>
 
 **Show a more generic DIAGRAM, and explain how wrapper interface different signals from one or more IP CORES.**
-
+[Avalon®](https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html)
 <p align="justify">
-Intel Altera features [Avalon®](https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html) bus family with at least 
-seven interfaces to handle DSP(Digital Signal Processing) data transmition, Host(Master)-Agent(Slave) connections, interrupt signals, clocks and resets. The interface used is 
+Intel Altera features <a href="https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html">Avalon®</a> 
+ bus family with at least seven interfaces to handle DSP(Digital Signal Processing) data transmition, Host(Master)-Agent(Slave) connections, interrupt signals, clocks and resets. The interface used is 
 <b>Avalon® Memory Mapped</b> an address-based read/write instantiated through the <b>IP wrapper</b> necessary to connect HPS as master with FPGA as slave to control peripherals 
 embedded in FPGA fabric  
 </p>

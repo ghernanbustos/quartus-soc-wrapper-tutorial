@@ -197,7 +197,7 @@ is critical.
 
 <figure>
   <p align="center">
-  <img src="wrapper_generic_diagram.jpg" width="800">
+  <img src="./Images/wrapper_generic_diagram.jpg" width="800">
   <figcaption>Fig X: Generic wrapper diagram</figcaption>
   </p>
 </figure>	

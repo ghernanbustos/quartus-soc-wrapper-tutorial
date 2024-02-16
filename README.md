@@ -10,7 +10,7 @@ at lower power consumption, which is crucial to address complex projects with ef
 companies like Terasic to supply the market with different kits at different levels of integration and performance. This product allows the designers to enhance project 
 performance by taking advantage of low latency and parallelism capabilities with the integrated <b>Field Programming Gate Arrays (FPGA)</b> and the use of <b>Hard Processor 
 System (HPS)</b> for high-level tasks like supporting an embedded Operation System (OS), user interface designs, and extra peripherals with lesser time constraints.
-SoC systems are well-suited for projects with real-time processing requirements; however, they require additional configuration involving 
+SoC are well-suited for projects with real-time processing requirements; however, they require additional configuration involving 
 different programming languages and integration tools.
 </p>
 
@@ -100,6 +100,7 @@ Be sure to install all the software listed above
 > [!CAUTION]
 > Install Windows Subsystem for Linux (WSL) to avoid issues with Qsys compilation in Quartus Software.
 > `Error: border: Error during execution of script generate_hps_sdram.tcl: seq: Nios II Command Shell.bat requires Windows Subsystem for Linux (WSL) to run.`
+> Ensure to have Virtualization Enable from BIOS. The state can be checked from Windows Task Manager.
 
 > [!TIP]
 > Videos
@@ -192,7 +193,12 @@ communication is mostly based in <b>on-chip buses</b> some modules may not compl
 is critical.
 </p>
 
-**Show a more generic DIAGRAM**
+<figure>
+  <p align="center">
+  <img src="    .jpg" width="800">
+  <figcaption>Fig X: Generic wrapper diagram</figcaption>
+  </p>
+</figure>	
 
 <p align="justify">
 Intel Altera features <a href="https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html">Avalon®</a> 
@@ -230,11 +236,12 @@ Thats why designing a custom wrapper is prefered than using the embedded modules
 by PIO core as well.
 </p>
 
-<p align="justify"> 
-<b>Analyzing Wrapper code:</b>
-</p>
-The source file can be found in ..FPGA-leds/ipcores/ip_wrapper.vhd. Entity block defines PORTs signal where Buses signals instantiation is able naming them as technical 
-reference manual. Conduits signals are in charge to read/write off-chips data. In this case LEDs and Switches states accessing.
+	- **Analyzing Wrapper code:**
+		<p align="justify"> 
+		The source file can be found in ..FPGA-leds/ipcores/ip_wrapper.vhd. Entity block defines PORTs signal where Buses signals instantiation is able naming them as technical 
+		reference manual. Conduits signals are in charge to read/write off-chips data. In this case LEDs and Switches states accessing.
+		</p>
+
 
 	```
 	entity ip_wrapper is 

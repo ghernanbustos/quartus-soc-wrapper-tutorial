@@ -192,39 +192,45 @@ Be sure to install all the software listed above
 <p align="justify"> 
 <b>Intellectual property (IP)</b> cores are logic-gate modules developed in hardware description languages (HDLs) like VHDL (used in this project) or Verilog that
 can be synthesized in any FPGA or SoC systems. As these modules are reusable, they are widely employed from straightforward to complex projects. Since SoCs internal 
-communication is mostly based in <b>on-chip buses</b> some modules may not complies with bus protocol interface, hence, extra logic is necessary and here is where
-<b>wrapper-based</b> approach is convenient making ip core independent on bus protocol but in constrast, access latencies may increase so optimization is needed when timming
+communication is mostly based in <b>on-chip buses</b> some modules may not complies with bus protocol interface, hence, extra logic is necessary where
+<b>wrapper-based</b> approach is convenient to independent ip core from on-chip bus protocol but in constrast, access latencies may increase so optimization is needed when timming
 is critical.
 </p>
 
+**Show a more generic DIAGRAM, and explain how wrapper interface different signals from one or more IP CORES.**
+
+<p align="justify">
+Intel Altera features [Avalon®](https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html) bus family with at least 
+seven interfaces to handle DSP(Digital Signal Processing) data transmition, Host(Master)-Agent(Slave) connections, interrupt signals, clocks and resets. The interface used is 
+<b>Avalon® Memory Mapped</b> an address-based read/write instantiated through the <b>IP wrapper</b> necessary to connect HPS as master with FPGA as slave to control peripherals 
+embedded in FPGA fabric  
+</p>
+
+> [!NOTE]	
+> Note: Avalon® interfaces are an open standard. No license or royalty is required to develop and sell products that use or are based on Avalon® interfaces.
+
 <p align="justify"> 
-Intel Altera features <b>Avalon®</b> interface family
-
-The WRAPPER IP core is necessary to connect HPS(master) to FPGA(slave) via Avalon Bus and is able to multiplexing writing/reading signals 
-to comunicate and control peripherals embedded in FPGA fabric. 
-</p> 
-
-Bus communication defines three groups of signals:  _Address_, _Data_ and _Control_. Avalon MM bus is not the exception so:
+In general embedded on-chip buses defines three groups of signals:  _Address_, _Data_ and _Control_. Avalon MM bus is not the exception and adding 
+_Counduits_ type able to groups signals  that do not fit into any of the other Avalon® types:
+</p>
 	
 | Group of Signals              |              Signals			      |
 |-------------------------------|---------------------------------------------|
 | Address			| `avs_s0_address`			      |
 | Data				| `avs_s0_readdata, avs_s0_writedata`         |
 | Control			| `avs_s0_read, avs_s0_write`                 |
-	
-There are more configurable signals avaible in Avalon Bus-MM® protocol depending on your design but the ones in the table are enough to synchronize a comunication. 
-FPGA source with three kind of Avalon Buses.
-
-Show a more generic DIAGRAM, and explain how wrapper interface different signals from one or more IP CORES.
-
-
-> [!NOTE]	
-> Note: Avalon® interfaces are an open standard. No license or royalty is required to develop and sell products that use or are based on Avalon® interfaces.
+| Conduit			| `leds_state_read, leds_state_out`           |	
 
 > [!TIP]	
 > Is recommended to write the ports name as named in 
 > [Avalon® Interface Specifications](https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html).
 > to act as a keyword to make it detectable in Qsys integration tool. However, manually configuration might be needed to ensure right functionally.
+
+
+**Si bien Altera provee del PIO que ya dispone de uan interfaz integrada para el Avalon MM nosotros diseñamos la propia. Y damos inicio a la explicación del código...**
+
+
+To instantiate the BUS interface ...
 
 	```
 	entity ip_wrapper is 

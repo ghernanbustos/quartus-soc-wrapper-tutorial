@@ -313,7 +313,7 @@ end behavioral;
 	
 <figure>
   <p align="center">
-  <img src="./Images/ip_wrapper_diagram.jpg" width="800">
+  <img src="./Images/ip_wrapper_diagram.jpg" width="900">
   </p>
 </figure>
 <p align="center">

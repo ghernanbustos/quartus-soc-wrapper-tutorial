@@ -189,16 +189,18 @@ Be sure to install all the software listed above
 <figure>
   <p align="center">
   <img src="./Images/wrapper_generic_diagram.jpg" width="750">
-  <figcaption>Fig X: SoC and Wrapper diagram interfacing IP cores.</figcaption>
   </p>
-</figure>	
+</figure>
+<p align="center">
+	Fig X: SoC and Wrapper diagram interfacing IP cores.
+</p>	
 
-	<p align="justify">
-	Intel Altera features <a href="https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html">Avalon®</a> 
-	 bus family with at least seven interfaces to handle DSP(Digital Signal Processing) data transmition, Host(Master)-Agent(Slave) connections, control off-chips devices, attend 
-	 interrupt signals, clocks and resets. The interface used is <b>Avalon® Memory Mapped</b> an address-based read/write instantiated through the <b>IP wrapper</b> necessary
-	 to connect HPS as master with FPGA as slave to control peripherals embedded in FPGA fabric.
-	</p>
+<p align="justify">
+Intel Altera features <a href="https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html">Avalon®</a> 
+ bus family with at least seven interfaces to handle DSP(Digital Signal Processing) data transmition, Host(Master)-Agent(Slave) connections, control off-chips devices, attend 
+ interrupt signals, clocks and resets. The interface used is <b>Avalon® Memory Mapped</b> an address-based read/write instantiated through the <b>IP wrapper</b> necessary
+ to connect HPS as master with FPGA as slave to control peripherals embedded in FPGA fabric.
+</p>
 
 > [!NOTE]	
 > Note: Avalon® interfaces are an open standard. No license or royalty is required to develop and sell products based on Avalon® interfaces.
@@ -220,14 +222,14 @@ Be sure to install all the software listed above
 > [Avalon® Interface Specifications](https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html).
 > to act as a keyword to make it detectable in Qsys integration tool. However, manually configuration might be needed to ensure right functionally.
 
-	<p align="justify"> 
-	Intel Altera provides serverals IP cores with Avalon interfaces embedded. The most commonly used in examples found on the internet
-	is the parallel input/output (PIO) core which integrates a memory-mapped interface (Avalon-MM) slave to communicate general-purpose I/O ports. This module
-	provides access control to off-chip devices like LEDs, displays and switches useful for an easy communication but in contrast limited in configuration or flexibility 
-	when internal modules interfacing is neccesary like read/write data with an specific ip core protocol.
-	This is why opting for a custom wrapper design is preferred over utilizing embedded modules. However, for the sake of simplicity, in this project LEDS and Switches 
-	control was choosen that can be handle by PIO core as well.  
-	</p>
+<p align="justify"> 
+Intel Altera provides serverals IP cores with Avalon interfaces embedded. The most commonly used in examples found on the internet
+is the parallel input/output (PIO) core which integrates a memory-mapped interface (Avalon-MM) slave to communicate general-purpose I/O ports. This module
+provides access control to off-chip devices like LEDs, displays and switches useful for an easy communication but in contrast limited in configuration or flexibility 
+when internal modules interfacing is neccesary like read/write data with an specific ip core protocol.
+This is why opting for a custom wrapper design is preferred over utilizing embedded modules. However, for the sake of simplicity, in this project LEDS and Switches 
+control was choosen that can be handle by PIO core as well.  
+</p>
 
 - **Analyzing Wrapper code:**
 	<p align="justify"> 
@@ -253,17 +255,18 @@ entity ip_wrapper is
 end ip_wrapper;
 ```
 
-	<p align="justify"> 
-	The wrapper is able to send and write data to concuits ports(physical connection outside the SoC) connected to physical devices like switches and LEDs.
-	Depending on the the C language function `alt_write_word() and alt_read_word()` sourced by HwLibs the firmware can access to the Switches and registers states (shown later). 
-	- ports are connected directly to I/O pins /señales importantes OUTGOING INGOING.
-	</p>
-	
-	<p align="justify"> 
-	Quiero explicar también como en este caso las opciones dadas por el CASE permiten optar por diferentes registros o valores. 
-	DETALLAR EL FUNCIONAMIENTO DE CADA UNA DE LAS SEñALES. Cómo estas opciones podrían ser otras señales definidas para comunicarse
-	con un IP CORE diferente.
-	</p>
+<p align="justify"> 
+The wrapper is able to send and write data to concuits ports(physical connection outside the SoC) connected to physical devices like switches and LEDs.
+Depending on the the C language function `alt_write_word() and alt_read_word()` sourced by HwLibs the firmware can access to the Switches and registers states (shown later). 
+- ports are connected directly to I/O pins /señales importantes OUTGOING INGOING.
+</p>
+
+<p align="justify"> 
+Quiero explicar también como en este caso las opciones dadas por el CASE permiten optar por diferentes registros o valores. 
+DETALLAR EL FUNCIONAMIENTO DE CADA UNA DE LAS SEñALES. Cómo estas opciones podrían ser otras señales definidas para comunicarse
+con un IP CORE diferente.
+</p>
+
 ```
 ARCHITECTURE behavioral OF ip_wrapper IS
 signal REG_0 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100001";
@@ -307,14 +310,15 @@ end if;
 end process wrapper;
 end behavioral;
 ```
-
 	
 <figure>
   <p align="center">
   <img src="./Images/ip_wrapper_diagram.jpg" width="800">
-  <figcaption>Fig 5: Architectural IP Wrapper Diagram</figcaption>
   </p>
-</figure>	
+</figure>
+<p align="center">
+	Fig x: IP Wrapper Diagram
+</p>
 
 4. **Qsys Integration Tool**
 	<p align="justify"> 
@@ -336,12 +340,14 @@ end behavioral;
 	> Check the bug in Quartus, some times the file is repeated Take a look to lab3 from course in references
 	- Start Compilation. 
 
-	<figure>
-	  <p align="center">
-	  <img src="./Images/QsysComponent_HPS_WRAPPER.jpg" width="700">
-	  <figcaption>Fig 6: DE0 Nano SoC</figcaption>
-	  </p>
-	</figure>
+<figure>
+  <p align="center">
+  <img src="./Images/QsysComponent_HPS_WRAPPER.jpg" width="700">
+  </p>
+</figure>
+<p align="center">
+	Fig 6: DE0 Nano SoC
+</p>
 
 
 5. Generate .h files with NIOS II Command Shell

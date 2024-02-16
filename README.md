@@ -45,7 +45,7 @@ Fig 1: FPGA with HPS BUS connection diagram.
 
 - Proficiency in the use of the SoC design tools.
 - Design and implement a custom IP Wrapper.
-- Control peripherals from HPS (Hard Processor System) to FPGA via [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
+- Control peripherals from HPS (Hard Processor System) to FPGA instantiating [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
 - Write and deploy software in [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
 
 ## License
@@ -182,12 +182,7 @@ Be sure to install all the software listed above
 	```
 
 3. **IP Wrapper:** 
-- Intro de IP CORES y que es un Wrapper (podríamos citar un diagrama genérico al estilo los laboratorios 3 y 4)
-- Lectura sobre [link](https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html), ahora puntualizamos
-	sobre el Avalon Bus y luego detallamos dentro de la familia cual utilizamos para lograr el objetivo de conectar el HPS -> FPGA.
-	Como se detalla en la tabla mencionamos los grupos de señales importantes OUTGOING INGOING.
-- Si bien Altera provee del PIO que ya dispone de uan interfaz integrada para el Avalon MM nosotros diseñamos la propia.
-- El proyecto es sencillo desde el punto de vista del tipo de control que realizamos pero saber instanciar e integrar el módulo en todo el proyecto es lo importante.
+- Donde declaro específicamente que la justificación de este projectoes poder instanciar el el bus avalon para comunicar el HPS con la FPGA?
 
 <p align="justify"> 
 <b>Intellectual property (IP)</b> cores are logic-gate modules developed in hardware description languages (HDLs) like VHDL (used in this project) or Verilog that
@@ -197,17 +192,17 @@ communication is mostly based in <b>on-chip buses</b> some modules may not compl
 is critical.
 </p>
 
-**Show a more generic DIAGRAM, and explain how wrapper interface different signals from one or more IP CORES.**
-[Avalon®](https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html)
+**Show a more generic DIAGRAM**
+
 <p align="justify">
 Intel Altera features <a href="https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html">Avalon®</a> 
- bus family with at least seven interfaces to handle DSP(Digital Signal Processing) data transmition, Host(Master)-Agent(Slave) connections, interrupt signals, clocks and resets. The interface used is 
-<b>Avalon® Memory Mapped</b> an address-based read/write instantiated through the <b>IP wrapper</b> necessary to connect HPS as master with FPGA as slave to control peripherals 
-embedded in FPGA fabric  
+ bus family with at least seven interfaces to handle DSP(Digital Signal Processing) data transmition, Host(Master)-Agent(Slave) connections, control off-chips devices, attend 
+ interrupt signals, clocks and resets. The interface used is <b>Avalon® Memory Mapped</b> an address-based read/write instantiated through the <b>IP wrapper</b> necessary
+ to connect HPS as master with FPGA as slave to control peripherals embedded in FPGA fabric.
 </p>
 
 > [!NOTE]	
-> Note: Avalon® interfaces are an open standard. No license or royalty is required to develop and sell products that use or are based on Avalon® interfaces.
+> Note: Avalon® interfaces are an open standard. No license or royalty is required to develop and sell products based on Avalon® interfaces.
 
 <p align="justify"> 
 In general embedded on-chip buses defines three groups of signals:  _Address_, _Data_ and _Control_. Avalon MM bus is not the exception and adding 
@@ -226,11 +221,20 @@ _Counduits_ type able to groups signals  that do not fit into any of the other A
 > [Avalon® Interface Specifications](https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html).
 > to act as a keyword to make it detectable in Qsys integration tool. However, manually configuration might be needed to ensure right functionally.
 
+<p align="justify"> 
+Intel Altera provides with serverals IP cores with Avalon interfaces embedded. The most commonly used in examples found on the internet
+is the parallel input/output (PIO) core which integrates a memory-mapped interface (Avalon-MM) slave to communicate general-purpose I/O ports. This module
+provides access control to off-chip devices like LEDs, displays and switches useful for an easy communication but in contrast limited in configuration or flexibility 
+when internal complex ip cores interfacing is neccesary like read/write data with an specific ip core protocol.
+Thats why designing a custom wrapper is prefered than using the embedded modules. However, in this example a LEDS and Switches controls was choosen that can be handle 
+by PIO core as well.
+</p>
 
-**Si bien Altera provee del PIO que ya dispone de uan interfaz integrada para el Avalon MM nosotros diseñamos la propia. Y damos inicio a la explicación del código...**
-
-
-To instantiate the BUS interface ...
+<p align="justify"> 
+<b>Analyzing Wrapper code:</b>
+</p>
+The source file can be found in ..FPGA-leds/ipcores/ip_wrapper.vhd. Entity block defines PORTs signal where Buses signals instantiation is able naming them as technical 
+reference manual. Conduits signals are in charge to read/write off-chips data. In this case LEDs and Switches states accessing.
 
 	```
 	entity ip_wrapper is 
@@ -249,9 +253,11 @@ To instantiate the BUS interface ...
 		);
 	end ip_wrapper;
 	```
-**Necesitamos aclarar sobre el tipo de IP wrapper, de lo sencillo que resulta el ejemplo pero la importancia de cuan expandible es su aplicación**	
-**In this example**, the wrapper is able to send and write data to concuits ports(physical connection outside the SoC) connected to physical devices like switches and LEDs.
+
+The wrapper is able to send and write data to concuits ports(physical connection outside the SoC) connected to physical devices like switches and LEDs.
 Depending on the the C language function `alt_write_word() and alt_read_word()` sourced by HwLibs the firmware can access to the Switches and registers states (shown later). 
+- ports are connected directly to I/O pins /señales importantes OUTGOING INGOING.
+
 	
 	```
 	ARCHITECTURE behavioral OF ip_wrapper IS
@@ -296,7 +302,7 @@ Depending on the the C language function `alt_write_word() and alt_read_word()` 
 	end process wrapper;
 	end behavioral;
 	```
-Next ip architectural diagram is shown:
+Next ip architectural diagram is shown **Podemos agregar la QUE EL QSYS PRODUCE.**:
 	
 <figure>
   <p align="center">

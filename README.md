@@ -184,6 +184,8 @@ Be sure to install all the software listed above
 
 3. **IP Wrapper:** 
 - Donde declaro específicamente que la justificación de este projectoes poder instanciar el el bus avalon para comunicar el HPS con la FPGA?
+- No contamos sobre el **LightWeighthps2fpga**
+- Explicar que tener un propio IP wrapper nos habilita a definir las señales de comunicación necesarias para comunicarnos con el IP CORE.
 
 <p align="justify"> 
 <b>Intellectual property (IP)</b> cores are logic-gate modules developed in hardware description languages (HDLs) like VHDL (used in this project) or Verilog that
@@ -195,7 +197,7 @@ is critical.
 
 <figure>
   <p align="center">
-  <img src="    .jpg" width="800">
+  <img src="wrapper_generic_diagram.jpg" width="800">
   <figcaption>Fig X: Generic wrapper diagram</figcaption>
   </p>
 </figure>	
@@ -228,11 +230,11 @@ _Counduits_ type able to groups signals  that do not fit into any of the other A
 > to act as a keyword to make it detectable in Qsys integration tool. However, manually configuration might be needed to ensure right functionally.
 
 <p align="justify"> 
-Intel Altera provides with serverals IP cores with Avalon interfaces embedded. The most commonly used in examples found on the internet
+Intel Altera provides serverals _IP cores_ with Avalon interfaces embedded. The most commonly used in examples found on the internet
 is the parallel input/output (PIO) core which integrates a memory-mapped interface (Avalon-MM) slave to communicate general-purpose I/O ports. This module
 provides access control to off-chip devices like LEDs, displays and switches useful for an easy communication but in contrast limited in configuration or flexibility 
-when internal complex ip cores interfacing is neccesary like read/write data with an specific ip core protocol.
-Thats why designing a custom wrapper is prefered than using the embedded modules. However, in this example a LEDS and Switches controls was choosen that can be handle 
+when internal modules interfacing is neccesary like read/write data with an specific ip core protocol.
+That is why designing a custom wrapper is prefered than using the embedded modules. However, in this example a LEDS and Switches controls was choosen that can be handle 
 by PIO core as well.
 </p>
 

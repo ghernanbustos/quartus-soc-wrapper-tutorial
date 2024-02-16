@@ -236,79 +236,78 @@ Thats why designing a custom wrapper is prefered than using the embedded modules
 by PIO core as well.
 </p>
 
-	- **Analyzing Wrapper code:**
-		<p align="justify"> 
-		The source file can be found in ..FPGA-leds/ipcores/ip_wrapper.vhd. Entity block defines PORTs signal where Buses signals instantiation is able naming them as technical 
-		reference manual. Conduits signals are in charge to read/write off-chips data. In this case LEDs and Switches states accessing.
-		</p>
+- **Analyzing Wrapper code:**
+	<p align="justify"> 
+	The source file can be found in ..FPGA-leds/ipcores/ip_wrapper.vhd. Entity block defines PORTs signal where Buses signals instantiation is able naming them as technical 
+	reference manual. Conduits signals are in charge to read/write off-chips data. In this case LEDs and Switches states accessing.
+	</p>
 
 
-	```
-	entity ip_wrapper is 
-		port(
-			clk		: in 	std_logic := '0';
-			reset		: in 	std_logic := '0';
-			-------- Avalon Bus 
-			avs_s0_address 	: in 	std_logic_vector(3 downto 0) 	:= (others => '0'); -- Op Code
-			avs_s0_read	: in	std_logic 			:= '0';
-			avs_s0_readdata	: out std_logic_vector(31 downto 0);
-			avs_s0_write	: in 	std_logic 			:= '0';
-			avs_s0_writedata: in 	std_logic_vector(31 downto 0) 	:= (others => '0');
-			-------- CONDUITS 
-			leds_state_read	: in  std_logic_vector (31 downto 0) 	:= (others => '0');	
-			leds_state_out	: out std_logic_vector (31 downto 0) 	:= (others => '0')	
-		);
-	end ip_wrapper;
-	```
+```
+entity ip_wrapper is 
+	port(
+		clk		: in 	std_logic := '0';
+		reset		: in 	std_logic := '0';
+		-------- Avalon Bus 
+		avs_s0_address 	: in 	std_logic_vector(3 downto 0) 	:= (others => '0'); -- Op Code
+		avs_s0_read	: in	std_logic 			:= '0';
+		avs_s0_readdata	: out std_logic_vector(31 downto 0);
+		avs_s0_write	: in 	std_logic 			:= '0';
+		avs_s0_writedata: in 	std_logic_vector(31 downto 0) 	:= (others => '0');
+		-------- CONDUITS 
+		leds_state_read	: in  std_logic_vector (31 downto 0) 	:= (others => '0');	
+		leds_state_out	: out std_logic_vector (31 downto 0) 	:= (others => '0')	
+	);
+end ip_wrapper;
+```
 
 The wrapper is able to send and write data to concuits ports(physical connection outside the SoC) connected to physical devices like switches and LEDs.
 Depending on the the C language function `alt_write_word() and alt_read_word()` sourced by HwLibs the firmware can access to the Switches and registers states (shown later). 
 - ports are connected directly to I/O pins /señales importantes OUTGOING INGOING.
 
-	
-	```
-	ARCHITECTURE behavioral OF ip_wrapper IS
-	signal REG_0 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100001";
-	signal REG_1 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100010";
-	signal REG_2 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100011";
+```
+ARCHITECTURE behavioral OF ip_wrapper IS
+signal REG_0 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100001";
+signal REG_1 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100010";
+signal REG_2 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100011";
 
-	begin
-	wrapper:	process(clk, reset)
-	begin
-	if (reset = '0') then
-		leds_state_out  <= (others => '0');
-	elsif (rising_edge(clk)) then -- edge sensitive
-		if (avs_s0_read = '1') then -- Set right PORT config in Qsys module section
-			case avs_s0_address is
-				when "0000" => 
-					avs_s0_readdata <= leds_state_read; -- External asigned value 
-				when "0001" => 
-					avs_s0_readdata <= REG_0; -- Register Value
-				when "0010" => 
-					avs_s0_readdata <= REG_1; -- Register Value
-				when "0011" => 
-					avs_s0_readdata <= REG_2; -- Register Value
-				when others => 
-					avs_s0_readdata <= (others => '0'); 
-			end case;
-		elsif (avs_s0_write = '1') then -- Set right PORT config in Qsys module section
-			case avs_s0_address is
-				when "0000" => 					-- 0x0001
-					leds_state_out <= avs_s0_writedata;
-				when "0001" => 					-- 0x0002
-					leds_state_out <= REG_0; 
-				when "0010" => 					-- 0x0004
-					leds_state_out <= REG_1;
-				when "0011" => 					-- 0x0008
-					leds_state_out <= REG_2;
-				when others =>
-					leds_state_out <= (others => '0');
-			end case;
-		end if;
+begin
+wrapper:	process(clk, reset)
+begin
+if (reset = '0') then
+	leds_state_out  <= (others => '0');
+elsif (rising_edge(clk)) then -- edge sensitive
+	if (avs_s0_read = '1') then -- Set right PORT config in Qsys module section
+		case avs_s0_address is
+			when "0000" => 
+				avs_s0_readdata <= leds_state_read; -- External asigned value 
+			when "0001" => 
+				avs_s0_readdata <= REG_0; -- Register Value
+			when "0010" => 
+				avs_s0_readdata <= REG_1; -- Register Value
+			when "0011" => 
+				avs_s0_readdata <= REG_2; -- Register Value
+			when others => 
+				avs_s0_readdata <= (others => '0'); 
+		end case;
+	elsif (avs_s0_write = '1') then -- Set right PORT config in Qsys module section
+		case avs_s0_address is
+			when "0000" => 					-- 0x0001
+				leds_state_out <= avs_s0_writedata;
+			when "0001" => 					-- 0x0002
+				leds_state_out <= REG_0; 
+			when "0010" => 					-- 0x0004
+				leds_state_out <= REG_1;
+			when "0011" => 					-- 0x0008
+				leds_state_out <= REG_2;
+			when others =>
+				leds_state_out <= (others => '0');
+		end case;
 	end if;
-	end process wrapper;
-	end behavioral;
-	```
+end if;
+end process wrapper;
+end behavioral;
+```
 Next ip architectural diagram is shown **Podemos agregar la QUE EL QSYS PRODUCE.**:
 	
 <figure>

@@ -119,9 +119,9 @@ Be sure to install all the software listed above
 		Fig_4: System Builder app to generate code.
 	</p>
 	
-	The code above is the _TOP LEVEL FILE_ where all is connected and integrated. The _Entity_ code block defines physical ports which are connected with
+	The code above is the structure of _TOP LEVEL FILE_ where all is connected and integrated. The _Entity_ code block defines physical ports which are connected with
 	extern SoC board pheriperals like Ethernet, USB, UART, SD .. and so on. The _Architectural_ code block declares and instantiate Qsys module that integrates
-	HPS and custom IP like Wrapper and PIO in this case.
+	HPS and custom IP like Wrapper and PIO in this case. This code will be filled with data in next sections.
 	
 	```
 	library IEEE;
@@ -232,7 +232,7 @@ in this project LEDS and Switches control was choosen and that can be handle by 
 
 - **Analyzing Wrapper code:**
 	<p align="justify"> 
-	The source file can be found in <em>FPGA-leds/ipcores/ip_wrapper.vhd<em> directory. <b>Entity block</b> defines PORTs where Buses signals instantiation is able 
+	The source file can be found in <em>FPGA-leds/ipcores/ip_wrapper.vhd</em> directory. <b>Entity block</b> defines PORTs where Buses signals instantiation is able 
 	in <b>Qsys</b> integration tool naming them as described technical in bus reference manual. Conduits signals are in charge off-chips data, In this case 
 	LEDs and Switches states accessing.
 	</p>

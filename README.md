@@ -15,7 +15,7 @@ different programming languages and integration tools.
 # About the project:
 <p align="justify"> 
 As a consequence of the heterogeneous architecture concept mastering the SoC design Workflow is mandatory to successfully carry on projects, however, is challenging at first glance. 
-Two main software tools, with different programming paradigms, are required: <b>_Quartus®_</b> for programming the FPGA in VHDL (VHSIC Hardware Descriptor Language) 
+Two main software tools, with different programming paradigms, are required: <b>Quartus®</b> for programming the FPGA in VHDL (VHSIC Hardware Descriptor Language) 
 and the <b>Qsys</b> system integration tool available within it. Additionally, for the HPS, the <b>Arm DS-5®</b> integrated development environment (IDE) is used, 
 offering the option of Arm GNU cross-toolchain for the A-profile cores as a C compiler. Both <b>HPS</b> and <b>FPGA</b> can be used separately but the key issue 
 is the communication between both processing elements (Fig 1).
@@ -182,7 +182,7 @@ Be sure to install all the software listed above
 	<b>Intellectual property (IP)</b> cores are logic-gate modules developed in hardware description languages (HDLs) like VHDL (used in this project) or Verilog that
 	can be synthesized in any FPGA or SoC systems. As these modules are reusable, they are widely employed from straightforward to complex projects. Since SoCs internal 
 	communication is mostly based in <b>on-chip buses</b> some modules may not complies with bus protocol interface, hence, extra logic is necessary where
-	<b>wrapper-based</b> approach is convenient to independent ip core from on-chip bus protocol but in constrast, access latencies may increase so optimization is needed when timming
+	<b>wrapper-based</b> approach is convenient to independent ip core from on-chip bus protocol, but in constrast, access latencies may increase so optimization is needed when timming
 	is critical.
 	</p>
 
@@ -198,17 +198,17 @@ Be sure to install all the software listed above
 <p align="justify">
 Intel Altera features <a href="https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html">Avalon®</a> 
 bus family with at least seven interfaces to handle DSP(Digital Signal Processing) data transmition, Host(Master)-Agent(Slave) connections, control off-chips devices, attend 
-interrupt signals, clocks and resets. The interface used is <b>Avalon® Memory Mapped</b> an address-based read/write instantiated through the <b>IP wrapper</b> necessary
+interrupt signals, clocks and resets. The interface used is <b>Avalon® Memory Mapped</b>, an address-based read/write instantiated through the <b>IP wrapper</b> necessary
 to connect HPS as master with FPGA as slave to control peripherals embedded in FPGA fabric.
 </p>
 
 > [!NOTE]	
 > Note: Avalon® interfaces are an open standard. No license or royalty is required to develop and sell products based on Avalon® interfaces.
 
-	<p align="justify"> 
-	In general embedded on-chip buses defines three groups of signals:  <em>Address</em>, <em>Data</em> and <em>Control</em>. Avalon MM bus is not the exception and adding 
-	<em>Counduits</em> type able to groups signals  that does not fit into any of the other Avalon® types:
-	</p>
+<p align="justify"> 
+In general buses are defined by three groups of signals:  <em>Address</em>, <em>Data</em> and <em>Control</em>. <b>Avalon MM</b> bus is not the exception and 
+<em>Counduits</em> signal type is added able to groups those signals  that are out of any other Avalon® classification:
+</p>
 	
 | Group of Signals              |              Signals			      |
 |-------------------------------|---------------------------------------------|
@@ -223,19 +223,32 @@ to connect HPS as master with FPGA as slave to control peripherals embedded in F
 > to act as a keyword to make it detectable in Qsys integration tool. However, manually configuration might be needed to ensure right functionally.
 
 <p align="justify"> 
-Intel Altera provides serverals IP cores with Avalon interfaces embedded. The most commonly used in examples found on the internet
-is the parallel input/output (PIO) core which integrates a memory-mapped interface (Avalon-MM) slave to communicate general-purpose I/O ports. This module
-provides access control to off-chip devices like LEDs, displays and switches useful for an easy communication but in contrast limited in configuration or flexibility 
-when internal modules interfacing is neccesary like read/write data with an specific ip core protocol.
-This is why opting for a custom wrapper design is preferred over utilizing embedded modules. However, for the sake of simplicity, in this project LEDS and Switches 
-control was choosen that can be handle by PIO core as well.  
+<b>Intel Altera</b> provides serverals IP cores with embedded Avalon interfaces. The most commonly used is the parallel input/output (PIO) core which integrates 
+a memory-mapped interface (Avalon-MM) slave to communicate with general-purpose I/O ports. This module provides access control to off-chip devices like LEDs, displays 
+and switches useful for an easy communication but in contrast limited in configuration or flexibility when internal modules interfacing is neccesary like read/write 
+data with an specific ip core protocol.Therefore a custom wrapper design is preferred. However, for the sake of simplicity, 
+in this project LEDS and Switches control was choosen and that can be handle by PIO core as well.  
 </p>
 
 - **Analyzing Wrapper code:**
 	<p align="justify"> 
-	The source file can be found in FPGA-leds/ipcores/ip_wrapper.vhd directory. Entity block defines PORTs signal where Buses signals instantiation is able naming them as technical 
-	reference manual. Conduits signals are in charge to read/write off-chips data. In this case LEDs and Switches states accessing.
+	The source file can be found in <em>FPGA-leds/ipcores/ip_wrapper.vhd<em> directory. <b>Entity block</b> defines PORTs where Buses signals instantiation is able 
+	in <b>Qsys</b> integration tool naming them as described technical in bus reference manual. Conduits signals are in charge off-chips data, In this case 
+	LEDs and Switches states accessing.
 	</p>
+	
+	<p align="justify"> 
+	In <em>Architecture</em> block, <em>Case</em> statement is in charge of multiplexing, as shown in <b>fig XX</b>, the reading and writing data to Conduits ports. 
+	This function is the key to interface different ip protocols because is possible to manage multiple signal despite the bus only provides a fixed number of them.
+	To select between the options, user operates write/read function written in C language , sourced by HwLibs, excecuted in HPS firmware. Writing the address
+	'0000' with the reading alt_read_word() the wrapper will send leds_state_read variable state to HPS, in the other hand, with alt_read_word() and writing in '0000'
+	position, a value from HPS will be written in leds_state_out variable to set LEDs states.
+	
+	Reg_X signals are fixed values but <em>leds_state_read/avs_s0_writedata</em> are user defined, the first comes from ingoing switches states and the second one from 
+	the firmware running in HPS. So, writing REG_0 value to avs_s0_writedata will set "10100101101001011010010110100001" in the outgoing signal <em>leds_state_out</em>
+	</p>
+	
+
 
 ```
 entity ip_wrapper is 
@@ -254,18 +267,6 @@ entity ip_wrapper is
 	);
 end ip_wrapper;
 ```
-
-<p align="justify"> 
-The wrapper is able to send and write data to concuits ports(physical connection outside the SoC) connected to physical devices like switches and LEDs.
-Depending on the the C language function `alt_write_word() and alt_read_word()` sourced by HwLibs the firmware can access to the Switches and registers states (shown later). 
-- ports are connected directly to I/O pins /señales importantes OUTGOING INGOING.
-</p>
-
-<p align="justify"> 
-Quiero explicar también como en este caso las opciones dadas por el CASE permiten optar por diferentes registros o valores. 
-DETALLAR EL FUNCIONAMIENTO DE CADA UNA DE LAS SEñALES. Cómo estas opciones podrían ser otras señales definidas para comunicarse
-con un IP CORE diferente.
-</p>
 
 ```
 ARCHITECTURE behavioral OF ip_wrapper IS
@@ -346,7 +347,7 @@ end behavioral;
   </p>
 </figure>
 <p align="center">
-	Fig 6: DE0 Nano SoC
+	Fig xx: 
 </p>
 
 

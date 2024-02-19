@@ -217,6 +217,10 @@ In general buses are defined by three groups of signals:  <em>Address</em>, <em>
 | Control			| `avs_s0_read, avs_s0_write`                 |
 | Conduit			| `leds_state_read, leds_state_out`           |	
 
+<p align="center">
+	Table 1: Group of Avalon Bus MM signals defined in wrapper.
+</p>
+
 > [!TIP]	
 > Is recommended to write the ports name as named in 
 > [Avalon® Interface Specifications](https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html).
@@ -232,17 +236,17 @@ in this project LEDS and Switches control was choosen and that can be handle by 
 
 - **Analyzing Wrapper code:**
 	<p align="justify"> 
-	The source file can be found in <em>FPGA-leds/ipcores/ip_wrapper.vhd</em> directory. <b>Entity block</b> defines PORTs where Buses signals instantiation is able 
-	in <b>Qsys</b> integration tool naming them as described technical in bus reference manual. Conduits signals are in charge off-chips data, In this case 
-	LEDs and Switches states accessing.
-	</p>
+	The source file can be found in <em>FPGA-leds/ipcores/ip_wrapper.vhd</em> directory. <b>Entity block</b> defines PORTs with the names described in technical 
+	bus reference manual to allow right instantiation in <b>Qsys integration tool</b> after adding the module. Conduits signals are in charge of ingoing and outgoing 
+	chip signals, in this case LEDs and Switches states accessing.
+
+	In <em>Architecture</em> section, <em>case</em> statement multiplex, as shown in <b>fig XX</b>, the reading and writing data to Conduits ports. 
+	This function is the key to interface different ip protocols owing to manage multiple signal despite the on-chip bus only provides a fixed number of them as menioned in
+	<b>Table 1</b>.
 	
-	<p align="justify"> 
-	In <em>Architecture</em> block, <em>Case</em> statement is in charge of multiplexing, as shown in <b>fig XX</b>, the reading and writing data to Conduits ports. 
-	This function is the key to interface different ip protocols because is possible to manage multiple signal despite the bus only provides a fixed number of them.
-	To select between the options, user operates write/read function written in C language , sourced by HwLibs, excecuted in HPS firmware. Writing the address
-	'0000' with the reading alt_read_word() the wrapper will send leds_state_read variable state to HPS, in the other hand, with alt_read_word() and writing in '0000'
-	position, a value from HPS will be written in leds_state_out variable to set LEDs states.
+	To select between the options, user operates write/read function written in C language , sourced by HwLibs, excecuted in HPS firmware. For instance writing the address
+	'0000' with the alt_read_word() the wrapper will send leds_state_read variable state to HPS, in the other hand, with alt_read_word() and writing in '0000'
+	address, a value from HPS will be written in leds_state_out variable to set LEDs states.
 	
 	Reg_X signals are fixed values but <em>leds_state_read/avs_s0_writedata</em> are user defined, the first comes from ingoing switches states and the second one from 
 	the firmware running in HPS. So, writing REG_0 value to avs_s0_writedata will set "10100101101001011010010110100001" in the outgoing signal <em>leds_state_out</em>
@@ -250,67 +254,65 @@ in this project LEDS and Switches control was choosen and that can be handle by 
 	
 
 
-```
-entity ip_wrapper is 
-	port(
-		clk		: in 	std_logic := '0';
-		reset		: in 	std_logic := '0';
-		-------- Avalon Bus 
-		avs_s0_address 	: in 	std_logic_vector(3 downto 0) 	:= (others => '0'); -- Op Code
-		avs_s0_read	: in	std_logic 			:= '0';
-		avs_s0_readdata	: out std_logic_vector(31 downto 0);
-		avs_s0_write	: in 	std_logic 			:= '0';
-		avs_s0_writedata: in 	std_logic_vector(31 downto 0) 	:= (others => '0');
-		-------- CONDUITS 
-		leds_state_read	: in  std_logic_vector (31 downto 0) 	:= (others => '0');	
-		leds_state_out	: out std_logic_vector (31 downto 0) 	:= (others => '0')	
-	);
-end ip_wrapper;
-```
+	```
+	entity ip_wrapper is 
+		port(
+			clk		: in 	std_logic := '0';
+			reset		: in 	std_logic := '0';
+			-------- Avalon Bus 
+			avs_s0_address 	: in 	std_logic_vector(3 downto 0) 	:= (others => '0'); -- Op Code
+			avs_s0_read	: in	std_logic 			:= '0';
+			avs_s0_readdata	: out std_logic_vector(31 downto 0);
+			avs_s0_write	: in 	std_logic 			:= '0';
+			avs_s0_writedata: in 	std_logic_vector(31 downto 0) 	:= (others => '0');
+			-------- CONDUITS 
+			leds_state_read	: in  std_logic_vector (31 downto 0) 	:= (others => '0');	
+			leds_state_out	: out std_logic_vector (31 downto 0) 	:= (others => '0')	
+		);
+	end ip_wrapper;
 
-```
-ARCHITECTURE behavioral OF ip_wrapper IS
-signal REG_0 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100001";
-signal REG_1 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100010";
-signal REG_2 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100011";
+	ARCHITECTURE behavioral OF ip_wrapper IS
+	signal REG_0 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100001";
+	signal REG_1 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100010";
+	signal REG_2 : STD_LOGIC_VECTOR(31 downto 0) := "10100101101001011010010110100011";
 
-begin
-wrapper:	process(clk, reset)
-begin
-if (reset = '0') then
-	leds_state_out  <= (others => '0');
-elsif (rising_edge(clk)) then -- edge sensitive
-	if (avs_s0_read = '1') then -- Set right PORT config in Qsys module section
-		case avs_s0_address is
-			when "0000" => 
-				avs_s0_readdata <= leds_state_read; -- External asigned value 
-			when "0001" => 
-				avs_s0_readdata <= REG_0; -- Register Value
-			when "0010" => 
-				avs_s0_readdata <= REG_1; -- Register Value
-			when "0011" => 
-				avs_s0_readdata <= REG_2; -- Register Value
-			when others => 
-				avs_s0_readdata <= (others => '0'); 
-		end case;
-	elsif (avs_s0_write = '1') then -- Set right PORT config in Qsys module section
-		case avs_s0_address is
-			when "0000" => 					-- 0x0001
-				leds_state_out <= avs_s0_writedata;
-			when "0001" => 					-- 0x0002
-				leds_state_out <= REG_0; 
-			when "0010" => 					-- 0x0004
-				leds_state_out <= REG_1;
-			when "0011" => 					-- 0x0008
-				leds_state_out <= REG_2;
-			when others =>
-				leds_state_out <= (others => '0');
-		end case;
+	begin
+	wrapper:	process(clk, reset)
+	begin
+	if (reset = '0') then
+		leds_state_out  <= (others => '0');
+	elsif (rising_edge(clk)) then -- edge sensitive
+		if (avs_s0_read = '1') then -- Set right PORT config in Qsys module section
+			case avs_s0_address is
+				when "0000" => 
+					avs_s0_readdata <= leds_state_read; -- External asigned value 
+				when "0001" => 
+					avs_s0_readdata <= REG_0; -- Register Value
+				when "0010" => 
+					avs_s0_readdata <= REG_1; -- Register Value
+				when "0011" => 
+					avs_s0_readdata <= REG_2; -- Register Value
+				when others => 
+					avs_s0_readdata <= (others => '0'); 
+			end case;
+		elsif (avs_s0_write = '1') then -- Set right PORT config in Qsys module section
+			case avs_s0_address is
+				when "0000" => 					-- 0x0001
+					leds_state_out <= avs_s0_writedata;
+				when "0001" => 					-- 0x0002
+					leds_state_out <= REG_0; 
+				when "0010" => 					-- 0x0004
+					leds_state_out <= REG_1;
+				when "0011" => 					-- 0x0008
+					leds_state_out <= REG_2;
+				when others =>
+					leds_state_out <= (others => '0');
+			end case;
+		end if;
 	end if;
-end if;
-end process wrapper;
-end behavioral;
-```
+	end process wrapper;
+	end behavioral;
+	```
 	
 <figure>
   <p align="center">

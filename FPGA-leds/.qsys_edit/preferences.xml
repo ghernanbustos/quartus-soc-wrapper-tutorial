@@ -6,12 +6,13 @@
    <connections preferredWidth="111" />
    <irq preferredWidth="34" />
    <inputclock preferredWidth="118" />
-   <export preferredWidth="281" />
+   <export preferredWidth="200" />
+   <description preferredWidth="153" />
   </columns>
  </systemtable>
  <library
-   expandedCategories="Project,Project/Custom Instruction Modules,Library" />
- <window width="1286" height="779" x="125" y="41" />
+   expandedCategories="Project,Library,Library/Processors and Peripherals/Hard Processor Systems,Library/Processors and Peripherals" />
+ <window width="1441" height="782" x="51" y="12" />
  <generation synthesis="VHDL" path="_PROJECT_NAME_" greybox="0" />
  <hdlexample language="VHDL" />
 </preferences>

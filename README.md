@@ -197,9 +197,9 @@ Be sure to install all the software listed above
 
 <p align="justify">
 Intel Altera features <a href="https://www.intel.com/content/www/us/en/docs/programmable/683091/20-1/introduction-to-the-interface-specifications.html">Avalon®</a> 
- bus family with at least seven interfaces to handle DSP(Digital Signal Processing) data transmition, Host(Master)-Agent(Slave) connections, control off-chips devices, attend 
- interrupt signals, clocks and resets. The interface used is <b>Avalon® Memory Mapped</b> an address-based read/write instantiated through the <b>IP wrapper</b> necessary
- to connect HPS as master with FPGA as slave to control peripherals embedded in FPGA fabric.
+bus family with at least seven interfaces to handle DSP(Digital Signal Processing) data transmition, Host(Master)-Agent(Slave) connections, control off-chips devices, attend 
+interrupt signals, clocks and resets. The interface used is <b>Avalon® Memory Mapped</b> an address-based read/write instantiated through the <b>IP wrapper</b> necessary
+to connect HPS as master with FPGA as slave to control peripherals embedded in FPGA fabric.
 </p>
 
 > [!NOTE]	
@@ -336,9 +336,9 @@ end behavioral;
 	- Execute Analysis and Synthesis.
 	- Run .TCL file to pin assignment.
 
-	> [!CAUTION]
-	> Check the bug in Quartus, some times the file is repeated Take a look to lab3 from course in references
-	- Start Compilation. 
+> [!CAUTION]
+> Check the bug in Quartus, some times the file is repeated Take a look to lab3 from course in references
+- Start Compilation. 
 
 <figure>
   <p align="center">

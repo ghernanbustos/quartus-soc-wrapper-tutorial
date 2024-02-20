@@ -11,8 +11,8 @@
   </columns>
  </systemtable>
  <library
-   expandedCategories="Library,Project,Library/Processors and Peripherals,Library/Processors and Peripherals/Hard Processor Systems" />
- <window width="1441" height="782" x="58" y="8" />
+   expandedCategories="Project,Project/Custom Instruction Modules,Project/default group,Library,Project/System" />
+ <window width="1304" height="782" x="58" y="8" />
  <generation synthesis="VHDL" path="_PROJECT_NAME_" greybox="0" />
  <hdlexample language="VHDL" />
 </preferences>

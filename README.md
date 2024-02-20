@@ -110,6 +110,14 @@ Be sure to install the following software listed:
 	c. Chose the FPGA family and model device, in this case Cyclone V and 5CSEMA4U23C6N as shown in **Fig xx**. Select Next.
 	d. In EDA Tool Settings, select ModelSim as simulation tool and VHDL language.
 	e. Finally,  a Quartus project for DE0 NANO is configured.
+	
+<ol type="a">
+	<li>_Got to File -> New Project Wizard_. Select the working directory and set de project name. Select Next.</li>
+	<li>In _Project type_ select _Empty Project_. Select Next, if you want to add extra files you can do it in this section if not, files can be added later. Select Next</li>
+	<li>Chose the FPGA family and model device, in this case Cyclone V and 5CSEMA4U23C6N as shown in **Fig xx**. Select Next.</li>
+	<li>In EDA Tool Settings, select ModelSim as simulation tool and VHDL language.</li>
+	<li> Finally,  a Quartus project for DE0 NANO is configured.</li>
+</ol>
 
 <figure>
   <p align="center">

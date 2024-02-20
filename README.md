@@ -106,15 +106,14 @@ Be sure to install the following software listed:
 1. **Start New Quartus Project:**
 - Run Quartus with admin permissions. 
 	a. _Got to File -> New Project Wizard_. Select the working directory and set de project name. Select Next.
-	b. In _Project type_ select _Empty Project_. Select Next, if you want to add extra files you can do it in this section if not, files can be
-		added later. Select Next
+	b. In _Project type_ select _Empty Project_. Select Next, if you want to add extra files you can do it in this section if not, files can be added later. Select Next
 	c. Chose the FPGA family and model device, in this case Cyclone V and 5CSEMA4U23C6N as shown in **Fig xx**. Select Next.
 	d. In EDA Tool Settings, select ModelSim as simulation tool and VHDL language.
 	e. Finally,  a Quartus project for DE0 NANO is configured.
 
 <figure>
   <p align="center">
-  <img src="./Images/Quartus_intro.jpg" width="750">
+  <img src="./Images/Quartus_intro.jpg" width="600">
   </p>
 </figure>
 <p align="center">

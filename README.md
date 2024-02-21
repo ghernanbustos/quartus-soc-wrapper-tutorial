@@ -17,11 +17,11 @@ different programming languages and integration tools.
 As a consequence of the heterogeneous architecture concept mastering the SoC design Workflow is mandatory to successfully carry on projects, however, is challenging at first glance. 
 Two main software tools, with different programming paradigms, are required: <b>Quartus®</b> for programming the FPGA in VHDL (VHSIC Hardware Descriptor Language) 
 and the <b>Qsys</b> system integration tool available within it. Additionally, for the HPS, the <b>Arm DS-5®</b> integrated development environment (IDE) is used, 
-offering the option of Arm GNU cross-toolchain for the A-profile cores as a C compiler. Both <b>HPS</b> and <b>FPGA</b> can be used separately but the key issue 
-is the communication between both processing elements **Fig 1**.
+offering the option of <b>Arm GNU</b> cross-toolchain for the A-profile cores as a C compiler. Both <b>HPS</b> and <b>FPGA</b> can be used separately but the key issue 
+is the communication between both processing elements.
 
 This tutorial aims to introduce in SoCs design Bus connection with a practical approach, programming in VHDL a custom <b>"IP Wrapper"</b> 
-controlled by a Firmware running over [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project) writing LED states and reading Switches position as a peripheral to be controlled. 
+controlled by a Firmware running over [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project) writing LED states and reading Switches position as a peripheral to be controlled as shown in **Fig 1**. 
 </p>
 
 <figure>
@@ -35,7 +35,7 @@ Fig 1: FPGA with HPS BUS connection diagram.
 
 ## Objectives
 
-- Proficiency in the use of the SoC design tools.
+- Proficiency in the use of the SoC suit design tools.
 - Design and implement a custom IP Wrapper.
 - Control peripherals from HPS (Hard Processor System) to FPGA instantiating [Avalon® Memory-Mapped Interfaces](https://www.intel.com/content/www/us/en/docs/programmable/683091/22-3/memory-mapped-interfaces.html).
 - Write and deploy software in [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project). 
@@ -46,7 +46,7 @@ GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007
 
 ## Hardware System
 
-The [DE0-Nano-SoC Kit/Atlas-SoC Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941) kit was selected for this tutorial and features:
+The [DE0-Nano-SoC Kit/Atlas-SoC Kit](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941) kit shown in **Fig 2** and **Fig 3** was selected for this tutorial and features:
 - FPGA: Altera Cyclone® V SE 5CSEMA4U23C6N device
 - HPS: 925MHz Dual-core ARM Cortex-A9 processor
 - List of some peripherals
@@ -64,7 +64,7 @@ Although it has been phased out, it is compatible with the new updated [DE10-Nan
   </p>
 </figure>
 <p align="center">
-	Fig x: Physical Board.
+	Fig 2: Physical Board (extracted from Terasic User's Manual).
 </p>
 <figure>
   <p align="center">
@@ -72,7 +72,7 @@ Although it has been phased out, it is compatible with the new updated [DE10-Nan
   </p>
 </figure>
 <p align="center">
-Fig 3: Pheriperal connected diagram to the SoC.
+	Fig 3: Pheriperal connected diagram to the SoC (extracted from Terasic User's Manual).
 </p>
 
 ## Arm and Intel Quartus suit Environment: [[Link]](https://www.intel.com/content/www/us/en/docs/programmable/683187/20-1/introduction-to-the-soc-fpga-embedded.html) 
@@ -105,11 +105,10 @@ Be sure to install the following software listed:
 
 1. **Start New Quartus Project:** Run Quartus with admin permissions and follow the next steps:
 <ol type="a">
-	<li><em>Got to File -> New Project Wizard</em>. Select the working directory and set de project name. Select Next.</li>
-	<li>In <em>Project type</em> select <em>Empty Project</em>. Select Next, if you want to add extra files you can do it in this section if not, files can be added later. Select Next</li>
-	<li>Chose the FPGA family and model device, in this case Cyclone V and 5CSEMA4U23C6N as shown in **Fig xx**. Select Next.</li>
-	<li>In EDA Tool Settings, select ModelSim as the simulation tool and VHDL language.</li>
-	<li>Finally,  a Quartus project for DE0 NANO is configured.</li>
+	<li><em>Go to File -> New Project Wizard</em>. Chose a working directory, set de project name, and then <em>Next</em>.</li>
+	<li>In <em>Project type</em> select <em>Empty Project</em>, <em>Next</em>, add extra files if needed, if not, can be added later. Select Next</li>
+	<li>Chose the FPGA family and model device, in this case Cyclone V and 5CSEMA4U23C6N as shown in **Fig 4**. Select Next.</li>
+	<li>In EDA Tool Settings window, select ModelSim as the simulation tool and VHDL as a language.</li>
 </ol>
 
 <figure>
@@ -118,22 +117,22 @@ Be sure to install the following software listed:
   </p>
 </figure>
 <p align="center">
-	Fig X: Project Wizard.
+	Fig 4: Project Wizard.
 </p>	
 
-2. **TOP Level DESIGN FILE:** This file, de0_nano_soc_baseline in this project, is the backbone, integrates, and wires the modules 
-	generated by Qsys. To do so _DE0 Nano System Builder_ app Figxx, by Terasics resources, comes in handy to generate templates with ports to be used. 
-	The apps only work with Verilog but the code can traduced to VHDL manually or by using some Artificial Intelligence app. **However, start using the file included in this project as 
-	a reference**. 
+2. **Top Level Design file:** This file, labeled as _de0_nano_soc_baseline.vhdl_ in this project, is the backbone, integrates, and wires the modules 
+	generated by Qsys. To do so _DE0 Nano System Builder_ app, **Fig 5**, by Terasics resources, comes in handy to generate templates with off-chip ports to be used defined at the beginning
+	of the vhdl file, in _PORT_ section shown later. 
+	The apps only generates code in Verilog but can be traduced to VHDL manually or by using some Artificial Intelligence app.
 	
-	<figure>
-	  <p align="center">
-	  <img src="./Images/system_builder_app.jpg" width="550">
-	  </p>
-	</figure>
-	<p align="center">
-		Fig_4: System Builder app to generate code.
-	</p>
+<figure>
+  <p align="center">
+  <img src="./Images/system_builder_app.jpg" width="550">
+  </p>
+</figure>
+<p align="center">
+	Fig 5: System Builder app to generate code with off-chip ports options.
+</p>
 	
 	The following code represents of _TOP LEVEL FILE_, where everything will be connected and integrated. The _Entity_ code block defines physical ports that are connected with
 	extern SoC board peripherals like Ethernet, USB, UART, SD .. and so on. The _Architectural_ code block declares and instantiates the Qsys module that integrates
@@ -347,9 +346,9 @@ in this project LEDs and switch controls were chosen and that can be handled by 
 
 4. **Qsys Integration Tool**
 <p align="justify"> 
-Having the IP Wrapper code is necessary to  integrate it in TOP LEVEL DESIGN FILE with HPS. To do so, Quartus provides an integration tool 
+Having the IP Wrapper code is necessary to  integrate it in Top Level Design file with HPS. To do so, Quartus provides an integration tool 
 called <b>Qsys</b>. This tool generates a folder including different files related to system settings, code modules, internal connections, and portmapping needed 
-to compile the <b>TOP LEVEL DESIGN FILE</b> shown in section 1. 
+to compile the <b>Top Level Design file</b> shown in section 1. 
 
 In the next steps, a  Qsys file will be configured to integrate, connect, and compile the HPS and IP wrappers. 
 </p>

@@ -1,7 +1,7 @@
 # System-on-Chip technology:
 <p align="justify"> 
-<b>System-on-Chip (SoC)</b> represents a powerful  embedded system paradigm able to lead with a high number of digital block integrations on the same chip
-at lower power consumption, which is crucial to address complex projects with efficiency. Companies like <b>Altera(Intel)</b> and <b>Xilinx(AMD)</b> offers a wide range of SoC models used by third-party 
+<b>System-on-Chip (SoC)</b> represents a powerful  embedded system paradigm able to integrate a high number of digital block on the same chip
+at lower power consumption, which is crucial to address complex projects with efficiency. Companies like <b>Altera(Intel)</b> and <b>Xilinx(AMD)</b> offers a wide range of SoC chips used by third-party 
 companies like Terasic to supply the market with different kits at different levels of integration and performance. This product allows the designers to enhance project 
 performance by taking advantage of low latency and parallelism capabilities with the integrated <b>Field Programming Gate Arrays (FPGA)</b> and the use of <b>Hard Processor 
 System (HPS)</b> for high-level tasks like supporting an embedded Operation System (OS), user interface designs, and extra peripherals with lesser time constraints.

@@ -419,7 +419,7 @@ located in _ipcores_ folder and add it. After software code checking is added wi
 and add it to Qsys.
 <figure>
   <p align="center">
-  <img src="./Images/qsys_6.jpg" width="650">
+  <img src="./Images/qsys_6.jpg" width="700">
   </p>
 </figure>
 <p align="center">
@@ -428,7 +428,7 @@ and add it to Qsys.
 
 <figure>
   <p align="center">
-  <img src="./Images/qsys_7.jpg" width="650">
+  <img src="./Images/qsys_7.jpg" width="700">
   </p>
 </figure>
 <p align="center">
@@ -437,7 +437,7 @@ and add it to Qsys.
 
 <figure>
   <p align="center">
-  <img src="./Images/qsys_8.jpg" width="650">
+  <img src="./Images/qsys_8.jpg" width="700">
   </p>
 </figure>
 <p align="center">
@@ -446,7 +446,7 @@ and add it to Qsys.
 
 <figure>
   <p align="center">
-  <img src="./Images/qsys_9.jpg" width="650">
+  <img src="./Images/qsys_9.jpg" width="500">
   </p>
 </figure>
 <p align="center">

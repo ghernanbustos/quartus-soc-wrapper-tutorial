@@ -410,7 +410,7 @@ In the next steps, a  Qsys file will be configured to integrate, connect, and co
 located in the _ipcores_ folder and add it. After software code checking is added with no errors.
 	- Is critical to ensure that **AVALON BUS ports** were recognized, so, go to _Signals & Interfaces_ label and check every port configuration as shown in **Fig X** and **Fig X** this may not
 	occur automatically, so manually modification may be necessary. 
-	**Pay particular attention to the reset signal, especially if it is configured with positive logic. In the top-level design file, set this port to 0 or 1 for negative logic, even though the bus will be disabled**.
+	**Point out the reset signal, if is configured with positive logic set this port to 0 or 1 for negative logic in the top-level design file, yet the bus will be disabled**.
 
 **Ver si no es necesario rememorar las clasificaciones o ubicar algún comentario extra referido a las señales como las CONDUITS que son las que no encajan en las cat del AVALON BUS**
 
@@ -446,7 +446,7 @@ and add it to Qsys.
 
 <figure>
   <p align="center">
-  <img src="./Images/qsys_9.jpg" width="500">
+  <img src="./Images/qsys_9.jpg" width="400">
   </p>
 </figure>
 <p align="center">
@@ -610,16 +610,7 @@ set kit configuration swtiches and download it to FPGA as explained in manuals f
   
   
   
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+
 **HPS and ARM DS-5**
 1) Configure Arm DS-5 project software adding Toolchain and libraries. Only for those outside the project (HWLibs.h)
 	- Method #1 (Not Recommended)

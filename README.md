@@ -685,7 +685,7 @@ set kit configuration swtiches and download it to FPGA as explained in manuals f
 
 
 
-## Project folder structure:
+## Project folder structure and GIT branches:
 
 ![folders](./Images/foldertree.jpg)
 

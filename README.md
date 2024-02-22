@@ -596,9 +596,17 @@ run  _hps_sdram_p0_parameters.tcl and _hps_sdram_p0_pin_assignments.tcl_ without
 </p>	
 	
 
-6. Compile the project and convert .sof to .jic files and download to FPGA as shown in kit manuals from Terasics.
+6. Finally set _de0_nano_soc_baseline.vhdl_ as Top-Level Entity and compile the project as shown in **Fig X**. The last step is to connvert the _.sof_ to _.jic_ files 
+set kit configuration swtiches and download it to FPGA as explained in manuals from [Terasics Resources](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=167&No=941&PartNo=4#contents).
   
-  
+<figure>
+  <p align="center">
+  <img src="./Images/qsys_14_BIS.jpg" width="500">
+  </p>
+</figure>
+<p align="center">
+	Fig x: Start Compilation and verify no errors.
+</p> 
   
   
   

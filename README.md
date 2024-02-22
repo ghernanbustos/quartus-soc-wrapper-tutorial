@@ -84,6 +84,7 @@ Be sure to install the following software listed:
 - Arm DS ide V DS-5 Version: 5.29.3
 	- Cross-Compiler Version: [gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf](https://developer.arm.com/downloads/-/gnu-a/10-3-2021-07)
 	- [How to add ARM GNU Toolchain to DS-5](https://developer.arm.com/documentation/102612/0100/DS-5-settings)  
+	- The compiler version above is for c compiled software to be excecuted in embedded Linux 
 - In this project Window 10® system was preferred hence [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install) (WSL) installation is needed.
 
 > [!WARNING]
@@ -101,7 +102,7 @@ Be sure to install the following software listed:
 
 ## Build project from scratch
 
-**Quartus and VHDL**
+**FPGA - Quartus and VHDL language**
 
 1. **Start New Quartus Project:** Run Quartus with admin permissions and follow the next steps:
 <ol type="a">
@@ -453,7 +454,7 @@ and add it to Qsys.
 	Fig x: Avalon BUS Block Diagram.
 </p>
 
-- Once the **IP Cores** were added and configured there are extra configurations left to be done
+- Once the **IP Cores** were added and configured there are extra configurations regarding to Qsys:
 	- Connect as shown in **Fig X** in column Connections. Wire clock signal with every HPS module clock, the same for the IP Wrapper and connect
 	h2f_lw_axi_master to s0_1 to ensure Avalon Bus communication.
 	- In the Export column, click in memory, hps_io and h2f_reset signals from HPS, and the same for conduit_write_out and conduit_read_in for the wrapper to create
@@ -605,77 +606,103 @@ set kit configuration swtiches and download it to FPGA as explained in manuals f
   </p>
 </figure>
 <p align="center">
-	Fig x: Start Compilation and verify no errors.
+	Fig x: Start Compilation and verify there are no errors.
 </p> 
   
   
-  
+**HPS - ARM DS-5 and C language**
+There are two options two compile code:
+	- Using Command Shell as explained in Terasics manuals 
+	- Using Arm DS-5 IDE configured with ARM Tool Chain as a Cross Compiler
 
-**HPS and ARM DS-5**
-1) Configure Arm DS-5 project software adding Toolchain and libraries. Only for those outside the project (HWLibs.h)
-	- Method #1 (Not Recommended)
-	
-		Right button _Project -> Properties -> C/C++ General -> Path and Symbol -> Includes -> GNU C_ and add libraries path. 
+1. Configure **Arm DS-5** project software adding **Toolchain and libraries**
 
-		In HwLibs.h add `#define soc_cv_av` and `#define soc_a10` for the right libraries compilation. This modifies the original library code so it is not standard
+	- Add **Tool Chain:** open ARM DS-5 -> go to _Window_ -> _Preferences_ -> DS-5 and Toolchains as shown in **Fig X**. In _Toolchains Windows_ go to _Add_ and a windows prompts to set the
+	binary Toolchain file path. This can be found in the downloaded ToolChain files _\gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf\bin_. Select _Next_ and check the Toolchain modules are recognized 
+	follow the info shown and then check the ToolChain is listed in windows list.
+<figure>
+  <p align="center">
+  <img src="./Images/arm_ds_2.jpg" width="500">
+  </p>
+</figure>
+<p align="center">
+	Fig x: Add ToolChain.
+</p> 	
+	- Add **HWLibs:** Once the Toolchain was installed, add the HWlibs provided from ARM [Agregar una corta descripción de que eran estas librerías.]
+		- Method #1 (Not Recommended)
 		
-		#Add a picture of the location of these lines in Hwlibs.h.
-	- Method #2 (Recommended)
-	
-		Define from Arm DS-5 symbol soc_cv_av = 1 in the Path and symbol section. This avoids rewriting code lines as method #1 in Original HwLibs.h
-		Right button _Project -> Properties -> C/C++ General -> Path and Symbol -> Includes -> GNU C_ and add libraries path. 
-		
-		Picture#1
-			![Picture#1](./Images/Set_libraries_1.jpg)
+			Right button _Project -> Properties -> C/C++ General -> Path and Symbol -> Includes -> GNU C_ and add libraries path. 
 
-		Picture#2
-			![Picture#2](./Images/Set_libraries_2.jpg)
+			In HwLibs.h add `#define soc_cv_av` and `#define soc_a10` for the right libraries compilation. This modifies the original library code so it is not standard
 			
-2) Start explaining the firmware is executed in a Linux distribution so C POSIX libraries are useful to start a software. 
+			#Add a picture of the location of these lines in Hwlibs.h.
+		- Method #2 (Recommended)
+		
+			Define from Arm DS-5 symbol soc_cv_av = 1 in the Path and symbol section. This avoids rewriting code lines as method #1 in Original HwLibs.h
+			Right button _Project -> Properties -> C/C++ General -> Path and Symbol -> Includes -> GNU C_ and add libraries path. 
+			
+			Picture#1
+				![Picture#1](./Images/Set_libraries_1.jpg)
 
-- Memory-mapped I/O 13.8 from libc.pdf
+			Picture#2
+				![Picture#2](./Images/Set_libraries_2.jpg)
+			
+	- **Start a new project:** Open DS-5 -> File -> New -> C Project a window will be open as shown in **Fig x**. Write project name, and select Empty Project. 
+	In ToolChain choose the GCC  arm-none-linux-gnueabihf installed
+	Next -> Finish
+<figure>
+  <p align="center">
+  <img src="./Images/arm_ds_1.jpg" width="500">
+  </p>
+</figure>
+<p align="center">
+	Fig x: Start New project window.
+</p> 
 
-3) **Embedded C elements**
-	- Macros
-	```
-	#define ALT_CAST(type, ptr)  ((type) (ptr))
-	```
-	```
-	alt_write_word((h2p_lw_led_addr), dataTest);
-	```
-	If we expand the Macro:
-	```
-	(*((volatile uint32_t *) (((h2p_lw_led_addr)))) = (dataTest))
-	```
-	This means a value is loaded to register direction  _h2p_lw_led_addr_ setting bits.
-	
-	- HPS Peripheral Region Address Map
-	```
-	#define HW_REGS_BASE ( ALT_STM_OFST ) // ALT_STM_OFST= 0xfc000000 Region Peripheral
-	#define HW_REGS_SPAN ( 0x04000000 ) // HW_REGS_BASE + HW_REGS_SPAN = All perfipherals address space
-	#define HW_REGS_MASK ( HW_REGS_SPAN - 1 ) // to avoid overflow
-	```
-	
-	- File Descriptor
-	```
-	fd = open( "/dev/mem", ( O_RDWR | O_SYNC ) ) ) == -1 )
-	```	
+			
+3. Start explaining the firmware 
 
-	- Memory virtualization / Accessing FPGA hardware:
-	mmap() makes a virtualization of HPS memory space that allows access from the firmware running in the Linux System.
-	map the address space for the LED registers into user space so we can interact with them.
-	we'll map in the entire CSR span of the HPS since we want to access various registers within that span
-	“/dev/mem” is a character device file, an image of the main memory of the system. It allows you to directly access any physical address.
-	```
-	void *virtual_base; // A void pointer points to the memory location that may contain typeless data.
-	virtual_base = mmap( NULL, HW_REGS_SPAN, ( PROT_READ | PROT_WRITE ), MAP_SHARED, fd, HW_REGS_BASE );
+	- **Embedded C elements**
+		- Macros
+		```
+		#define ALT_CAST(type, ptr)  ((type) (ptr))
+		```
+		```
+		alt_write_word((h2p_lw_led_addr), dataTest);
+		```
+		If we expand the Macro:
+		```
+		(*((volatile uint32_t *) (((h2p_lw_led_addr)))) = (dataTest))
+		```
+		This means a value is loaded to register direction  _h2p_lw_led_addr_ setting bits.
+		
+		- HPS Peripheral Region Address Map
+		```
+		#define HW_REGS_BASE ( ALT_STM_OFST ) // ALT_STM_OFST= 0xfc000000 Region Peripheral
+		#define HW_REGS_SPAN ( 0x04000000 ) // HW_REGS_BASE + HW_REGS_SPAN = All perfipherals address space
+		#define HW_REGS_MASK ( HW_REGS_SPAN - 1 ) // to avoid overflow
+		```
+		
+		- File Descriptor
+		```
+		fd = open( "/dev/mem", ( O_RDWR | O_SYNC ) ) ) == -1 )
+		```	
 
-	```
-	- Set address memory for peripheral
-	```
-	volatile unsigned long *h2p_lw_led_addr = NULL; //32 bits long
-	h2p_lw_led_addr = virtual_base +( ( unsigned long  )( ALT_LWFPGASLVS_OFST + WRAPPER_V1_0_BASE )&( unsigned long)( HW_REGS_MASK ) );
-	```
+		- Memory virtualization / Accessing FPGA hardware:
+		mmap() makes a virtualization of HPS memory space that allows access from the firmware running in the Linux System.
+		map the address space for the LED registers into user space so we can interact with them.
+		we'll map in the entire CSR span of the HPS since we want to access various registers within that span
+		“/dev/mem” is a character device file, an image of the main memory of the system. It allows you to directly access any physical address.
+		```
+		void *virtual_base; // A void pointer points to the memory location that may contain typeless data.
+		virtual_base = mmap( NULL, HW_REGS_SPAN, ( PROT_READ | PROT_WRITE ), MAP_SHARED, fd, HW_REGS_BASE );
+
+		```
+		- Set address memory for peripheral
+		```
+		volatile unsigned long *h2p_lw_led_addr = NULL; //32 bits long
+		h2p_lw_led_addr = virtual_base +( ( unsigned long  )( ALT_LWFPGASLVS_OFST + WRAPPER_V1_0_BASE )&( unsigned long)( HW_REGS_MASK ) );
+		```
 > [!CAUTION]
 >  HW_REGS_MASK is mandatory to avoid Segmentation Fail during the software execution.
 

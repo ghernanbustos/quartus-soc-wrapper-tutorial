@@ -22,6 +22,8 @@ is the communication between both processing elements.
 
 This tutorial aims to introduce in SoCs design Bus connection with a practical approach, programming in VHDL a custom <b>"IP Wrapper"</b> 
 controlled by a Firmware running over [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project) writing LED states and reading Switches position as a peripheral to be controlled as shown in **Fig 1**. 
+
+<b>Que qued een claro que se provee del proyecto eejemplo y que este tutorial sirva de guía para entender el mismo o realizar uno propio Some details may be omitted and can be checked in files examples</b>
 </p>
 
 <figure>
@@ -611,12 +613,11 @@ set kit configuration swtiches and download it to FPGA as explained in manuals f
   
   
 **HPS - ARM DS-5 and C language**
-There are two options two compile code:
-	- Using Command Shell as explained in Terasics manuals 
-	- Using Arm DS-5 IDE configured with ARM Tool Chain as a Cross Compiler
 
 1. Configure **Arm DS-5** project software adding **Toolchain and libraries**
-
+There are two options two compile code:
+- Using Command Shell as explained in Terasics manuals 
+- Using Arm DS-5 IDE configured with ARM Tool Chain as a Cross Compiler
 	- Add **Tool Chain:** open ARM DS-5 -> go to _Window_ -> _Preferences_ -> DS-5 and Toolchains as shown in **Fig X**. In _Toolchains Windows_ go to _Add_ and a windows prompts to set the
 	binary Toolchain file path. This can be found in the downloaded ToolChain files _\gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf\bin_. Select _Next_ and check the Toolchain modules are recognized 
 	follow the info shown and then check the ToolChain is listed in windows list.
@@ -660,7 +661,7 @@ There are two options two compile code:
 </p> 
 
 			
-3. Start explaining the firmware 
+2. Start explaining the C demo code
 
 	- **Embedded C elements**
 		- Macros
@@ -706,8 +707,7 @@ There are two options two compile code:
 > [!CAUTION]
 >  HW_REGS_MASK is mandatory to avoid Segmentation Fail during the software execution.
 
-## C Demo Code:
-[HWlibs and SoCAL](https://www.rocketboards.org/foswiki/Documentation/HWLib) and [POSIX](https://en.wikipedia.org/wiki/C_POSIX_library) to write and deploy firmware in the Linux Yocto system.
+
 
 
 
@@ -760,7 +760,9 @@ This tutorial is brought to you by Guillermo H. Bustos.
 > Copyright © 2024 Guillermo H. Bustos. 
 > All rights reserved. This material may not be reproduced, displayed, modified, or distributed without the express prior written permission of the copyright holder.
 
-
+Cosas que me gustaría que se corrijan del TUTORIAL:
+- Claridad en los textos, si se entienden los objetivos.
+- Claridad de los esquemas y diagramas.
 
 
 	

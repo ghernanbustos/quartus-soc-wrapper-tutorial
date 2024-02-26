@@ -705,7 +705,7 @@ There are two options two compile code:
 	#define HW_REGS_SPAN ( 0x04000000 ) // HW_REGS_BASE + HW_REGS_SPAN = All perfipherals address space
 	#define HW_REGS_MASK ( HW_REGS_SPAN - 1 ) // to avoid overflow or segmentation fault
 	```
-	open() and mmap() POSIX functions. The first one to get the address of the file _mem_ and the second to generate Virtual MAP of the memory mapped before. This means a Memory Virtualization of HPS memory space 
+	- **open() and mmap() POSIX functions:** The first one to get the address of the file _mem_ and the second to generate Virtual MAP of the memory mapped before. This means a Memory Virtualization of HPS memory space 
 	to get an image of the entire peripheral address map allowing directly access to physical address from  the software executed in Linux.
 	
 	```
@@ -722,12 +722,12 @@ There are two options two compile code:
 		return(1);
 	}
 	```
-	Once the Virtual memory address was generated, an offset value is calculated to address peripheral memory space. 
+	- **Pheriperal Memory position in Virtual Space:** Once the Virtual memory address was generated, an offset value is calculated to address peripheral memory space. 
 
 	```
 	h2p_lw_Wrapper_IP_addr = virtual_base +	(( unsigned long  )( ALT_LWFPGASLVS_OFST+ WRAPPER_V1_0_BASE )&( unsigned long)( HW_REGS_MASK ) );	
 	```
-	The main part of the code consist in 4 options
+	- The main part of the code consist in 4 options
 		- Case 1: Using alt_write_word() writes a value in a defined positions. This positions are related with wrapper options. For instance writting 0 position with 
 		_alt_write_word_ select _leds_state_out <= avs_s0_writedata_, 1 position select _leds_state_out <= REG_0_ 
 		- Case 2: Using alt_read_word() depending on the memory value reads switches position or register values states. 
@@ -760,13 +760,35 @@ There are two options two compile code:
 
 		}
 	```
+	
+3. Compile program:
+	- Compile the program with _Build 'Debug'_ function as shown in **Fig XX** and download the file to SoC, check Terasic Manual to use Ethernet port as file transfer protocol.
+	
+<figure>
+  <p align="center">
+  <img src="./Images/arm_ds_3.jpg" width="600">
+  </p>
+</figure>
+<p align="center">
+	Fig x: Files compiled.
+</p>
+	
+	
 
 > [!CAUTION]
 >  HW_REGS_MASK is mandatory to avoid Segmentation Fail during the software execution.
 
 ## Project folder structure:
 
-![folders](./Images/foldertree.jpg)
+<figure>
+  <p align="center">
+  <img src="./Images/foldertree.jpg" width="600">
+  </p>
+</figure>
+<p align="center">
+	Fig x: Folder Tree.
+</p>
+
 
 ## References
 **C language Ebooks, Manuals and applications notes**

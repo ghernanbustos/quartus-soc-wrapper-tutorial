@@ -621,15 +621,7 @@ There are two options two compile code:
 	- Add **Tool Chain:** open ARM DS-5 -> go to _Window_ -> _Preferences_ -> DS-5 and Toolchains as shown in **Fig X**. In _Toolchains Windows_ go to _Add_ and a windows prompts to set the
 	binary Toolchain file path. This can be found in the downloaded ToolChain files _\gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf\bin_. Select _Next_ and check the Toolchain modules are recognized 
 	follow the info shown and then check the ToolChain is listed in windows list.
-<figure>
-  <p align="center">
-  <img src="./Images/arm_ds_2.jpg" width="500">
-  </p>
-</figure>
-<p align="center">
-	Fig x: Add ToolChain.
-</p> 	
-	- Add **HWLibs:** Once the Toolchain was installed, add the HWlibs provided from ARM [Agregar una corta descripción de que eran estas librerías.]
+/	- Add **HWLibs:** Once the Toolchain was installed, add the HWlibs provided from ARM [Agregar una corta descripción de que eran estas librerías.]
 		- Method #1 (Not Recommended)
 		
 			Right button _Project -> Properties -> C/C++ General -> Path and Symbol -> Includes -> GNU C_ and add libraries path. 
@@ -651,6 +643,15 @@ There are two options two compile code:
 	- **Start a new project:** Open DS-5 -> File -> New -> C Project a window will be open as shown in **Fig x**. Write project name, and select Empty Project. 
 	In ToolChain choose the GCC  arm-none-linux-gnueabihf installed
 	Next -> Finish
+<figure>
+  <p align="center">
+  <img src="./Images/arm_ds_2.jpg" width="500">
+  </p>
+</figure>
+<p align="center">
+	Fig x: Add ToolChain.
+</p> 	
+
 <figure>
   <p align="center">
   <img src="./Images/arm_ds_1.jpg" width="500">
@@ -753,16 +754,13 @@ There are two options two compile code:
 - **Author:** Electronic Engineer Guillermo H. Bustos.
 - **E-MAIL:** ghbustos@famaf.unc.edu.ar / ghernanbustos@gmail.com
 - **University:** FAMAF Universidad Nacional de Córdoba -[Instituto de Física Enrique Gaviola](https://www.famaf.unc.edu.ar/investigaci%C3%B3n/centros-de-investigaci%C3%B3n/instituto-de-fisica-enrique-gaviola/).
-- **Location:** Córdoba - Argentina.# GitHub Markdown Tutorial
+- **Location:** Córdoba - Argentina.
 
+# GitHub Markdown Tutorial
 This tutorial is brought to you by Guillermo H. Bustos.
 
 > Copyright © 2024 Guillermo H. Bustos. 
 > All rights reserved. This material may not be reproduced, displayed, modified, or distributed without the express prior written permission of the copyright holder.
-
-Cosas que me gustaría que se corrijan del TUTORIAL:
-- Claridad en los textos, si se entienden los objetivos.
-- Claridad de los esquemas y diagramas.
 
 
 	

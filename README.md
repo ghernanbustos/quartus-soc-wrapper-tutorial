@@ -621,7 +621,7 @@ There are two options two compile code:
 	- Add **Tool Chain:** open ARM DS-5 -> go to _Window_ -> _Preferences_ -> DS-5 and Toolchains as shown in **Fig X**. In _Toolchains Windows_ go to _Add_ and a windows prompts to set the
 	binary Toolchain file path. This can be found in the downloaded ToolChain files _\gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf\bin_. Select _Next_ and check the Toolchain modules are recognized 
 	follow the info shown and then check the ToolChain is listed in windows list.
-/	- Add **HWLibs:** Once the Toolchain was installed, add the HWlibs provided from ARM [Agregar una corta descripción de que eran estas librerías.]
+	- Add **HWLibs:** Once the Toolchain was installed, add the HWlibs provided from ARM [Agregar una corta descripción de que eran estas librerías.]
 		- Method #1 (Not Recommended)
 		
 			Right button _Project -> Properties -> C/C++ General -> Path and Symbol -> Includes -> GNU C_ and add libraries path. 
@@ -634,11 +634,23 @@ There are two options two compile code:
 			Define from Arm DS-5 symbol soc_cv_av = 1 in the Path and symbol section. This avoids rewriting code lines as method #1 in Original HwLibs.h
 			Right button _Project -> Properties -> C/C++ General -> Path and Symbol -> Includes -> GNU C_ and add libraries path. 
 			
-			Picture#1
-				![Picture#1](./Images/Set_libraries_1.jpg)
+<figure>
+  <p align="center">
+  <img src="./Images/Set_libraries_1.jpg" width="500">
+  </p>
+</figure>
+<p align="center">
+	Fig x: Picture#1.
+</p> 	
 
-			Picture#2
-				![Picture#2](./Images/Set_libraries_2.jpg)
+<figure>
+  <p align="center">
+  <img src="./Images/Set_libraries_2.jpg" width="500">
+  </p>
+</figure>
+<p align="center">
+	Fig x: Picture#2.
+</p> 	
 			
 	- **Start a new project:** Open DS-5 -> File -> New -> C Project a window will be open as shown in **Fig x**. Write project name, and select Empty Project. 
 	In ToolChain choose the GCC  arm-none-linux-gnueabihf installed

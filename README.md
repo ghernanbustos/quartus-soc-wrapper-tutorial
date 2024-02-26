@@ -633,7 +633,10 @@ There are two options two compile code:
 		
 			Define from Arm DS-5 symbol soc_cv_av = 1 in the Path and symbol section. This avoids rewriting code lines as method #1 in Original HwLibs.h
 			Right button _Project -> Properties -> C/C++ General -> Path and Symbol -> Includes -> GNU C_ and add libraries path. 
-			
+	- **Start a new project:** Open DS-5 -> File -> New -> C Project a window will be open as shown in **Fig x**. Write project name, and select Empty Project. 
+	In ToolChain choose the GCC  arm-none-linux-gnueabihf installed
+	Next -> Finish			
+	
 <figure>
   <p align="center">
   <img src="./Images/Set_libraries_1.jpg" width="500">
@@ -652,9 +655,7 @@ There are two options two compile code:
 	Fig x: Picture#2.
 </p> 	
 			
-	- **Start a new project:** Open DS-5 -> File -> New -> C Project a window will be open as shown in **Fig x**. Write project name, and select Empty Project. 
-	In ToolChain choose the GCC  arm-none-linux-gnueabihf installed
-	Next -> Finish
+
 <figure>
   <p align="center">
   <img src="./Images/arm_ds_2.jpg" width="500">
@@ -719,11 +720,6 @@ There are two options two compile code:
 		```
 > [!CAUTION]
 >  HW_REGS_MASK is mandatory to avoid Segmentation Fail during the software execution.
-
-
-
-
-
 
 ## Project folder structure:
 

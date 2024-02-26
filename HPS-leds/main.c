@@ -31,11 +31,6 @@
 #define HW_REGS_SPAN ( 0x04000000 ) // HW_REGS_BASE + HW_REGS_SPAN = All perfipherals address space
 #define HW_REGS_MASK ( HW_REGS_SPAN - 1 ) // to avoid overflow or segmentation fault
 
-#define USER_IO_DIR  (0x01000000 ) // ALT_STM_OFST= 0xfc000000 Region Peripheral
-#define BIT_LED      (0x01000000 ) // HW_REGS_BASE + HW_REGS_SPAN = All perfipherals address space
-#define BUTTON_MASK  (0x02000000 ) // to avoid overflow or segmentation fault
-#define CLEAR_MASK   (0x00000000 )
-
 volatile unsigned long *h2p_lw_PIO_LED_addr = NULL , *h2p_lw_Wrapper_IP_addr = NULL; //unsigned long = uint_32 in Arch Arm
 
 int main(int argc, char **argv)
@@ -43,18 +38,9 @@ int main(int argc, char **argv)
 	void *virtual_base; // A void pointer points to the memory location that may contain typeless data. Cast data type to avoid warning
 	int fd,a;
 	unsigned int i,choice, memPosition,readValOutput;
-    unsigned char databyte[4];
     unsigned int dataTest = 0xffffffA0, dataTest22 = 0xffffffA1 , debugVar; //= 0xfffffff5
-    // Initialize the array elements
-		databyte[0] = 1;
-		databyte[1] = 5;
-		databyte[2] = 10;
-		databyte[3] = 11;
-		databyte[4] = 15;
 
-
-	printf( "\nEjecuta trash %u -- %p\n\n", dataTest, dataTest);
-/*--------------------------------------------------------------------------------------------------------------------------------------*/
+    /*--------------------------------------------------------------------------------------------------------------------------------------*/
 
 	// fd -> File descriptor, its an identifier for the file
 	if( ( fd = open( "/dev/mem", ( O_RDWR | O_SYNC ) ) ) == -1 ) {
@@ -70,25 +56,9 @@ int main(int argc, char **argv)
 	}
 	/*--------------------------------------------------------------------------------------------------------------------------------------*/
 
-	h2p_lw_Wrapper_IP_addr = virtual_base +
-									(( unsigned long  )( ALT_LWFPGASLVS_OFST+ WRAPPER_V1_0_BASE )&( unsigned long)( HW_REGS_MASK ) );
-	h2p_lw_PIO_LED_addr = virtual_base +
-									(( unsigned long  )( ALT_LWFPGASLVS_OFST+ PIO_0_BASE )&( unsigned long)( HW_REGS_MASK ) );
+	h2p_lw_Wrapper_IP_addr = virtual_base +	(( unsigned long  )( ALT_LWFPGASLVS_OFST+ WRAPPER_V1_0_BASE )&( unsigned long)( HW_REGS_MASK ) );
+	h2p_lw_PIO_LED_addr = virtual_base 	  + (( unsigned long  )( ALT_LWFPGASLVS_OFST+ PIO_0_BASE )		 &( unsigned long)( HW_REGS_MASK ) );
 
-	/*--------------------------------------------------------------------------------------------------------------------------------------*/
-	// set the direction of the HPS GPIO1 bits attached to LEDs to output - This codes controls LED ligthing connected directly to HPS port.
-	/*
-	alt_setbits_word( ( virtual_base + ( ( uint32_t )( ALT_GPIO1_SWPORTA_DDR_ADDR ) & ( uint32_t )( HW_REGS_MASK ) ) ), USER_IO_DIR );
-	for(i=0;i<=2;i++){
-		printf( "Set On USER LED %d\n",i);
-		// set the value of the HPS GPIO1 bits attached to LEDs to ONE, turn OFF the LEDs
-		alt_setbits_word( ( virtual_base + ( ( uint32_t )( ALT_GPIO1_SWPORTA_DR_ADDR ) & ( uint32_t )( HW_REGS_MASK ) ) ), BIT_LED );
-		usleep(500000);
-		printf( "Set OFF USER LED \n" );
-		alt_clrbits_word( ( virtual_base + ( ( uint32_t )( ALT_GPIO1_SWPORTA_DR_ADDR ) & ( uint32_t )( HW_REGS_MASK ) ) ), BIT_LED );
-		usleep(500000);
-		}
-	*/
 	/*--------------------------------------------------------------------------------------------------------------------------------------*/
 
 	printf( "\t Mapping Variable Address: \n\n" );
@@ -122,7 +92,7 @@ int main(int argc, char **argv)
 					break;
 				case 3:
 					printf("Out Switch.\n");
-					a = 0;
+					a = 0; // Break While cicles
 					break;
 				default:
 					printf("Out Switch.\n");

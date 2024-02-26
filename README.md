@@ -766,7 +766,7 @@ There are two options two compile code:
 	
 <figure>
   <p align="center">
-  <img src="./Images/arm_ds_3.jpg" width="600">
+  <img src="./Images/arm_ds_3.jpg" width="550">
   </p>
 </figure>
 <p align="center">
@@ -782,7 +782,7 @@ There are two options two compile code:
 
 <figure>
   <p align="center">
-  <img src="./Images/foldertree.jpg" width="600">
+  <img src="./Images/foldertree.jpg" width="700">
   </p>
 </figure>
 <p align="center">

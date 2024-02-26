@@ -23,9 +23,8 @@ is the communication between both processing elements.
 This tutorial aims to introduce in SoCs design Bus connection with a practical approach, programming in VHDL a custom <b>"IP Wrapper"</b> 
 controlled by a Firmware running over [YOCTO Linux](https://en.wikipedia.org/wiki/Yocto_Project) writing LED states and reading Switches position as a peripheral to be controlled as shown in **Fig 1**. 
 
-<b>Que qued een claro que se provee del proyecto eejemplo y que este tutorial sirva de guía para entender el mismo o realizar uno propio Some details may be omitted and can be checked in files examples</b>
-</p>
 
+</p>
 <figure>
   <p align="center">
   <img src="./Images/Soc_schematic_qsys.jpg" width="700">
@@ -110,7 +109,7 @@ Be sure to install the following software listed:
 <ol type="a">
 	<li><em>Go to File -> New Project Wizard</em>. Choose a working directory, set the project name, and then <em>Next</em>.</li>
 	<li>In <em>Project type</em> select <em>Empty Project</em>, <em>Next</em>, add extra files if needed, if not, they can be added later. Select Next</li>
-	<li>Chose the FPGA family and model device, in this case Cyclone V and 5CSEMA4U23C6N as shown in **Fig 4**. Select Next.</li>
+	<li>Chose the FPGA family and model device, in this case Cyclone V and 5CSEMA4U23C6N as shown in <em>**Fig 4**</em>. Select Next.</li>
 	<li>In the EDA Tool Settings window, select ModelSim as the simulation tool and VHDL as a language.</li>
 </ol>
 
@@ -194,7 +193,7 @@ u0 : component hps_ipwr
 		  
 end behavior;
 ```
-	Finally, add the file to the project as shown in _Section b_ of the _chapter 1_. 
+Finally, add the file to the project as shown in _Section b_ of the _chapter 1_. 
 
 	
 3. **IP Wrapper:** 
@@ -202,7 +201,7 @@ end behavior;
 	<b>Intellectual property (IP)</b> cores are logic-gate modules developed in hardware description languages (HDLs) like VHDL (used in this project) or Verilog that
 	can be synthesized in any FPGA or SoC system. As these modules are reusable, they are widely employed from straightforward to complex projects. Since SoCs internal 
 	communication is mostly based in <b>on-chip buses</b> some modules may not comply with the bus protocol interface, hence, extra logic is necessary where
-	<b>wrapper-based</b> approach is convenient to independent IP core from on-chip bus protocol, but in contrast, access latencies may increase so optimization is needed when timing
+	<b>wrapper-based</b> approach is convenient to independent IP core from on-chip bus protocol, **Fig 6**, but in contrast, access latencies may increase so optimization is needed when timing
 	is critical.
 	</p>
 
@@ -212,7 +211,7 @@ end behavior;
   </p>
 </figure>
 <p align="center">
-	Fig X: SoC and Wrapper diagram interfacing IP cores.
+	Fig 6: SoC and Wrapper diagram interfacing IP cores.
 </p>	
 
 <p align="justify">
@@ -247,7 +246,7 @@ In general, buses are defined by three groups of signals:  <em>Address</em>, <em
 > to act as a keyword to make it detectable in the Qsys integration tool. However, a manual configuration might be needed to ensure the right functionality.
 
 <p align="justify"> 
-<b>Intel Altera</b> provides several IP cores with embedded Avalon interfaces. The most commonly used is the parallel input/output (PIO) core which integrates 
+<b>Intel Altera</b> provides several IP cores with embedded Avalon interfaces. The most commonly used is the **Parallel Input/Output (PIO)** core which integrates 
 a memory-mapped interface (Avalon-MM) slave to communicate with general-purpose I/O ports. This module provides access control to off-chip devices like LEDs, displays,
 and switches useful for easy communication but in contrast, limited in configuration or flexibility when internal modules interfacing is necessary like read/write 
 data with a specific IP core protocol. Therefore a custom wrapper design is preferred. However, for the sake of simplicity, 
@@ -260,12 +259,12 @@ in this project LEDs and switch controls were chosen and that can be handled by 
 	bus reference manual to allow the right instantiation in <b>Qsys integration tool</b> after adding the module. Conduit signals are in charge of ingoing and outgoing 
 	chip signals, in this case, LEDs and Switches states accessing.
 
-	In <em>Architecture</em> section, <em>case</em> statement multiplex, as shown in <b>Fig X</b>, the reading and writing data to Conduits ports. 
+	In <em>Architecture</em> section, <em>case</em> statement multiplex, as shown in <b>Fig 7</b>, the reading and writing data to Conduits ports. 
 	This function is the key to interfacing different IP protocols to manage multiple signals despite the on-chip bus only providing a fixed number of them as mentioned in
 	<b>Table 1</b>.
 	
 	To select between the options, the user operates a write/read function written in C language, sourced by HwLibs, and executed in HPS firmware. For instance, writing the address
-	'0000' with the alt_read_word() the wrapper will send the leds_state_read variable state to HPS, in the other hand, with alt_read_word() and writing in '0000'
+	'0000' with the alt_read_word() the wrapper will send the leds_state_read variable content state to HPS, in the other hand, with alt_write_word() in '0000'
 	address, a value from HPS will be written in the leds_state_out variable to set LED states.
 	
 	Reg_X signals are fixed values but <em>leds_state_read/avs_s0_writedata</em> are user-defined, the first comes from ingoing switches states, and the second one from 
@@ -340,7 +339,7 @@ end behavioral;
   </p>
 </figure>
 <p align="center">
-	Fig x: IP Wrapper Diagram
+	Fig 7: IP Wrapper Diagram
 </p>
 
 4. **Qsys Integration Tool**
@@ -349,12 +348,11 @@ Having the IP Wrapper code is necessary to  integrate it in the Top Level Design
 called <b>Qsys</b>. This tool generates a folder including different files related to system settings, code modules, internal connections, and portmapping needed 
 to compile the <b>Top Level Design file</b> shown in section 1. 
 
-In the next steps, a  Qsys file will be configured to integrate, connect, and compile the HPS and IP wrappers. 
+In the next steps, a  Qsys file will be configured to integrate, connect, and compile the HPS and the IP wrapper. 
 </p>
 	
 - **In Quartus**, go to Tools -> Platform Designer. Qsys is opened and prompts to select a .qsys file. In this step
-	the one included in this project, shown in **Fig X** and located in QsysSocExample\FPGA-leds\hps_ipwr.qsys, were HPS and IP wrapper
-	is available but a new one is going to be generated to work with.
+	the one included in this project may be used, shown in **Fig 8** were HPS and IP wrapper is available but a new one is going to be generated to work with.
 
 <figure>
   <p align="center">
@@ -362,19 +360,19 @@ In the next steps, a  Qsys file will be configured to integrate, connect, and co
   </p>
 </figure>
 <p align="center">
-	Fig x: Qsys Project Template file.
+	Fig 8: Qsys Project Template file.
 </p>
 
 - **HPS integration:** In the IP Catalog window, go to Library -> Processors and .. -> Hard Processor Systems -> Arria V/Cyclone V HPS to add the processor to the integration tool. Windows will be 
-	opened to configure this module as shown in **Fig x**. 
+	opened to configure this module as shown in **Fig 9**. 
 	- In _FPGA Interface_ Uncheck Enable MPU standby and event signals and ensure that in _AXI Bridges_ section the _Lightwight HPS-to-FPGA interface width_
-	is enabled with 32 bits. This enables the use of AVALON BUS.   
-	- In the _Peripheral Pins_ section, is mandatory to enable the devices to ensure the HPS communication. Adjust the setting of Ethernet, 
-	SD/MMC Controller, USB Controller, and UART as shown in **Fig X**. Some of these modules are wired externally to the SoC, and PORT is listed in 
-	the _Top Level Design File_. In _Pheripherals Mux Table_  HPS ports can be enabled to use, for instance, GPIO ports to blink LEDs for debugging purposes.
-	In the file, included folders project GPIO9, GPIO35, GPIO53, and GPIO54 may be used and appear in the code generated by Qsys to be added in the Top Level 	Design file.
+	is enabled with 32 bits. 
+	- In the _Peripheral Pins_ section, is mandatory to enable of the listed devices to ensure the HPS communication. Adjust the setting of Ethernet, 
+	SD/MMC Controller, USB Controller, and UART as shown in **Fig 10**. Some of these modules are wired externally to the SoC, and PORT is listed in 
+	the _Top Level Design File_. In _Pheripherals Mux Table_  processor extra ports can be enabled, for instance, GPIO ports to blink LEDs for debugging purposes controlled directly 
+	by the HPS. In the qsys file, included the project folder, GPIO9, GPIO35, GPIO53, and GPIO54 may be used and appear in the code generated by Qsys to be added in the Top Level 	Design file.
 	- The last configuration for HPS is related to **SDRAM** physically connected to the SoC. The parameter values can be found in the device DataSheet. 
-	Select DDR3 as _SDRAM protocol_. In the _PHY Settings_ window set Memory clock Freq in 400Mhz. In _Memory Parameters_ set the values as shown in **Fig x**
+	Select DDR3 as _SDRAM protocol_. In the _PHY Settings_ window set Memory clock Freq in 400Mhz. In _Memory Parameters_ set the values shown in **Fig 11**
 	the same for _Memory Timming_ and _Board Settings_. This is tedious at first, but once the qsys template file is configured can be re-used in other projects.
 	
 <figure>
@@ -383,7 +381,7 @@ In the next steps, a  Qsys file will be configured to integrate, connect, and co
   </p>
 </figure>
 <p align="center">
-	Fig x: FPGA interfaces.
+	Fig 9: FPGA interfaces.
 </p>
 
 <figure>
@@ -392,7 +390,7 @@ In the next steps, a  Qsys file will be configured to integrate, connect, and co
   </p>
 </figure>
 <p align="center">
-	Fig x: Peripheral Pins configuration.
+	Fig 10: Peripheral Pins configuration.
 </p>
 
 <figure>
@@ -401,19 +399,19 @@ In the next steps, a  Qsys file will be configured to integrate, connect, and co
   </p>
 </figure>
 <p align="center">
-	Fig x: SDRAM settings.
+	Fig 11: SDRAM settings.
 </p>
 
-- **IP Wrapper integration:** In _IP Catalog Window_ go to _New_, a _Component Editor_ window will be opened, **Fig X**, go to _File Label_ and then _Add file_. Find the IP Wrapper VHDL file
-located in the _ipcores_ folder and add it. After software code checking is added with no errors.
-	- Is critical to ensure that **AVALON BUS ports** were recognized, so, go to _Signals & Interfaces_ label and check every port configuration as shown in **Fig X** and **Fig X** this may not
+- **IP Wrapper integration:** In _IP Catalog Window_ go to _New_, a _Component Editor_ window shown in **Fig 12** will be opened, go to _File_ label and then _Add file_. Find the IP Wrapper VHDL file
+located in the _QsysSocExample\FPGA-leds\ipcores_ folder and add it. After a routine software code checking, if there are no issues, the file is added.
+	- Is critical to ensure that **AVALON BUS ports** were recognized, so, go to _Signals & Interfaces_ label and check every port configuration as shown in **Fig 13** and **Fig 14** this may not
 	occur automatically, so manually modification may be necessary. 
 	**Point out the reset signal, if is configured with positive logic set this port to 0 or 1 for negative logic in the top-level design file, yet the bus will be disabled**.
 
-**Ver si no es necesario rememorar las clasificaciones o ubicar algún comentario extra referido a las señales como las CONDUITS que son las que no encajan en las cat del AVALON BUS**
 
-- Finally, if the IP core was correctly configured all signals should look as shown in **Fig X**, press finish in the _Component Editor_ window so the wrapper module is now available in _IP Catalog window_. Select the module
-and add it to Qsys.
+
+- Finally, if the IP core was correctly configured all signals should look as shown in **Fig 15**, press finish in the _Component Editor_ window so the wrapper module is now available in _IP Catalog window_.
+Select the module and add it to Qsys.
 
 <figure>
   <p align="center">
@@ -421,7 +419,7 @@ and add it to Qsys.
   </p>
 </figure>
 <p align="center">
-	Fig x: Component Editor.
+	Fig 12: Component Editor.
 </p>
 
 <figure>
@@ -430,7 +428,7 @@ and add it to Qsys.
   </p>
 </figure>
 <p align="center">
-	Fig x: Avalon BUS Ports Configuration, reset, clock, and conduits signals.
+	Fig 13: Avalon BUS Ports Configuration, reset, clock, and conduits signals.
 </p>
 
 <figure>
@@ -439,7 +437,7 @@ and add it to Qsys.
   </p>
 </figure>
 <p align="center">
-	Fig x: Avalon BUS Ports Signals Configuration.
+	Fig 14: Avalon BUS Ports Signals Configuration.
 </p>
 
 <figure>
@@ -448,19 +446,18 @@ and add it to Qsys.
   </p>
 </figure>
 <p align="center">
-	Fig x: Avalon BUS Block Diagram.
+	Fig 15: Avalon BUS Block Diagram.
 </p>
 
-- Once the **IP Cores** were added and configured there are extra configurations regarding to Qsys:
-	- Connect as shown in **Fig X** in column Connections. Wire clock signal with every HPS module clock, the same for the IP Wrapper and connect
+- Once the **IP Cores** (HPS and Wrapper) were configured and added there are extra configurations regarding to connections and portmapping:
+	- In the connections column, wire as shown in **Fig 16**. Connect clock signal with every HPS module clock, the same for the IP Wrapper and connect
 	h2f_lw_axi_master to s0_1 to ensure Avalon Bus communication.
-	- In the Export column, click in memory, hps_io and h2f_reset signals from HPS, and the same for conduit_write_out and conduit_read_in for the wrapper to create
+	- In the Export column, click in _memory_, hps_io and h2f_reset signals from HPS, and the same for conduit_write_out and conduit_read_in for the wrapper to create
 	physical connection that will be used in **Top Level file**.
-	- If more than one IP is added to Qsys, it might be a problem with memory maps direction declared in columns Base and End, 
-	so in the Qsys window, go to System -> Assign Base Address to avoid overlapping with the values.
-	- After all the settings are done before, check in the Messages Window there are no errors and go to Generate HDL -> Generate to compile.
-	- If Qsys compiled without errors, Go to Generate -> Show Instantiation Template, a window will open, choose VHDL language and the code
-	for Declaration and Instantiation will be shown. Copy the code and add it in the **Top Level file** to the corresponding section. All can be checked in the example file
+	- If more than one IP is added to Qsys, peripheral address overlaping may occurs, so in the Qsys window, go to _System_ -> _Assign Base Address_ to solve the issue.
+	- After all the above settings were done, go to the _Messages Window_ and check there are no errors, finally go to _Generate HDL_ -> _Generate_ to compile.
+	- If Qsys compiles without errors, Go to _Generate_ -> _Show Instantiation Template_, a window will be open, choose VHDL language and copy the code shown
+	for Declaration and Instantiation. Go to the **Top Level file** and add to the corresponding section. All can be checked in the example file
 	included. Close Qsys and **ensure to include the .qip file in the project**.
 
 <figure>
@@ -469,13 +466,13 @@ and add it to Qsys.
   </p>
 </figure>
 <p align="center">
-	Fig x: Bus connections.
+	Fig 16: Bus connections.
 </p>
 
 > [!WARNING]
 > QIP file is the SoC System generated by Qsys, every change done in ip core VHDL file needs to be recompiled in Qsys to have an effect in the main project.
 
-- Components declared in Qsys are **Memory Mapped**, Therefore, to access from c language in HPS, in this case, the Wrapper has a base address of 0x00000000 to 0x0000003f it 
+- Components declared in Qsys are **Memory Mapped**, Therefore, to access from c language in HPS, in this case, the Wrapper has a base address of 0x00000000 to 0x0000003f it is
 neccesary to generate .h files to inlcude in c code. 
 	- Execute _NIOS II Command Shell_ from _C:\intelFPGA_lite\22.1std\nios2eds_, a terminal will be open and change directory 
 	to the project folder, in this case,  _QsysSocExample\FPGA-leds_ and execute _sopc-create-header-files_. and the .h files were 

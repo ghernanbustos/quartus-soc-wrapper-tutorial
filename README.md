@@ -610,7 +610,7 @@ set kit configuration switches and download it to FPGA as explained in manuals f
 There are two options two compile code:
 	- Using _NIOS II Command Shell_ as explained in Terasics manuals 
 	- Using _Arm DS-5 IDE_ configured with ARM Tool Chain as a Cross Compiler
-		- Add **Tool Chain:** open ARM DS-5 -> go to _Window_ -> _Preferences_ -> DS-5 and Toolchains as shown in **Fig X**. In _Toolchains Windows_ go to _Add_ and a windows prompts to set the
+		- Add **Tool Chain:** open ARM DS-5 -> go to _Window_ -> _Preferences_ -> DS-5 and Toolchains as shown in **Fig 21**. In _Toolchains Windows_ go to _Add_ and a windows prompts to set the
 		binary Toolchain file path. This can be found in the downloaded ToolChain files _\gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf\bin_. Select _Next_ and check the Toolchain modules are recognized 
 		by following the info shown and then check the ToolChain is listed in the Windows. 
 		- Add **HWLibs:** Once the Toolchain is installed, add the HWlibs provided from ARM.
@@ -621,11 +621,11 @@ There are two options two compile code:
 			- Method #2 (Recommended)
 				Define from Arm DS-5 symbol _soc_cv_av = 1_ in the Path and symbol section. This avoids rewriting code lines as method #1 in Original HwLibs.h
 				Right button _Project -> Properties -> C/C++ General -> Path and Symbol -> Includes -> GNU C_ and add libraries path found in 
-				_C:\intelFPGA\20.1\embedded\ip\altera\hps\altera_hps\hwlib_. Shown in **Fig X** and **Fig X**.
+				_C:\intelFPGA\20.1\embedded\ip\altera\hps\altera_hps\hwlib_. Shown in **Fig 22** and **Fig 23**.
 				
-		- **Start a new project:** Open DS-5 -> File -> New -> C Project a window will be open as shown in **Fig x**. Write the project name, and select Empty Project. 
-		In ToolChain choose the GCC  arm-none-linux-gnueabihf installed
-		Next -> Finish			
+- **Start a new project:** Open DS-5 -> File -> New -> C Project a window will be open as shown in **Fig 24**. Write the project name, and select Empty Project. 
+In ToolChain choose the GCC  arm-none-linux-gnueabihf installed
+Next -> Finish			
 	
 	
 <figure>
@@ -634,7 +634,7 @@ There are two options two compile code:
   </p>
 </figure>
 <p align="center">
-	Fig x: Add ToolChain.
+	Fig 21: Add ToolChain.
 </p> 	
 
 <figure>
@@ -643,7 +643,7 @@ There are two options two compile code:
   </p>
 </figure>
 <p align="center">
-	Fig x: Start New project window.
+	Fig 22: Start New project window.
 </p> 
 
 <figure>
@@ -652,7 +652,7 @@ There are two options two compile code:
   </p>
 </figure>
 <p align="center">
-	Fig x: Define Symbol to allow HWlibs compilation.
+	Fig 23: Define Symbol to allow HWlibs compilation.
 </p> 	
 
 <figure>
@@ -661,7 +661,7 @@ There are two options two compile code:
   </p>
 </figure>
 <p align="center">
-	Fig x: Add HWLibs path to the project.
+	Fig 24: Add HWLibs path to the project.
 </p> 	
 
 
@@ -697,8 +697,8 @@ There are two options two compile code:
 	#define HW_REGS_SPAN ( 0x04000000 ) // HW_REGS_BASE + HW_REGS_SPAN = All perfipherals address space
 	#define HW_REGS_MASK ( HW_REGS_SPAN - 1 ) // to avoid overflow or segmentation fault
 	```
-	- **open() and mmap() POSIX functions:** The first one to get the address of the file _mem_ and the second to generate Virtual MAP of the memory mapped before. This means a Memory Virtualization of HPS memory space 
-	to get an image of the entire peripheral address map allowing direct access to the physical address from  the software executed in Linux.
+	- **open() and mmap() POSIX functions:** The first one gets the address of the file _mem_ and the second one generates Virtual MAP of the HPS physical address. 
+	Memory Virtualization allows direct access to the HPS peripherals maps from Linux.
 	
 	```
 	// fd -> File descriptor, its an identifier for the file
@@ -714,7 +714,7 @@ There are two options two compile code:
 		return(1);
 	}
 	```
-	- **Peripheral Memory position in Virtual Space:** Once the Virtual memory address is generated, an offset value is calculated to address peripheral memory space. 
+	- **Peripheral Memory position in Virtual Space:** Once the Virtual memory address is generated, an offset value declared in _hps_0.h_ is calculated to address the wrapper. 
 
 	```
 	h2p_lw_Wrapper_IP_addr = virtual_base +	(( unsigned long  )( ALT_LWFPGASLVS_OFST+ WRAPPER_V1_0_BASE )&( unsigned long)( HW_REGS_MASK ) );	
@@ -754,7 +754,7 @@ There are two options two compile code:
 	```
 	
 3. Compile program:
-	- Compile the program with _Build 'Debug'_ function as shown in **Fig XX** and download the file to SoC, check Terasic Manual to use an Ethernet port as the file transfer protocol.
+	- Compile the program with _Build 'Debug'_ function as shown in **Fig 25** and download the file to SoC, check Terasic Manual to use an Ethernet port to file transfering.
 	
 <figure>
   <p align="center">
@@ -762,13 +762,24 @@ There are two options two compile code:
   </p>
 </figure>
 <p align="center">
-	Fig x: Files compiled.
+	Fig 25: Files compiled.
 </p>
 	
 	
 
 > [!CAUTION]
 >  HW_REGS_MASK is mandatory to avoid Segmentation Fail during the software execution.
+
+4. Software running in SoC DE0 Nano:
+
+<figure>
+  <p align="center">
+  <img src="" width="700">
+  </p>
+</figure>
+<p align="center">
+	Fig 26: -------------------------------.
+</p>
 
 ## Project folder structure:
 
@@ -778,7 +789,7 @@ There are two options two compile code:
   </p>
 </figure>
 <p align="center">
-	Fig x: Folder Tree.
+	Fig 27: Folder Tree.
 </p>
 
 

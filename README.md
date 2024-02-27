@@ -607,7 +607,7 @@ set kit configuration switches and download it to FPGA as explained in manuals f
 **HPS - ARM DS-5 and C language**
 
 1. Configure **Arm DS-5** project software adding **Toolchain and libraries**
-There are two options two compile code:
+There are two options to compile code:
 	- Using _NIOS II Command Shell_ as explained in Terasics manuals 
 	- Using _Arm DS-5 IDE_ configured with ARM Tool Chain as a Cross Compiler
 		- Add **Tool Chain:** open ARM DS-5 -> go to _Window_ -> _Preferences_ -> DS-5 and Toolchains as shown in **Fig 21**. In _Toolchains Windows_ go to _Add_ and a windows prompts to set the
@@ -668,7 +668,7 @@ Next -> Finish
 			
 2. C demo code:
 	- Once the project was created and configured, Add **main.c** file found in _HPS-leds/_ folder.
-	- **Headers:** This part of the code is composed of three groups of libraries. 
+	- **Headers:** This part of the code comprises three library groups. 
 		- **POSIX** (Portable Operating System Interface) defines standard libraries to deploy developed software running in UNIX-like systems. In this 
 		examples YOCTO LINUX.
 		- **HWLibs** developed by ARM to address low-level operation with SoC Abstraction Level functions enabling direct access to the HPS registers.
@@ -701,7 +701,7 @@ Next -> Finish
 	Memory Virtualization allows direct access to the HPS peripherals maps from Linux.
 	
 	```
-	// fd -> File descriptor, its an identifier for the file
+	// fd -> File descriptor, is an identifier for the file
 	if( ( fd = open( "/dev/mem", ( O_RDWR | O_SYNC ) ) ) == -1 ) {
 		printf( "ERROR: could not open \"/dev/mem\"...\n" );
 		return( 1 );
@@ -763,7 +763,7 @@ Next -> Finish
 	```
 	
 3. Compile program:
-	- Compile the program with _Build 'Debug'_ function as shown in **Fig 25** and download the file to SoC, check Terasic Manual _DE0-Nano-SoC My First HPS_ to use an Ethernet port to file transfering.
+	- Compile the program with _Build 'Debug'_ function as shown in **Fig 25** and download the file to SoC, check Terasic Manual _DE0-Nano-SoC My First HPS_ to use an Ethernet port to file transferring.
 	
 <figure>
   <p align="center">
@@ -805,7 +805,7 @@ Next -> Finish
   </p>
 </figure>
 <p align="center">
-	Fig 28: Finish execution and show part of memory map with values from wrapper REGs.
+	Fig 28: Finish execution and show part of the memory map with values from wrapper REGs.
 </p>
 
 ## Project folder structure:

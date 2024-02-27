@@ -777,7 +777,7 @@ Next -> Finish
 	
 
 > [!CAUTION]
->  HW_REGS_MASK is mandatory to avoid Segmentation Fail during the software execution.
+>  HW_REGS_MASK is mandatory to avoid Segmentation Fail during the software execution..
 
 4. Software running in SoC DE0 Nano:
 

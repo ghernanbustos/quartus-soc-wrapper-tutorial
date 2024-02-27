@@ -1,4 +1,4 @@
-# System-on-Chip technology:
+# System-on-Chip technology::
 <p align="justify"> 
 <b>System-on-Chip (SoC)</b> represents a powerful  embedded system paradigm able to integrate a high number of digital blocks on the same chip
 at lower power consumption, which is crucial to address complex projects with efficiency. Companies like <b>Altera(Intel)</b> and <b>Xilinx(AMD)</b> offers a wide range of SoC chips used by third-party 

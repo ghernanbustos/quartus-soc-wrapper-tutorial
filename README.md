@@ -774,11 +774,29 @@ Next -> Finish
 
 <figure>
   <p align="center">
-  <img src="" width="700">
+  <img src="./Images/firmware_1.jpg" width="600">
   </p>
 </figure>
 <p align="center">
-	Fig 26: -------------------------------.
+	Fig 26: Set LEDs states.
+</p>
+
+<figure>
+  <p align="center">
+  <img src="./Images/firmware_2.jpg" width="600">
+  </p>
+</figure>
+<p align="center">
+	Fig 27: Read Switches states.
+</p>
+
+<figure>
+  <p align="center">
+  <img src="./Images/firmware_3.jpg" width="600">
+  </p>
+</figure>
+<p align="center">
+	Fig 28: Finish execution and show part of memory map with values from wrapper REGs.
 </p>
 
 ## Project folder structure:
@@ -789,7 +807,7 @@ Next -> Finish
   </p>
 </figure>
 <p align="center">
-	Fig 27: Folder Tree.
+	Fig 29: Folder Tree.
 </p>
 
 

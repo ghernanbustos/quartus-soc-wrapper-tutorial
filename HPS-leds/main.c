@@ -37,8 +37,8 @@ int main(int argc, char **argv)
 {
 	void *virtual_base; // A void pointer points to the memory location that may contain typeless data. Cast data type to avoid warning
 	int fd,a;
-	unsigned int i,choice, memPosition,readValOutput;
-    unsigned int dataTest = 0xffffffA0, dataTest22 = 0xffffffA1 , debugVar; //= 0xfffffff5
+	unsigned int i,choice, memPosition;
+    unsigned int dataTestUser; //dataTest = 0xffffffA0, dataTest22 = 0xffffffA1 , debugVar; //= 0xfffffff5
 
     /*--------------------------------------------------------------------------------------------------------------------------------------*/
 
@@ -60,7 +60,7 @@ int main(int argc, char **argv)
 	h2p_lw_PIO_LED_addr = virtual_base 	  + (( unsigned long  )( ALT_LWFPGASLVS_OFST+ PIO_0_BASE )		 &( unsigned long)( HW_REGS_MASK ) );
 
 	/*--------------------------------------------------------------------------------------------------------------------------------------*/
-
+	/*
 	printf( "\t Mapping Variable Address: \n\n" );
 	printf( "Address virtual_base: 			 %p \n",(unsigned int)virtual_base);
 	printf( "Content h2p_lw_Wrapper_IP_addr: %p Direction %p  \n", *h2p_lw_Wrapper_IP_addr, h2p_lw_Wrapper_IP_addr);
@@ -72,27 +72,49 @@ int main(int argc, char **argv)
 		printf( "Offset %i: %p Address %p  \n", i,(unsigned long)(*(h2p_lw_Wrapper_IP_addr+i)), (h2p_lw_Wrapper_IP_addr+i));
 					}
 	printf( "\n");
-
+ 	*/
+	printf( "\n|---------------------------------------------------------------------------------|\n");
+	printf( "  |This examples Sets LEDs and reads Switches states avaible in DE0 Nano SoC KIT    \n");
+	printf( "  |as well as REGs values.														     \n");
+	printf( "  |There is a Menu to select between reading and writing operation and finish       \n");
+	printf( "  |the software. IP Wrapper enables read/write data from REGs or user defined       \n");
+	printf( "  |---------																		 \n");
+	printf( "  |Choose option 1, and write a value in Hex, then select the wrapper option 0 to   \n");
+	printf( "  |change LEDs states LED[7..0], 1-2 options to write wrappers REGs values.		 \n");
+	printf( "  |Choose option 2, and wrapper option 0 to read Switches states SW[3..0],          \n");
+	printf( "  |1-2 options to read wrappers REGs values.										 \n");
+	printf( "  |---------------------------------------------------------------------------------|\n\n");
 	a = 1;
 	while(a == 1)
 		{
-			printf("Enter a numbers (1-3): \n");
+/*
+			printf("Enter LEDs array Value in Hex:  ");
+			scanf("%x", &dataTestUser); // scan in hexa format
+			printf("\n");
+*/
+			printf(" Menu:\n 1- Write LEDs states\n 2- Reads Switches states \n 3- Finish the program\n");
+			printf(" Option --> ");
 			scanf("%d", &choice);
+			printf("\n");
 			switch (choice) {
 				case 1:
-					printf("Write function - Type value for memory position.\n");
+					printf("Enter LEDs array Value in Hex:  ");
+					scanf("%x", &dataTestUser); // scan in hexa format
+					printf("\n");
+					printf("Now: \n");
+					printf("Wrapper option, 0 to user-defined data, 1-2 REG values: ");
 					scanf("%d", &memPosition);
-					alt_write_word( (h2p_lw_Wrapper_IP_addr + memPosition), dataTest22);
-					//printf( "Direction %p  \n", alt_read_word((h2p_lw_Wrapper_IP_addr + memPosition)) );
+					alt_write_word( (h2p_lw_Wrapper_IP_addr + memPosition), dataTestUser);
 					break;
 				case 2:
+					printf("Now: \n");
+					printf("\n Wrapper option, 0 to user-defined data, 1-2 REG values: ");
 					scanf("%d", &memPosition);
-					printf( "Direction %p  \n", alt_read_word((h2p_lw_Wrapper_IP_addr + memPosition)) );
-					//*(unsigned int *)(h2p_lw_Wrapper_IP_addr+memPosition) =  dataTest22; // instead using alt_write_word()
+					printf( "\n Direction %p  \n", alt_read_word((h2p_lw_Wrapper_IP_addr + memPosition)) );
 					break;
 				case 3:
-					printf("Out Switch.\n");
-					a = 0; // Break While cicles
+					printf("Finish the program and show part of the Virtual memory space\n");
+					a = 0; // Break While loop
 					break;
 				default:
 					printf("Out Switch.\n");
@@ -107,6 +129,7 @@ int main(int argc, char **argv)
 		printf( "Content %i: %p Address Offset %p  \n", i,(unsigned long)(*(h2p_lw_Wrapper_IP_addr+i)), (h2p_lw_Wrapper_IP_addr+i));
 					}
 	printf( "\n");
+
 
 	// The munmap() function is used to remove mappings that were created with mmap()
 	if( munmap( virtual_base, HW_REGS_SPAN ) != 0 ) {

@@ -607,7 +607,7 @@ set kit configuration switches and download it to FPGA as explained in manuals f
 **HPS - ARM DS-5 and C language**
 
 1. Configure **Arm DS-5** project software adding **Toolchain and libraries**
-There are two options two compile code:
+There are two options to compile code:
 	- Using _NIOS II Command Shell_ as explained in Terasics manuals 
 	- Using _Arm DS-5 IDE_ configured with ARM Tool Chain as a Cross Compiler
 		- Add **Tool Chain:** open ARM DS-5 -> go to _Window_ -> _Preferences_ -> DS-5 and Toolchains as shown in **Fig 21**. In _Toolchains Windows_ go to _Add_ and a windows prompts to set the
@@ -668,7 +668,7 @@ Next -> Finish
 			
 2. C demo code:
 	- Once the project was created and configured, Add **main.c** file found in _HPS-leds/_ folder.
-	- **Headers:** This part of the code is composed of three groups of libraries. 
+	- **Headers:** This part of the code comprises three library groups. 
 		- **POSIX** (Portable Operating System Interface) defines standard libraries to deploy developed software running in UNIX-like systems. In this 
 		examples YOCTO LINUX.
 		- **HWLibs** developed by ARM to address low-level operation with SoC Abstraction Level functions enabling direct access to the HPS registers.
@@ -701,7 +701,7 @@ Next -> Finish
 	Memory Virtualization allows direct access to the HPS peripherals maps from Linux.
 	
 	```
-	// fd -> File descriptor, its an identifier for the file
+	// fd -> File descriptor, is an identifier for the file
 	if( ( fd = open( "/dev/mem", ( O_RDWR | O_SYNC ) ) ) == -1 ) {
 		printf( "ERROR: could not open \"/dev/mem\"...\n" );
 		return( 1 );
@@ -728,21 +728,30 @@ Next -> Finish
 	```
 	while(a == 1)
 		{
-			printf("Enter a numbers (1-3): \n");
+
+			printf(" Menu:\n 1- Write LEDs states\n 2- Reads Switches states \n 3- Finish the program\n");
+			printf(" Option --> ");
 			scanf("%d", &choice);
+			printf("\n");
 			switch (choice) {
 				case 1:
-					printf("Write function - Type value for memory position.\n");
+					printf("Enter LEDs array Value in Hex:  ");
+					scanf("%x", &dataTestUser); // scan in hexa format
+					printf("\n");
+					printf("Now: \n");
+					printf("Wrapper option, 0 to user-defined data, 1-2 REG values: ");
 					scanf("%d", &memPosition);
-					alt_write_word( (h2p_lw_Wrapper_IP_addr + memPosition), dataTest22);
+					alt_write_word( (h2p_lw_Wrapper_IP_addr + memPosition), dataTestUser);
 					break;
 				case 2:
+					printf("Now: \n");
+					printf("\n Wrapper option, 0 to user-defined data, 1-2 REG values: ");
 					scanf("%d", &memPosition);
-					printf( "Direction %p  \n", alt_read_word((h2p_lw_Wrapper_IP_addr + memPosition)) );
+					printf( "\n Direction %p  \n", alt_read_word((h2p_lw_Wrapper_IP_addr + memPosition)) );
 					break;
 				case 3:
-					printf("Out Switch.\n");
-					a = 0; // Break While cicles
+					printf("Finish the program and show part of the Virtual memory space\n");
+					a = 0; // Break While loop
 					break;
 				default:
 					printf("Out Switch.\n");
@@ -754,7 +763,7 @@ Next -> Finish
 	```
 	
 3. Compile program:
-	- Compile the program with _Build 'Debug'_ function as shown in **Fig 25** and download the file to SoC, check Terasic Manual to use an Ethernet port to file transfering.
+	- Compile the program with _Build 'Debug'_ function as shown in **Fig 25** and download the file to SoC, check Terasic Manual _DE0-Nano-SoC My First HPS_ to use an Ethernet port to file transferring.
 	
 <figure>
   <p align="center">
@@ -768,17 +777,35 @@ Next -> Finish
 	
 
 > [!CAUTION]
->  HW_REGS_MASK is mandatory to avoid Segmentation Fail during the software execution.
+>  HW_REGS_MASK is mandatory to avoid Segmentation Fail during the software execution..
 
 4. Software running in SoC DE0 Nano:
 
 <figure>
   <p align="center">
-  <img src="" width="700">
+  <img src="./Images/firmware_1.jpg" width="700">
   </p>
 </figure>
 <p align="center">
-	Fig 26: -------------------------------.
+	Fig 26: Set LEDs states.
+</p>
+
+<figure>
+  <p align="center">
+  <img src="./Images/firmware_2.jpg" width="700">
+  </p>
+</figure>
+<p align="center">
+	Fig 27: Read Switches states.
+</p>
+
+<figure>
+  <p align="center">
+  <img src="./Images/firmware_3.jpg" width="500">
+  </p>
+</figure>
+<p align="center">
+	Fig 28: Finish execution and show part of the memory map with values from wrapper REGs.
 </p>
 
 ## Project folder structure:
@@ -789,7 +816,7 @@ Next -> Finish
   </p>
 </figure>
 <p align="center">
-	Fig 27: Folder Tree.
+	Fig 29: Folder Tree.
 </p>
 
 
@@ -833,8 +860,6 @@ Next -> Finish
 - **Location:** Córdoba - Argentina.
 
 # GitHub Markdown Tutorial
-This tutorial is brought to you by Guillermo H. Bustos.
-
 > Copyright © 2024 Guillermo H. Bustos. 
 > All rights reserved. This material may not be reproduced, displayed, modified, or distributed without the express prior written permission of the copyright holder.
 

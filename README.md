@@ -851,8 +851,6 @@ Next -> Finish
 - **Location:** Córdoba - Argentina.
 
 # GitHub Markdown Tutorial
-This tutorial is brought to you by Guillermo H. Bustos.
-
 > Copyright © 2024 Guillermo H. Bustos. 
 > All rights reserved. This material may not be reproduced, displayed, modified, or distributed without the express prior written permission of the copyright holder.
 

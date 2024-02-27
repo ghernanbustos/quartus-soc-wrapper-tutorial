@@ -728,21 +728,30 @@ Next -> Finish
 	```
 	while(a == 1)
 		{
-			printf("Enter a numbers (1-3): \n");
+
+			printf(" Menu:\n 1- Write LEDs states\n 2- Reads Switches states \n 3- Finish the program\n");
+			printf(" Option --> ");
 			scanf("%d", &choice);
+			printf("\n");
 			switch (choice) {
 				case 1:
-					printf("Write function - Type value for memory position.\n");
+					printf("Enter LEDs array Value in Hex:  ");
+					scanf("%x", &dataTestUser); // scan in hexa format
+					printf("\n");
+					printf("Now: \n");
+					printf("Wrapper option, 0 to user-defined data, 1-2 REG values: ");
 					scanf("%d", &memPosition);
-					alt_write_word( (h2p_lw_Wrapper_IP_addr + memPosition), dataTest22);
+					alt_write_word( (h2p_lw_Wrapper_IP_addr + memPosition), dataTestUser);
 					break;
 				case 2:
+					printf("Now: \n");
+					printf("\n Wrapper option, 0 to user-defined data, 1-2 REG values: ");
 					scanf("%d", &memPosition);
-					printf( "Direction %p  \n", alt_read_word((h2p_lw_Wrapper_IP_addr + memPosition)) );
+					printf( "\n Direction %p  \n", alt_read_word((h2p_lw_Wrapper_IP_addr + memPosition)) );
 					break;
 				case 3:
-					printf("Out Switch.\n");
-					a = 0; // Break While cicles
+					printf("Finish the program and show part of the Virtual memory space\n");
+					a = 0; // Break While loop
 					break;
 				default:
 					printf("Out Switch.\n");
@@ -754,7 +763,7 @@ Next -> Finish
 	```
 	
 3. Compile program:
-	- Compile the program with _Build 'Debug'_ function as shown in **Fig 25** and download the file to SoC, check Terasic Manual to use an Ethernet port to file transfering.
+	- Compile the program with _Build 'Debug'_ function as shown in **Fig 25** and download the file to SoC, check Terasic Manual _DE0-Nano-SoC My First HPS_ to use an Ethernet port to file transfering.
 	
 <figure>
   <p align="center">
@@ -774,7 +783,7 @@ Next -> Finish
 
 <figure>
   <p align="center">
-  <img src="./Images/firmware_1.jpg" width="600">
+  <img src="./Images/firmware_1.jpg" width="700">
   </p>
 </figure>
 <p align="center">
@@ -783,7 +792,7 @@ Next -> Finish
 
 <figure>
   <p align="center">
-  <img src="./Images/firmware_2.jpg" width="600">
+  <img src="./Images/firmware_2.jpg" width="700">
   </p>
 </figure>
 <p align="center">
@@ -792,7 +801,7 @@ Next -> Finish
 
 <figure>
   <p align="center">
-  <img src="./Images/firmware_3.jpg" width="600">
+  <img src="./Images/firmware_3.jpg" width="500">
   </p>
 </figure>
 <p align="center">

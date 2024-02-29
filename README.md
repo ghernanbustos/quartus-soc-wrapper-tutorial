@@ -109,7 +109,7 @@ Be sure to install the following software listed:
 <ol type="a">
 	<li><em>Go to File -> New Project Wizard</em>. Choose a working directory, set the project name, and then <em>Next</em>.</li>
 	<li>In <em>Project type</em> select <em>Empty Project</em>, <em>Next</em>, add extra files if needed, if not, they can be added later. Select Next</li>
-	<li>Chose the FPGA family and model device, in this case Cyclone V and 5CSEMA4U23C6N as shown in <em>**Fig 4**</em>. Select Next.</li>
+	<li>Chose the FPGA family and model device, in this case Cyclone V and 5CSEMA4U23C6N as shown in <b>Fig 4**</b>. Select Next.</li>
 	<li>In the EDA Tool Settings window, select ModelSim as the simulation tool and VHDL as a language.</li>
 </ol>
 

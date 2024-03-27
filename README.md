@@ -828,6 +828,8 @@ Next -> Finish
 	Fig 29: Folder Tree.
 </p>
 
+## Anexo
+In Case more group of singals are declared in the Wrapper, each group need to have it is own Coundit name. Check ad9854 project to complete this section.
 
 ## References
 **C language Ebooks, Manuals, and application notes**

@@ -406,7 +406,7 @@ In the next steps, a  Qsys file will be configured to integrate, connect, and co
 located in the _QsysSocExample\FPGA-leds\ipcores_ folder and add it. After a routine software code checking, if there are no issues, the file is added.
 	- Is critical to ensure that **AVALON BUS ports** were recognized, so, go to _Signals & Interfaces_ label and check every port configuration as shown in **Fig 13** and **Fig 14** this may not
 	occur automatically, so manually modification may be necessary. 
-	**Point out the reset signal, if is configured with positive logic set this port to 0 or 1 for negative logic in the top-level design file, yet the bus will be disabled**.
+	**Point out the reset signal state, if is configured with positive logic set this port to 0 or 1 for negative logic in the top-level design file as shown in Fig 13_bis, yet the bus will be disabled**.
 
 
 
@@ -429,6 +429,15 @@ Select the module and add it to Qsys.
 </figure>
 <p align="center">
 	Fig 13: Avalon BUS Ports Configuration, reset, clock, and conduits signals.
+</p>
+
+<figure>
+  <p align="center">
+  <img src="./Images/reset_inTopLevelFile.jpg" width="700">
+  </p>
+</figure>
+<p align="center">
+	Fig 13_bis: Value of reset singal in Top Level File design.
 </p>
 
 <figure>

@@ -516,14 +516,15 @@ set_location_assignment PIN_V15 -to leds_write[3]
 set_location_assignment PIN_V16 -to leds_write[2]
 set_location_assignment PIN_AA24 -to leds_write[1]
 set_location_assignment PIN_W15 -to leds_write[0]
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_location_assignment PIN_AF26 -to leds_write[4]
 set_location_assignment PIN_AE26 -to leds_write[5]
 set_location_assignment PIN_Y16 -to leds_write[6]
 set_location_assignment PIN_AA23 -to leds_write[7]
-set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
-set_global_assignment -name QIP_FILE hps_ipwr/synthesis/hps_ipwr.qip
 set_global_assignment -name VHDL_FILE de0_nano_soc_baseline.vhd
+set_global_assignment -name QIP_FILE hps_ipwr/synthesis/hps_ipwr.qip
 set_global_assignment -name SDC_FILE main.sdc
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name IO_STANDARD "1.2 V" -to HPS_DDR3_DQ_P[3]
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

@@ -3,6 +3,7 @@
 - Defining from scratch HPS VHDL Top Level File and pin assignments
 - Check if project name is ok. 
 - King of issue when tcl script execution fails. Check for image.
+- Sequence to turn on the kit without issues on Windows Device Manager detection hardware.
 
 # System-on-Chip technology:
 <p align="justify"> 

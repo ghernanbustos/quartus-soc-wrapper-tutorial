@@ -4,6 +4,7 @@
 - Check if project name is ok. 
 - King of issue when tcl script execution fails. Check for image.
 - Sequence to turn on the kit without issues on Windows Device Manager detection hardware.
+- Be aware about addressing wrapper registers depending on data size.
 
 # System-on-Chip technology:
 <p align="justify"> 

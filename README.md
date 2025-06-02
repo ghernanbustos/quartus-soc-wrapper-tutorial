@@ -89,7 +89,7 @@ Although it has been phased out, it is compatible with the new updated [DE10-Nan
 **Software Version Installed**: 
 Be sure to install the following software listed: 
 - Quartus Lite Edition 22.1std  
-- Soc Embedded design suite 20.1 [Check Manual chapter 2 for right installation](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/ug/ug_soc_eds.pdf#page=12)
+- Soc Embedded design suite 20.1 [Check Manual chapter 2 for right installation](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/ug/ug_soc_eds.pdf#page=12) 
 - Arm DS ide V DS-5 Version: 5.29.3
 	- Cross-Compiler Version: [gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf](https://developer.arm.com/downloads/-/gnu-a/10-3-2021-07)
 	- [How to add ARM GNU Toolchain to DS-5](https://developer.arm.com/documentation/102612/0100/DS-5-settings)  
@@ -780,7 +780,7 @@ Next -> Finish
 	```
 	
 3. Compile program:
-	- Compile the program with _Build 'Debug'_ function as shown in **Fig 25** and download the file to SoC, check Terasic Manual _DE0-Nano-SoC My First HPS_ to use an Ethernet port to file transferring.
+	- Compile the program with _Build 'Debug'_ function as shown in **Fig 25** and download the file to SoC, check Terasic Manual _DE0-Nano-SoC My First HPS_ to use an Ethernet port to file transferring. Be sure to have installed SoC EDS in windows environment following steps described in manual [SoC EDS for Windows Chapter 2](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/ug/ug_soc_eds.pdf#page=12).
 	
 <figure>
   <p align="center">

@@ -88,13 +88,14 @@ Although it has been phased out, it is compatible with the new updated [DE10-Nan
 
 **Software Version Installed**: 
 Be sure to install the following software listed: 
-- Quartus Lite Edition 22.1std  
-- Soc Embedded design suite 20.1 [Check Manual chapter 2 for right installation](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/ug/ug_soc_eds.pdf#page=12) 
+- Quartus Lite Edition 22.1std
+	- Windows Subsystem for Linux (WSL) is needed for right Qsys compilation.
+ 	- In this project Window 10® system was preferred hence [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install) (WSL) installation is needed.
+- Soc Embedded design suite 20.1 
+	- _Intel FPGA Embedded Command Shell_ is the command window needed to send via Ethernet the compiled C file to the embedded SoC. To avoid [issues](https://community.intel.com/t5/FPGA-SoC-And-CPLD-Boards-And/SOC-EDS-on-windows-can-t-start-the-Embendded-shell-bat/m-p/1470972) it is mandatory to follow the installations steps described in [Manual](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/ug/ug_soc_eds.pdf#page=12) - Chapter 2, pages (15-17) when installing **cygmw**.
 - Arm DS ide V DS-5 Version: 5.29.3
-	- Cross-Compiler Version: [gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf](https://developer.arm.com/downloads/-/gnu-a/10-3-2021-07)
-	- [How to add ARM GNU Toolchain to DS-5](https://developer.arm.com/documentation/102612/0100/DS-5-settings)  
-	- The compiler version above is for C-compiled software to be executed in embedded Linux 
-- In this project Window 10® system was preferred hence [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install) (WSL) installation is needed.
+	- Download Cross-Compiler Version: [gcc-arm-10.3-2021.07-mingw-w64-i686-arm-none-linux-gnueabihf](https://developer.arm.com/downloads/-/gnu-a/10-3-2021-07)
+	- To configure the compiler in Arm DS follow: [How to add ARM GNU Toolchain to DS-5](https://developer.arm.com/documentation/102612/0100/DS-5-settings)  
 
 > [!WARNING]
 > To avoid file accessing issues run all the software with **admin permissions**.
@@ -105,7 +106,7 @@ Be sure to install the following software listed:
 > Ensure that Virtualization is enabled from BIOS. The state can be checked from Windows Task Manager.
 
 > [!TIP]
-> Videos
+> Videos WLS installation
 > - https://www.intel.com/content/www/us/en/support/programmable/articles/000074066.html 
 > - https://www.youtube.com/watch?v=WFLDPA9v2fs  
 

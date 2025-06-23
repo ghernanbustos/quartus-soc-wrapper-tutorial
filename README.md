@@ -715,7 +715,7 @@ Next -> Finish
 	#define HW_REGS_SPAN ( 0x04000000 ) // HW_REGS_BASE + HW_REGS_SPAN = All perfipherals address space
 	#define HW_REGS_MASK ( HW_REGS_SPAN - 1 ) // to avoid overflow or segmentation fault
 	```
-	- **open() and mmap() POSIX functions:** The first one gets the address of the file _mem_ and the second one generates Virtual MAP of the HPS physical address. 
+	- **open() and mmap() POSIX functions:** The first one gets the address of the file _mem_ (research about difference between file descriptor POSIX (Unix-like systems) and streams ANSI C) and the second one generates Virtual MAP of the HPS physical address. 
 	Memory Virtualization allows direct access to the HPS peripherals maps from Linux.
 	
 	```

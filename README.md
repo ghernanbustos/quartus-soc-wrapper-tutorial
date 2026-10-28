@@ -5,6 +5,19 @@
 - King of issue when tcl script execution fails. Check for image.
 - Sequence to turn on the kit without issues on Windows Device Manager detection hardware.
 - Be aware about addressing wrapper registers depending on data size.
+- Clarificar en la discusión que es el AVALON MM BUS (protocolo) vs AXI ligthweight y como Qsys lo integra: When the Lightweight HPS-to-FPGA bridge crosses the boundary into the FPGA fabric, Intel's system integration tool (Platform Designer / Qsys) automatically wraps or bridges the interface so that your custom IP blocks inside the FPGA can interact with it directly as an Avalon-MM Master (or an AXI4-Lite Master, depending on your design preference).
+```
+To clarify the architectural relationship within Intel/Altera SoCs: Avalon-MM is the bus protocol standard, while the Lightweight HPS-to-FPGA interface is a hardware bridge that uses a bus protocol (either AXI or Avalon-MM) to operate.
+Key Distinctions
+Avalon-MM is a Bus Protocol (Standard)
+Avalon Memory-Mapped (Avalon-MM) defines the electrical, timing, and logical rules for reading and writing to address-mapped registers and memories within the FPGA fabric.
+Lightweight HPS-to-FPGA is a Hardware Bridge (Physical Interface)
+In Intel Cyclone V, Arria 10, or Agilex SoCs, the HPS (Hard Processor System) and the FPGA fabric are distinct silicon regions. The Lightweight HPS-to-FPGA bridge is a dedicated physical bus bridge designed specifically for low-bandwidth CPU access to FPGA control/status registers (CSRs).
+How They Connect in Intel SoCs
+Internal Protocol vs. External Standard: Internally, the ARM CPU core's L3 interconnect natively uses the ARM AMBA AXI4-Lite protocol for lightweight transactions.
+Protocol Translation: When the Lightweight HPS-to-FPGA bridge crosses the boundary into the FPGA fabric, Intel's system integration tool (Platform Designer / Qsys) automatically wraps or bridges the interface so that your custom IP blocks inside the FPGA can interact with it directly as an Avalon-MM Master (or an AXI4-Lite Master, depending on your design preference).
+In short, the Lightweight HPS-to-FPGA interface is an instance of a low-overhead memory-mapped bridge, and Avalon-MM is the primary bus interface standard used on the FPGA side to communicate with your custom peripherals.
+```
 
 # System-on-Chip technology:
 <p align="justify"> 
@@ -374,7 +387,7 @@ In the next steps, a  Qsys file will be configured to integrate, connect, and co
 
 - **HPS integration:** In the IP Catalog window, go to Library -> Processors and .. -> Hard Processor Systems -> Arria V/Cyclone V HPS to add the processor to the integration tool. A window will be 
 	opened to configure this module as shown in **Fig 9**. 
-	- In _FPGA Interface_ Uncheck Enable MPU standby and event signals and ensure that in _AXI Bridges_ section the _Lightwight HPS-to-FPGA interface width_
+	- In _FPGA Interface_ Uncheck Enable MPU standby and event signals and ensure that in _AXI Bridges_ section the _Lightweight HPS-to-FPGA interface width_
 	is enabled with 32 bits. 
 	- In the _Peripheral Pins_ section, is mandatory to enable of the listed devices to ensure the HPS communication. Adjust the setting of Ethernet, 
 	SD/MMC Controller, USB Controller, and UART as shown in **Fig 10**. Some of these modules are wired externally to the SoC, and its PORTs defined in 

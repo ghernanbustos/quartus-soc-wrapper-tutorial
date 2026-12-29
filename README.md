@@ -888,7 +888,7 @@ In short, the Lightweight HPS-to-FPGA interface is an instance of a low-overhead
 
 ## About the Author
 - **Author:** Electronic Engineer Guillermo H. Bustos.
-- **E-MAIL:** ghbustos@famaf.unc.edu.ar / ghernanbustos@gmail.com
+- **E-MAIL:** ghernanbustos@unc.edu.ar
 - **University:** FAMAF Universidad Nacional de Córdoba -[Instituto de Física Enrique Gaviola](https://www.famaf.unc.edu.ar/investigaci%C3%B3n/centros-de-investigaci%C3%B3n/instituto-de-fisica-enrique-gaviola/).
 - **Location:** Córdoba - Argentina.
 
